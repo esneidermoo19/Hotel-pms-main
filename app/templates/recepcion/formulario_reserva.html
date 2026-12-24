@@ -44,7 +44,7 @@
         font-weight: 800;
         line-height: 1;
         margin-bottom: 10px;
-        background: linear-gradient(135deg, white 0%, #D1D5DB 100%);
+        background: linear-gradient(135deg, white 0%, var(--clr-border-strong) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -93,8 +93,8 @@
         width: 100%;
         padding: 15px 20px;
         border-radius: 14px;
-        border: 1px solid #E5E7EB;
-        background: #F9FAFB;
+        border: 1px solid var(--clr-border);
+        background: var(--clr-subtle);
         font-size: 1rem;
         transition: all 0.3s;
     }
@@ -102,18 +102,18 @@
     .input-elegant:focus {
         background: white;
         border-color: var(--primary-mid);
-        box-shadow: 0 0 0 4px rgba(162, 116, 184, 0.1);
+        box-shadow: 0 0 0 4px rgba(197, 180, 165, 0.1);
         outline: none;
     }
 
     .client-search-box {
         display: flex;
         gap: 12px;
-        background: #F3F4F6;
+        background: var(--clr-subtle);
         padding: 20px;
         border-radius: 20px;
         margin-bottom: 30px;
-        border: 1px solid #E5E7EB;
+        border: 1px solid var(--clr-border);
     }
 
     .btn-search-trigger {
@@ -137,8 +137,8 @@
         align-items: center;
         gap: 8px;
         padding: 6px 15px;
-        background: #D1FAE5;
-        color: #065F46;
+        background: var(--clr-sage-bg);
+        color: var(--clr-sage);
         border-radius: 20px;
         font-size: 0.8rem;
         font-weight: 700;
@@ -161,16 +161,16 @@
             <div style="text-align: center;">
                 <span style="color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.7rem; font-weight: 800;">Experiencia La Orquídea</span>
                 <div class="room-number-display">{{ habitacion.numero }}</div>
-                <div style="font-size: 1.2rem; color: #9CA3AF; margin-bottom: 30px;">{{ habitacion.tipo }}</div>
+                <div style="font-size: 1.2rem; color: var(--clr-muted); margin-bottom: 30px;">{{ habitacion.tipo }}</div>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px;">
                 <div style="display: flex; justify-content: space-between; align-items: baseline;">
-                    <span style="color: #6B7280; font-size: 0.9rem;">Tarifa por noche</span>
+                    <span style="color: var(--clr-muted); font-size: 0.9rem;">Tarifa por noche</span>
                     <span style="font-size: 1.8rem; font-weight: 700; color: var(--accent-gold);">${{ "{:,}".format(habitacion.precio_noche) }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="color: #6B7280; font-size: 0.9rem;">Capacidad máxima</span>
+                    <span style="color: var(--clr-muted); font-size: 0.9rem;">Capacidad máxima</span>
                     <span style="font-weight: 600;">{{ habitacion.capacidad_max }} Personas</span>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                 {% if habitacion.tiene_frigobar %}<div class="amenity-chip"><i class="fas fa-wine-bottle"></i> Minibar</div>{% endif %}
             </div>
 
-            <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: #4B5563; font-size: 0.8rem;">
+            <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: var(--clr-ink-light); font-size: 0.8rem;">
                 <p><i class="fas fa-shield-alt" style="margin-right: 8px;"></i> Protocolo de seguridad y privacidad garantizado.</p>
             </div>
         </div>
@@ -192,7 +192,7 @@
     <div class="animated stagger-2">
         <div class="form-panel-elegant">
             <h2 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--primary-dark); margin-bottom: 10px;">Registro de Admisión</h2>
-            <p style="color: #6B7280; margin-bottom: 40px;">Complete los datos del huésped titular para formalizar el Check-In.</p>
+            <p style="color: var(--clr-muted); margin-bottom: 40px;">Complete los datos del huésped titular para formalizar el Check-In.</p>
 
             <form method="POST" id="reservationForm">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -269,19 +269,19 @@
                 </div>
 
                 <!-- Menores Section -->
-                <div id="menores_div" style="display: none; padding: 30px; background: #F9FAFB; border-radius: 20px; border: 1px solid #E5E7EB; margin-top: 10px;">
+                <div id="menores_div" style="display: none; padding: 30px; background: var(--clr-subtle); border-radius: 20px; border: 1px solid var(--clr-border); margin-top: 10px;">
                     <label class="label-gold">Cantidad de menores</label>
                     <input type="number" id="menores" name="menores" class="input-elegant" min="1" max="5" value="1" style="background: white;" onchange="renderMenoresFields()">
                     
                     <div id="menores_container" style="margin-top: 25px;"></div>
                 </div>
 
-                <button type="submit" class="btn-gold" style="width: 100%; margin-top: 50px; padding: 20px; border-radius: 16px; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(197, 160, 89, 0.3);">
+                <button type="submit" class="btn-gold" style="width: 100%; margin-top: 50px; padding: 20px; border-radius: 16px; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(197, 180, 165, 0.3);">
                     Confirmar Admisión y Check-In
                 </button>
                 
                 <div style="text-align: center; margin-top: 20px;">
-                    <a href="{{ url_for('recep.dashboard') }}" style="color: #9CA3AF; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                    <a href="{{ url_for('recep.dashboard') }}" style="color: var(--clr-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;">
                         <i class="fas fa-arrow-left"></i> Cancelar y volver
                     </a>
                 </div>
@@ -332,7 +332,7 @@
         
         for (let i = 1; i <= count; i++) {
             container.innerHTML += `
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 15px; background: white; padding: 15px; border-radius: 12px; border: 1px solid #EEE;">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 15px; background: white; padding: 15px; border-radius: 12px; border: 1px solid var(--clr-border);">
                     <div>
                         <label class="label-gold" style="font-size: 0.65rem;">Nombre Menor #${i}</label>
                         <input type="text" name="menor_nombre_${i}" class="input-elegant" style="padding: 10px;" required placeholder="Nombre completo">

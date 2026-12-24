@@ -31,12 +31,12 @@
         {% if not hora_entrada %}
         <form method="POST" action="{{ url_for('empleado.registrar_entrada') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="btnHora btn-entrada">🟢 Entrada</button>
+            <button type="submit" class="btnHora btn-entrada"><i class="fas fa-play" aria-hidden="true"></i> Entrada</button>
         </form>
         {% elif not hora_salida %}
         <form method="POST" action="{{ url_for('empleado.registrar_salida') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit" class="btnHora btn-salida">🔴 Salida</button>
+            <button type="submit" class="btnHora btn-salida"><i class="fas fa-stop" aria-hidden="true"></i> Salida</button>
         </form>
         {% else %}
         <div class="turno-completo">Turno completado</div>
@@ -47,7 +47,7 @@
 <div class="grid anim-stagger" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px;">
     <a href="{{ url_for('empleado.recepcion') }}" class="elegant-card" style="text-decoration: none;">
         <div style="display: flex; align-items: center; gap: 20px;">
-            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">🛎️</div>
+            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);"><i class="fas fa-concierge-bell" aria-hidden="true"></i></div>
             <div>
                 <h4 style="margin: 0; color: var(--accent);">Recepción</h4>
                 <p style="margin: 0; font-size: 0.85rem; color: var(--text-dim);">Check-in / Check-out</p>
@@ -57,7 +57,7 @@
     
     <a href="{{ url_for('pos.caja_principal') }}" class="elegant-card" style="text-decoration: none;">
         <div style="display: flex; align-items: center; gap: 20px;">
-            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">🛒</div>
+            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);"><i class="fas fa-cart-plus" aria-hidden="true"></i></div>
             <div>
                 <h4 style="margin: 0; color: var(--accent);">Servicios</h4>
                 <p style="margin: 0; font-size: 0.85rem; color: var(--text-dim);">Cargar consumos</p>
@@ -67,7 +67,7 @@
     
     <a href="{{ url_for('empleado.facturacion') }}" class="elegant-card" style="text-decoration: none;">
         <div style="display: flex; align-items: center; gap: 20px;">
-            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">🧾</div>
+            <div style="font-size: 2.5rem; background: var(--surface-raised); width: 70px; height: 70px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);"><i class="fas fa-receipt" aria-hidden="true"></i></div>
             <div>
                 <h4 style="margin: 0; color: var(--accent);">Caja</h4>
                 <p style="margin: 0; font-size: 0.85rem; color: var(--text-dim);">Emitir comprobantes</p>
@@ -81,7 +81,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #1F2937 0%, #374151 100%);
+    background: linear-gradient(135deg, var(--clr-ink-light) 0%, var(--clr-ink-light) 100%);
     border-radius: 16px;
     padding: 25px;
     margin-bottom: 40px;
@@ -110,7 +110,7 @@
 .horas-numero {
     font-size: 48px;
     font-weight: 700;
-    color: #10B981;
+    color: var(--clr-sage);
 }
 
 .horas-label {
@@ -127,7 +127,7 @@
 
 .horario-mensaje {
     font-size: 18px;
-    color: #F59E0B;
+    color: var(--clr-warning);
 }
 
 .horario-botones {
@@ -146,27 +146,27 @@
 }
 
 .btn-entrada {
-    background: #10B981;
+    background: var(--clr-sage);
     color: white;
 }
 
 .btn-entrada:hover {
-    background: #059669;
+    background: var(--clr-sage);
 }
 
 .btn-salida {
-    background: #EF4444;
+    background: var(--clr-rose);
     color: white;
 }
 
 .btn-salida:hover {
-    background: #DC2626;
+    background: var(--clr-rose);
 }
 
 .turno-completo {
     padding: 15px 30px;
-    background: #374151;
-    color: #9CA3AF;
+    background: var(--clr-ink-light);
+    color: var(--clr-muted);
     border-radius: 10px;
     text-align: center;
     font-weight: 600;

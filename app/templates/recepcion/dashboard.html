@@ -30,25 +30,25 @@
         <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
             <div class="shift-status-pill {{ 'active' if turno_activo else 'inactive' }}">
                 {% if turno_activo %}
-                <span class="pulse-ring-dot"></span> EN TURNO LABORAL
+                <span class="pulse-ring-dot"></span> En turno
                 {% else %}
-                <i class="fas fa-clock"></i> FUERA DE TURNO
+                <i class="fas fa-clock"></i> Fuera de turno
                 {% endif %}
             </div>
 
             <div>
                 {% if turno_activo %}
-                <div style="font-size: 0.95rem; font-weight: 700; color: #111827;">
+                <div style="font-size: 0.95rem; font-weight: 700; color: var(--clr-ink);">
                     Turno iniciado a las {{ turno_activo.hora_entrada.strftime('%H:%M') }} hs
                 </div>
-                <div style="font-size: 0.78rem; color: #4B5563;">
+                <div style="font-size: 0.78rem; color: var(--clr-ink-light);">
                     Tu tiempo de trabajo se contabiliza en tiempo real en el Panel de Administración.
                 </div>
                 {% else %}
-                <div style="font-size: 0.95rem; font-weight: 700; color: #111827;">
+                <div style="font-size: 0.95rem; font-weight: 700; color: var(--clr-ink);">
                     Registro de Horario Laboral
                 </div>
-                <div style="font-size: 0.78rem; color: #4B5563;">
+                <div style="font-size: 0.78rem; color: var(--clr-ink-light);">
                     Presiona el botón para marcar tu entrada de turno y registrar tus horas de trabajo.
                 </div>
                 {% endif %}
@@ -80,7 +80,7 @@
         border-radius: 16px;
         padding: 20px 24px;
         margin-bottom: 25px;
-        border: 1px solid #E5E7EB;
+        border: 1px solid var(--clr-border);
         box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         display: flex;
         justify-content: space-between;
@@ -90,13 +90,13 @@
     }
 
     .shift-widget-banner.active {
-        background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
-        border-color: #A7F3D0;
+        background: linear-gradient(135deg, var(--clr-sage-bg) 0%, #FFFFFF 100%);
+        border-color: var(--clr-sage-border);
     }
 
     .shift-widget-banner.inactive {
-        background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
-        border-color: #FDE68A;
+        background: linear-gradient(135deg, var(--clr-warning-bg) 0%, #FFFFFF 100%);
+        border-color: var(--clr-warning-border);
     }
 
     .shift-status-pill {
@@ -112,12 +112,12 @@
     }
 
     .shift-status-pill.active {
-        background: #10B981;
+        background: var(--clr-sage);
         color: #FFFFFF;
     }
 
     .shift-status-pill.inactive {
-        background: #F59E0B;
+        background: var(--clr-warning);
         color: #FFFFFF;
     }
 
@@ -135,25 +135,25 @@
     }
 
     .btn-shift-start {
-        background: #10B981;
+        background: var(--clr-sage);
         color: #FFFFFF;
     }
 
     .btn-shift-start:hover {
-        background: #059669;
+        background: var(--clr-sage);
         transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        box-shadow: 0 4px 15px rgba(78, 110, 88, 0.3);
     }
 
     .btn-shift-end {
-        background: #EF4444;
+        background: var(--clr-rose);
         color: #FFFFFF;
     }
 
     .btn-shift-end:hover {
-        background: #DC2626;
+        background: var(--clr-rose);
         transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        box-shadow: 0 4px 15px rgba(158, 74, 74, 0.3);
     }
 
     .pulse-ring-dot {
@@ -216,7 +216,7 @@
         <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
                 <thead>
-                    <tr style="border-bottom: 2px solid #F3F4F6; text-align: left; color: #6B7280; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                    <tr style="border-bottom: 2px solid var(--clr-subtle); text-align: left; color: var(--clr-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
                         <th style="padding: 12px;">Código</th>
                         <th style="padding: 12px;">Huésped</th>
                         <th style="padding: 12px;">Habitación</th>
@@ -228,20 +228,20 @@
                 </thead>
                 <tbody>
                     {% for res in reservas_online %}
-                    <tr style="border-bottom: 1px solid #F3F4F6;">
-                        <td style="padding: 14px 12px; font-weight: 700; color: #111827;">{{ res.codigo }}</td>
-                        <td style="padding: 14px 12px; color: #374151;">
+                    <tr style="border-bottom: 1px solid var(--clr-subtle);">
+                        <td style="padding: 14px 12px; font-weight: 700; color: var(--clr-ink);">{{ res.codigo }}</td>
+                        <td style="padding: 14px 12px; color: var(--clr-ink-light);">
                             <div><strong>{{ res.nombre_cliente }}</strong></div>
-                            <div style="font-size: 0.75rem; color: #9CA3AF;">{{ res.email_cliente }} | {{ res.telefono_cliente }}</div>
+                            <div style="font-size: 0.75rem; color: var(--clr-muted);">{{ res.email_cliente }} | {{ res.telefono_cliente }}</div>
                         </td>
-                        <td style="padding: 14px 12px; color: #374151;">
+                        <td style="padding: 14px 12px; color: var(--clr-ink-light);">
                             {% if res.habitacion %}
                                 <strong>#{{ res.habitacion.numero }}</strong> ({{ res.habitacion.tipo }})
                             {% else %}
                                 -
                             {% endif %}
                         </td>
-                        <td style="padding: 14px 12px; color: #4B5563;">
+                        <td style="padding: 14px 12px; color: var(--clr-ink-light);">
                             {{ res.fecha_inicio.strftime('%d/%m/%Y') }} - {{ res.fecha_fin.strftime('%d/%m/%Y') }}
                         </td>
                         <td style="padding: 14px 12px; font-weight: 700; color: var(--clr-accent);">
@@ -249,9 +249,9 @@
                         </td>
                         <td style="padding: 14px 12px;">
                             {% if res.pagado %}
-                                <span style="background: #D1FAE5; color: #059669; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Pagado</span>
+                                <span style="background: var(--clr-sage-bg); color: var(--clr-sage); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Pagado</span>
                             {% else %}
-                                <span style="background: #FEF3C7; color: #D97706; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Pendiente Cobro</span>
+                                <span style="background: var(--clr-warning-bg); color: var(--clr-warning); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Pendiente Cobro</span>
                             {% endif %}
                         </td>
                         <td style="padding: 14px 12px; text-align: right;">
@@ -259,14 +259,14 @@
                                 {% if res.habitacion and res.habitacion.estado != 'Ocupada' %}
                                 <form method="POST" action="{{ url_for('recep.checkin_reserva', reservacion_id=res.id) }}" style="margin: 0;">
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                    <button type="submit" style="background: #10B981; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
+                                    <button type="submit" style="background: var(--clr-sage); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
                                         <i class="fas fa-check"></i> Check-In
                                     </button>
                                 </form>
                                 {% endif %}
                                 <form method="POST" action="{{ url_for('recep.cancelar_reserva_staff', reservacion_id=res.id) }}" style="margin: 0;" onsubmit="return confirm('¿Cancelar esta reserva?')">
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                    <button type="submit" style="background: #EF4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
+                                    <button type="submit" style="background: var(--clr-rose); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
                                         <i class="fas fa-times"></i> Cancelar
                                     </button>
                                 </form>
@@ -285,31 +285,31 @@
     <!-- Verificación de Pagos Nequi -->
     <div class="section">
         <div class="section-header">
-            <h2><span class="dot" style="background: #8B5CF6;"></span> Verificación de Pagos (Nequi)</h2>
-            <span class="badge" style="background: #EDE9FE; color: #6D28D9;">{{ reservas_verificacion|length }}</span>
+            <h2><span class="dot" style="background: var(--clr-taupe-ink);"></span> Verificación de Pagos (Nequi)</h2>
+            <span class="badge" style="background: var(--clr-taupe-light); color: var(--clr-ink);">{{ reservas_verificacion|length }}</span>
         </div>
         {% if reservas_verificacion %}
         <div class="habitacion-grid">
             {% for res in reservas_verificacion %}
-            <div class="habitacion-card" style="border-left: 4px solid #8B5CF6;">
+            <div class="habitacion-card" style="border-left: 4px solid var(--clr-taupe-ink);">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                     <div>
                         <div class="habitacion-numero">{{ res.codigo }}</div>
                         <div class="habitacion-huesped" style="margin-top: 5px; font-weight: 600;">{{ res.nombre_cliente }}</div>
                     </div>
-                    <span class="status-badge" style="background: #EDE9FE; color: #6D28D9; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Validación Nequi</span>
+                    <span class="status-badge" style="background: var(--clr-taupe-light); color: var(--clr-ink); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;">Validación Nequi</span>
                 </div>
                 
                 <div class="habitacion-precio">${{ "{:,}".format(res.total_pago) }}</div>
                 
                 {% if res.comprobante_pago %}
                 <div style="margin: 15px 0;">
-                    <a href="{{ url_for('recep.comprobante', reserva_id=res.id) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #6D28D9; font-size: 0.85rem; font-weight: 600; text-decoration: none; background: #F5F3FF; padding: 8px 12px; border-radius: 8px; border: 1px solid #EDE9FE;">
+                    <a href="{{ url_for('recep.comprobante', reserva_id=res.id) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: var(--clr-ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; background: var(--clr-taupe-light); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--clr-taupe-light);">
                         <i class="fas fa-file-invoice-dollar"></i> Ver Comprobante Adjunto
                     </a>
                 </div>
                 {% else %}
-                <div style="margin: 15px 0; color: #DC2626; font-size: 0.85rem; font-weight: 600;">
+                <div style="margin: 15px 0; color: var(--clr-rose); font-size: 0.85rem; font-weight: 600;">
                     <i class="fas fa-exclamation-circle"></i> Sin comprobante adjunto
                 </div>
                 {% endif %}
@@ -318,14 +318,14 @@
                     <form method="POST" action="{{ url_for('recep.verificar_pago', reservacion_id=res.id) }}" style="flex: 1; margin: 0;" onsubmit="return confirm('¿Confirmas que el pago por Nequi ha sido recibido correctamente?')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <input type="hidden" name="accion" value="aprobar">
-                        <button type="submit" style="width: 100%; padding: 10px; background: #10B981; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <button type="submit" style="width: 100%; padding: 10px; background: var(--clr-sage); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
                             <i class="fas fa-check"></i> Aprobar
                         </button>
                     </form>
                     <form method="POST" action="{{ url_for('recep.verificar_pago', reservacion_id=res.id) }}" style="flex: 1; margin: 0;" onsubmit="return confirm('¿Estás seguro de rechazar este pago? La reserva será cancelada.')">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <input type="hidden" name="accion" value="rechazar">
-                        <button type="submit" style="width: 100%; padding: 10px; background: #EF4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <button type="submit" style="width: 100%; padding: 10px; background: var(--clr-rose); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
                             <i class="fas fa-times"></i> Rechazar
                         </button>
                     </form>
@@ -454,21 +454,21 @@
 .header-actions { display: flex; gap: 10px; }
 .btn { padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
 .btn-primary { background: var(--clr-accent); color: var(--clr-primary); }
-.btn-success { background: #10B981; color: white; }
+.btn-success { background: var(--clr-sage); color: white; }
 
 .header-search { flex: 1; max-width: 400px; margin: 0 20px; }
 .search-box { position: relative; display: flex; align-items: center; }
-.search-box i { position: absolute; left: 15px; color: #9CA3AF; }
-.search-box input { width: 100%; padding: 12px 12px 12px 45px; border: 1px solid #E5E7EB; border-radius: 12px; font-size: 14px; transition: all 0.3s ease; }
+.search-box i { position: absolute; left: 15px; color: var(--clr-muted); }
+.search-box input { width: 100%; padding: 12px 12px 12px 45px; border: 1px solid var(--clr-border); border-radius: 12px; font-size: 14px; transition: all 0.3s ease; }
 .search-box input:focus { outline: none; border-color: var(--clr-accent); box-shadow: 0 0 0 3px rgba(197, 180, 165, 0.2); }
 
 .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
 .stat-card { background: white; border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 .stat-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
-.stat-libre .stat-icon { background: #D1FAE5; color: #059669; }
-.stat-ocupada .stat-icon { background: #FEE2E2; color: #DC2626; }
-.stat-pendiente .stat-icon { background: #FEF3C7; color: #D97706; }
-.stat-mantenimiento .stat-icon { background: #E0E7FF; color: #4F46E5; }
+.stat-libre .stat-icon { background: var(--clr-sage-bg); color: var(--clr-sage); }
+.stat-ocupada .stat-icon { background: var(--clr-rose-bg); color: var(--clr-rose); }
+.stat-pendiente .stat-icon { background: var(--clr-warning-bg); color: var(--clr-warning); }
+.stat-mantenimiento .stat-icon { background: var(--clr-taupe-light); color: var(--clr-taupe-ink); }
 .stat-content { display: flex; flex-direction: column; }
 .stat-value { font-size: 28px; font-weight: 700; color: var(--clr-ink); }
 .stat-label { font-size: 12px; color: var(--clr-text-light); text-transform: uppercase; }
@@ -477,21 +477,21 @@
 .section-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
 .section-header h2 { margin: 0; font-size: 20px; color: var(--clr-ink); display: flex; align-items: center; gap: 10px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-.dot-libre { background: #10B981; }
-.dot-pendiente { background: #F59E0B; }
-.dot-pagada { background: #3B82F6; }
-.dot-mantenimiento { background: #6366F1; }
+.dot-libre { background: var(--clr-sage); }
+.dot-pendiente { background: var(--clr-warning); }
+.dot-pagada { background: var(--clr-info); }
+.dot-mantenimiento { background: var(--clr-taupe-ink); }
 .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-.badge-libre { background: #D1FAE5; color: #059669; }
-.badge-pendiente { background: #FEF3C7; color: #D97706; }
-.badge-pagada { background: #DBEAFE; color: #2563EB; }
+.badge-libre { background: var(--clr-sage-bg); color: var(--clr-sage); }
+.badge-pendiente { background: var(--clr-warning-bg); color: var(--clr-warning); }
+.badge-pagada { background: var(--clr-info-bg); color: var(--clr-info); }
 
 .habitacion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .habitacion-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-.habitacion-card.disponible { border-left: 4px solid #10B981; }
-.habitacion-card.pendiente { border-left: 4px solid #F59E0B; }
-.habitacion-card.pagada { border-left: 4px solid #3B82F6; }
-.habitacion-card.mantenimiento { border-left: 4px solid #6366F1; }
+.habitacion-card.disponible { border-left: 4px solid var(--clr-sage); }
+.habitacion-card.pendiente { border-left: 4px solid var(--clr-warning); }
+.habitacion-card.pagada { border-left: 4px solid var(--clr-info); }
+.habitacion-card.mantenimiento { border-left: 4px solid var(--clr-taupe-ink); }
 .habitacion-numero { font-size: 32px; font-weight: 700; color: var(--clr-ink); }
 .habitacion-tipo { font-size: 12px; color: var(--clr-text-light); text-transform: uppercase; margin-bottom: 10px; }
 .habitacion-huesped { font-size: 14px; color: var(--clr-ink); margin-bottom: 5px; }
@@ -499,11 +499,11 @@
 
 .btn-reservar { display: block; width: 100%; padding: 12px; background: var(--clr-accent); color: var(--clr-primary); text-align: center; border-radius: 8px; text-decoration: none; font-weight: 600; }
 .habitacion-acciones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.btn-mant { width: 100%; padding: 10px; background: #6366F1; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.btn-cobrar { width: 100%; padding: 10px; background: #10B981; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
-.btn-liberar { width: 100%; padding: 10px; background: #3B82F6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
-.btn-actualizar { width: 100%; padding: 10px; background: #6366F1; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
-.input-select { width: 100%; padding: 10px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; }
+.btn-mant { width: 100%; padding: 10px; background: var(--clr-taupe-ink); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.btn-cobrar { width: 100%; padding: 10px; background: var(--clr-sage); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.btn-liberar { width: 100%; padding: 10px; background: var(--clr-info); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-actualizar { width: 100%; padding: 10px; background: var(--clr-taupe-ink); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.input-select { width: 100%; padding: 10px; border: 1px solid var(--clr-border); border-radius: 8px; font-size: 14px; }
 .empty-state { padding: 40px; text-align: center; color: var(--clr-text-light); background: white; border-radius: 16px; }
 </style>
 

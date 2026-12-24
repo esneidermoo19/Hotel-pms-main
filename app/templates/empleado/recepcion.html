@@ -12,15 +12,15 @@
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; margin-bottom: 60px;" class="anim-stagger">
     <div class="elegant-card" style="padding: 32px; border-top: 4px solid var(--success);">
         <p style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; font-weight: 800;">Disponibles</p>
-        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ libres|length }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--success);">READY</small></h3>
+        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ libres|length }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--success);">listas</small></h3>
     </div>
     <div class="elegant-card" style="padding: 32px; border-top: 4px solid var(--accent);">
         <p style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; font-weight: 800;">Ocupación Actual</p>
-        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ (pendientes|length) + (pagadas|length) }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--accent);">ACTIVE</small></h3>
+        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ (pendientes|length) + (pagadas|length) }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--accent);">en uso</small></h3>
     </div>
     <div class="elegant-card" style="padding: 32px; border-top: 4px solid var(--warning);">
         <p style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; font-weight: 800;">Mantenimiento</p>
-        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ mantenimiento|length }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--warning);">SERVICE</small></h3>
+        <h3 style="margin: 0; font-size: 3rem; font-family: var(--font-serif); color: var(--text);">{{ mantenimiento|length }} <small style="font-size: 0.8rem; font-family: var(--font-sans); color: var(--warning);">fuera de servicio</small></h3>
     </div>
 </div>
 
@@ -53,26 +53,26 @@
                 <form method="POST" action="{{ url_for('empleado.cambiar_estado_habitacion', habitacion_id=h.id) }}" style="display: flex; gap: 8px;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <select name="estado" style="flex: 1; padding: 10px; border-radius: 8px; font-size: 12px;">
-                        <option value="Disponible" selected>🟢 Libre</option>
-                        <option value="Ocupada">🔴 Ocupada</option>
-                        <option value="Mantenimiento">🟡 Mantenimiento</option>
+                        <option value="Disponible" selected>Libre</option>
+                        <option value="Ocupada">Ocupada</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
                     </select>
                     <button type="submit" class="btn-premium" style="padding: 10px 16px; font-size: 12px;">✓</button>
                 </form>
             </div>
-            <a href="{{ url_for('empleado.nueva_reserva', habitacion_id=h.id) }}" class="btn-premium" style="width: 100%; height: 50px; font-size: 0.8rem; border-radius: 8px;">RESERVAR 🛎️</a>
+            <a href="{{ url_for('empleado.nueva_reserva', habitacion_id=h.id) }}" class="btn-premium" style="width: 100%; height: 50px; font-size: 0.8rem; border-radius: 8px;">Reservar <i class="fas fa-concierge-bell" aria-hidden="true"></i></a>
         </div>
         {% endfor %}
 
         <!-- OCUPADAS -->
         {% for item in (pendientes + pagadas) %}
-        <div class="elegant-card" style="padding: 32px; position: relative; border-bottom: 4px solid var(--accent); background: rgba(212, 175, 55, 0.02);">
+        <div class="elegant-card" style="padding: 32px; position: relative; border-bottom: 4px solid var(--accent); background: rgba(197, 180, 165, 0.02);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
                 <div>
                     <h4 style="margin: 0; font-size: 2.5rem; font-family: var(--font-serif); line-height: 1; color: var(--accent-light);">#{{ item.habitacion.numero }}</h4>
-                    <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 800;">OCUPADA</span>
+                    <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 800;">Ocupada</span>
                 </div>
-                <div class="action-btn" style="border-color: var(--accent); background: var(--accent); color: var(--primary);">👤</div>
+                <div class="action-btn" style="border-color: var(--accent); background: var(--accent); color: var(--primary);"><i class="fas fa-user" aria-hidden="true"></i></div>
             </div>
             <div style="margin-bottom: 20px;">
                 <div style="font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ item.reserva.nombre_cliente if item.reserva else 'Sin reserva asociada' }}</div>
@@ -83,9 +83,9 @@
                 <form method="POST" action="{{ url_for('empleado.cambiar_estado_habitacion', habitacion_id=item.habitacion.id) }}" style="display: flex; gap: 8px;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <select name="estado" style="flex: 1; padding: 10px; border-radius: 8px; font-size: 12px;">
-                        <option value="Disponible">🟢 Libre</option>
-                        <option value="Ocupada" selected>🔴 Ocupada</option>
-                        <option value="Mantenimiento">🟡 Mantenimiento</option>
+                        <option value="Disponible">Libre</option>
+                        <option value="Ocupada" selected>Ocupada</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
                     </select>
                     <button type="submit" class="btn-premium" style="padding: 10px 16px; font-size: 12px;">✓</button>
                 </form>
@@ -97,13 +97,13 @@
                 <form method="POST" action="{{ url_for('empleado.accion_reserva', reserva_id=item.reserva.id) }}" style="flex: 1;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="accion" value="checkout">
-                    <button type="submit" class="btn-premium btn-outline" style="width: 100%; height: 44px; font-size: 0.7rem; border-color: rgba(239, 68, 68, 0.3); color: var(--danger);">CHECK-OUT 🚪</button>
+                    <button type="submit" class="btn-premium btn-outline" style="width: 100%; height: 44px; font-size: 0.7rem; border-color: rgba(158, 74, 74, 0.3); color: var(--danger);">Check-out <i class="fas fa-door-open" aria-hidden="true"></i></button>
                 </form>
                 {% else %}
                 <form method="POST" action="{{ url_for('empleado.accion_reserva', reserva_id=item.reserva.id) }}" style="flex: 1;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="accion" value="checkin">
-                    <button type="submit" class="btn-premium" style="width: 100%; height: 44px; font-size: 0.7rem;">CHECK-IN 🔑</button>
+                    <button type="submit" class="btn-premium" style="width: 100%; height: 44px; font-size: 0.7rem;">Check-in <i class="fas fa-key" aria-hidden="true"></i></button>
                 </form>
                 {% endif %}
             </div>
@@ -113,20 +113,20 @@
 
         <!-- MANTENIMIENTO -->
         {% for h in mantenimiento %}
-        <div class="elegant-card" style="padding: 32px; position: relative; border-bottom: 4px solid var(--warning); background: rgba(245, 158, 11, 0.03); border: 1px dashed var(--warning);">
+        <div class="elegant-card" style="padding: 32px; position: relative; border-bottom: 4px solid var(--warning); background: rgba(150, 96, 15, 0.03); border: 1px dashed var(--warning);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
                 <div>
                     <h4 style="margin: 0; font-size: 2.5rem; font-family: var(--font-serif); line-height: 1; opacity: 0.5;">#{{ h.numero }}</h4>
-                    <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--warning); font-weight: 800;">SERVICE</span>
+                    <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: var(--warning); font-weight: 800;">En mantenimiento</span>
                 </div>
             </div>
             <form method="POST" action="{{ url_for('empleado.cambiar_estado_habitacion', habitacion_id=h.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div style="display: flex; gap: 8px; margin-bottom: 12px;">
                     <select name="estado" style="flex: 1; padding: 10px; border-radius: 8px; font-size: 12px;">
-                        <option value="Disponible">🟢 Liberar</option>
-                        <option value="Ocupada">🔴 Ocupada</option>
-                        <option value="Mantenimiento" selected>🟡 Mantenimiento</option>
+                        <option value="Disponible">Liberar</option>
+                        <option value="Ocupada">Ocupada</option>
+                        <option value="Mantenimiento" selected>Mantenimiento</option>
                     </select>
                     <button type="submit" class="btn-premium" style="padding: 10px 16px; font-size: 12px;">✓</button>
                 </div>
@@ -166,12 +166,12 @@
                     <td>
                         <div style="font-weight: 800; color: var(--accent); font-family: var(--font-sans);">$ {{ "{:,}".format(item.reserva.total_pago|int) }}</div>
                         <div style="font-size: 0.65rem; color: {% if item.reserva.pagado %}var(--success){% else %}var(--warning){% endif %}; font-weight: 700; text-transform: uppercase;">
-                            {{ 'Liquidado ✅' if item.reserva.pagado else 'Pendiente 💰' }}
+                            {{ 'Liquidado' if item.reserva.pagado else 'Pendiente' }}
                         </div>
                     </td>
                     <td style="text-align: right; padding-right: 32px;">
                         <span class="editorial-badge" style="
-                            {% if item.reserva.estado == 'checkin' %} background: rgba(16, 185, 129, 0.1); color: var(--success);
+                            {% if item.reserva.estado == 'checkin' %} background: rgba(78, 110, 88, 0.1); color: var(--success);
                             {% else %} background: rgba(255, 255, 255, 0.05); color: var(--text-muted);
                             {% endif %}
                         ">
