@@ -71,11 +71,21 @@ services:
       MAIL_SERVER: '${MAIL_SERVER}'
       MAIL_PORT: '${MAIL_PORT}'
       MAIL_USE_TLS: '${MAIL_USE_TLS}'
+      MAIL_USE_SSL: '${MAIL_USE_SSL:-}'
       MAIL_USERNAME: '${MAIL_USERNAME}'
       MAIL_PASSWORD: '${MAIL_PASSWORD}'
       MAIL_DEFAULT_SENDER: '${MAIL_DEFAULT_SENDER}'
       FLASK_APP: '${FLASK_APP}'
       FLASK_ENV: '${FLASK_ENV:-production}'
+      TRUST_PROXY: '${TRUST_PROXY:-false}'
+      ADMIN_JHONNY_PASS: '${ADMIN_JHONNY_PASS:-}'
+      ADMIN_EDWIN_PASS: '${ADMIN_EDWIN_PASS:-}'
+      RECEP_ANA_PASS: '${RECEP_ANA_PASS:-}'
+      TZ: America/Bogota
+    volumes:
+      # Sin volumen, los archivos subidos se pierden en cada despliegue.
+      - comprobantes:/app/app/static/uploads
+      - fotos_habitaciones:/app/app/static/img/habitaciones
     depends_on:
       postgres-db:
         condition: service_healthy
@@ -91,6 +101,8 @@ services:
 volumes:
   postgres_data:
   postgres_backups:
+  comprobantes:
+  fotos_habitaciones:
 
 networks:
   coolify:

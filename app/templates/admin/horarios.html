@@ -412,9 +412,12 @@
                 </td>
                 <td style="text-align: right;">
                     {% if not h.hora_salida %}
-                    <a href="{{ url_for('admin.finalizar_horario', id=h.id) }}" class="btn-end-shift" onclick="return confirm('¿Finalizar turno de {{ h.empleado.nombre }}?')">
-                        <i class="fas fa-sign-out-alt"></i> Finalizar Turno
-                    </a>
+                    <form action="{{ url_for('admin.finalizar_horario', id=h.id) }}" method="POST" style="display: inline;" onsubmit='return confirm({{ ("¿Finalizar turno de " ~ h.empleado.nombre ~ "?")|tojson }})'>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-end-shift" style="border: none; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Finalizar Turno
+                        </button>
+                    </form>
                     {% else %}
                     <span style="color: #9CA3AF; font-size: 0.8rem;">✓ Completado</span>
                     {% endif %}

@@ -470,7 +470,7 @@
           <div class="rc-line-detail">{{ r.fecha_inicio.strftime('%d/%m') }} → {{ r.fecha_fin.strftime('%d/%m/%Y')
             }}</div>
         </div>
-        <span class="rc-line-amount">${{ r.total_pago|currency }}</span>
+        <span class="rc-line-amount">${{ r.costo_alojamiento|currency }}</span>
       </div>
       {% endfor %}
 

@@ -36,7 +36,7 @@
                 <td class="text-muted">{{ usuario.email or '-' }}</td>
                 <td>
                     <span class="badge {% if usuario.rol == 'admin' %}badge-warning{% else %}badge-success{% endif %}">
-                        {{ 'Admin' if usuario.rol == 'admin' else 'Recepción' }}
+                        {{ 'Admin' if usuario.rol == 'admin' else 'Recepción' if usuario.rol == 'recepcionista' else (usuario.rol or 'Sin rol')|capitalize }}
                     </span>
                 </td>
                 <td>
@@ -52,9 +52,12 @@
                             <i class="fas fa-edit"></i>
                         </a>
                         {% if usuario.id != current_user.id %}
-                        <a href="{{ url_for('admin.toggle_usuario', id=usuario.id) }}" style="text-decoration: none; color: {{ 'var(--clr-success)' if not usuario.activo else 'var(--clr-warning)' }};" title="{{ 'Activar' if not usuario.activo else 'Desactivar' }}">
-                            <i class="fas {{ 'fa-check-circle' if not usuario.activo else 'fa-pause-circle' }}"></i>
-                        </a>
+                        <form action="{{ url_for('admin.toggle_usuario', id=usuario.id) }}" method="POST" style="display: inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer; color: {{ 'var(--clr-success)' if not usuario.activo else 'var(--clr-warning)' }};" title="{{ 'Activar' if not usuario.activo else 'Desactivar' }}">
+                                <i class="fas {{ 'fa-check-circle' if not usuario.activo else 'fa-pause-circle' }}"></i>
+                            </button>
+                        </form>
                         <form action="{{ url_for('admin.eliminar_usuario', id=usuario.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar usuario?')">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" style="background: none; border: none; padding: 0; cursor: pointer; color: #EF4444;" title="Eliminar">

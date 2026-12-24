@@ -23,4 +23,11 @@ class Habitacion(db.Model):
     capacidad_max = db.Column(db.Integer, default=2)
     imagen = db.Column(db.String(200))
     
+    @property
+    def imagen_ruta(self):
+        """Ruta dentro de static/. Los formularios guardan solo el nombre del archivo."""
+        if not self.imagen:
+            return None
+        return self.imagen if '/' in self.imagen else f'img/habitaciones/{self.imagen}'
+
     reservaciones = db.relationship('Reservacion', back_populates='habitacion')

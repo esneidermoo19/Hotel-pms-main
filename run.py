@@ -87,7 +87,9 @@ with app.app_context():
         )
         db.session.add(hotel_config)
         print("Configuración inicial del hotel creada con correo corporativo")
-    else:
+    elif not hotel_config.email or hotel_config.email == 'info@laorqui.com':
+        # Solo se corrige el valor de fábrica: el que guarde el administrador
+        # en Configuración no debe perderse en cada reinicio.
         hotel_config.email = 'laorquideahotel45@gmail.com'
         print("Correo del hotel actualizado a laorquideahotel45@gmail.com")
 

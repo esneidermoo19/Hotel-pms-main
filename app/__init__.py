@@ -1,9 +1,9 @@
 import os
-from flask import Flask, redirect, url_for
+from flask import Flask, flash, redirect, request, url_for
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_mail import Mail
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf.csrf import CSRFError, CSRFProtect
 from flask_migrate import Migrate
 from dotenv import load_dotenv
 
@@ -52,7 +52,9 @@ def create_app(config_class=None):
     @login_manager.user_loader
     def load_user(user_id):
         from app.models import User
-        return User.query.get(int(user_id))
+        user = db.session.get(User, int(user_id))
+        # Un usuario desactivado pierde también la sesión que ya tenía abierta.
+        return user if user and user.activo else None
 
     # 3. Registro de Blueprints (Módulos del Hotel)
     from .routes.recep import recep_bp
@@ -87,11 +89,30 @@ def create_app(config_class=None):
     from app.filters import register_filters
     register_filters(app)
 
+    from app.helpers.handlers import register_error_handlers
+    register_error_handlers(app)
+
+    @app.errorhandler(CSRFError)
+    def csrf_error(error):
+        flash('El formulario expiró por seguridad. Vuelva a intentarlo.', 'warning')
+        if request.path.startswith('/staff'):
+            return redirect(url_for('recep.dashboard'))
+        return redirect(url_for('cliente.home'))
+
+    @app.url_defaults
+    def versionar_estaticos(endpoint, values):
+        """Los estáticos se cachean un año: ?v= cambia cuando cambia el archivo."""
+        if endpoint == 'static' and values.get('filename') and 'v' not in values:
+            try:
+                ruta = os.path.join(app.static_folder, values['filename'])
+                values['v'] = int(os.stat(ruta).st_mtime)
+            except OSError:
+                pass
+
     @app.after_request
     def add_header(response):
         """Prevenir caché en páginas dinámicas pero permitir caché de 1 año en archivos estáticos (imágenes, CSS, JS)"""
-        from flask import request
-        if request.path.startswith('/static/'):
+        if request.path.startswith('/static/') and response.status_code < 400:
             response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
             response.headers.pop('Pragma', None)
             response.headers.pop('Expires', None)

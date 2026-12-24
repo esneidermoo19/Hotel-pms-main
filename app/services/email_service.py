@@ -8,9 +8,14 @@ from flask import current_app
 from datetime import datetime
 
 from app import mail, db
-from app.models import ConsumoPOS
 
 logger = logging.getLogger(__name__)
+
+
+def _e(valor):
+    """Escapa texto escrito por huéspedes antes de incluirlo en el HTML."""
+    return _html.escape(str(valor if valor is not None else '-'))
+
 
 # Valores que indican claramente que la credencial es un placeholder sin configurar.
 _PLACEHOLDER_PASSWORDS = {
@@ -139,24 +144,23 @@ class EmailService:
     def enviar_factura(factura, reserva, habitacion, config):
         if not reserva.email_cliente:
             return False
-        
+
         noches = (reserva.fecha_fin - reserva.fecha_inicio).days
-        
-        consumos = db.session.query(ConsumoPOS).filter_by(reservacion_id=reserva.id).all()
-        total_extras = sum(c.monto for c in consumos)
-        costo_alojamiento = factura.total - total_extras
-        
+
+        from app.services.facturacion_service import FacturacionService
+        consumos, _, costo_alojamiento = FacturacionService.detalle(factura)
+
         # Build consumption rows with better styling
         rows_consumos = ""
         for i, c in enumerate(consumos):
             bg_color = "#fdfafa" if i % 2 == 0 else "#ffffff"
             rows_consumos += f"""
             <tr style="background-color: {bg_color}; border-bottom: 1px solid #f0f0f0;">
-                <td style="padding: 15px; color: #4b5563; font-size: 14px;">{c.producto}</td>
+                <td style="padding: 15px; color: #4b5563; font-size: 14px;">{_e(c.producto)}</td>
                 <td style="padding: 15px; text-align: right; color: #111827; font-weight: 500; font-size: 14px;">${int(c.monto):,} COP</td>
             </tr>
             """
-            
+
         html_factura = f"""
         <!DOCTYPE html>
         <html>
@@ -169,7 +173,7 @@ class EmailService:
         </head>
         <body style="margin: 0; padding: 0; background-color: #f3f4f6;">
             <div style="max-width: 600px; margin: 40px auto; background-color: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid #e5e7eb;">
-                
+
                 <!-- Luxury Header -->
                 <div style="background-color: #1F1528; padding: 40px 20px; text-align: center; border-bottom: 4px solid #C5A059;">
                     <div style="color: #C5A059; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 10px;">Experiencia Exclusiva</div>
@@ -182,7 +186,7 @@ class EmailService:
                     <div style="text-align: center; margin-bottom: 40px;">
                         <div style="display: inline-block; padding: 8px 16px; background-color: #fef3c7; color: #92400e; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 15px;">FACTURA ELECTRÓNICA</div>
                         <h2 style="margin: 0; color: #111827; font-size: 24px;">No. {factura.numero_factura}</h2>
-                        <div style="color: #6b7280; font-size: 14px; margin-top: 5px;">Emitida el {datetime.now().strftime('%d de %B, %Y')}</div>
+                        <div style="color: #6b7280; font-size: 14px; margin-top: 5px;">Emitida el {factura.fecha_emision.strftime('%d/%m/%Y')}</div>
                     </div>
 
                     <!-- Guest Details -->
@@ -191,11 +195,11 @@ class EmailService:
                         <table style="width: 100%; border-collapse: collapse;">
                             <tr>
                                 <td style="color: #6b7280; font-size: 13px; padding: 4px 0;">Huésped</td>
-                                <td style="color: #111827; font-size: 13px; font-weight: 600; text-align: right;">{reserva.nombre_cliente}</td>
+                                <td style="color: #111827; font-size: 13px; font-weight: 600; text-align: right;">{_e(reserva.nombre_cliente)}</td>
                             </tr>
                             <tr>
                                 <td style="color: #6b7280; font-size: 13px; padding: 4px 0;">Identificación</td>
-                                <td style="color: #111827; font-size: 13px; font-weight: 600; text-align: right;">{reserva.cedula_nit}</td>
+                                <td style="color: #111827; font-size: 13px; font-weight: 600; text-align: right;">{_e(reserva.cedula_nit)}</td>
                             </tr>
                             <tr>
                                 <td style="color: #6b7280; font-size: 13px; padding: 4px 0;">Habitación</td>
@@ -247,7 +251,7 @@ class EmailService:
         </body>
         </html>
         """
-        
+
         return EmailService.enviar_correo(
             subject=f"Su factura de estancia {factura.numero_factura} - {config.nombre}",
             recipients=[reserva.email_cliente],
@@ -317,7 +321,7 @@ class EmailService:
                 </div>
 
                 <div style="padding: 40px; text-align: center;">
-                    <p style="color: #4b5563; font-size: 16px;">Estimado/a <strong>{reserva.nombre_cliente or 'huésped'}</strong>,</p>
+                    <p style="color: #4b5563; font-size: 16px;">Estimado/a <strong>{_e(reserva.nombre_cliente or 'huésped')}</strong>,</p>
                     <p style="color: #6b7280; font-size: 15px; line-height: 1.6;">Es un placer informarle que su reserva ha sido confirmada satisfactoriamente. Estamos preparando todo para su llegada.</p>
 
                     <div style="background-color: #f9fafb; padding: 35px; border-radius: 20px; border: 1px solid #f3f4f6; margin: 30px 0;">
@@ -329,7 +333,7 @@ class EmailService:
                         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                             <tr style="border-bottom: 1px solid #f3f4f6;">
                                 <td style="padding: 12px 0; color: #6b7280;">Huésped</td>
-                                <td style="padding: 12px 0; text-align: right; color: #111827; font-weight: 600;">{reserva.nombre_cliente or '-'}</td>
+                                <td style="padding: 12px 0; text-align: right; color: #111827; font-weight: 600;">{_e(reserva.nombre_cliente or '-')}</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #f3f4f6;">
                                 <td style="padding: 12px 0; color: #6b7280;">Habitación</td>
@@ -385,11 +389,11 @@ class EmailService:
     def enviar_cancelacion_reserva(reserva, habitacion, config):
         if not reserva.email_cliente:
             return False
-            
+
         nombre_hotel = config.nombre if config else "Hotel La Orquídea"
         num_hab = habitacion.numero if habitacion else "-"
         tipo_hab = habitacion.tipo if habitacion else ""
-        
+
         html_body = f"""
         <!DOCTYPE html>
         <html>
@@ -402,16 +406,16 @@ class EmailService:
         </head>
         <body style="margin: 0; padding: 0; background-color: #f3f4f6;">
             <div style="max-width: 600px; margin: 40px auto; background-color: #ffffff; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid #e5e7eb;">
-                
+
                 <div style="background-color: #1F1528; padding: 40px 20px; text-align: center; border-bottom: 4px solid #ef4444;">
                     <div style="color: #f87171; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 10px;">Notificación de Cancelación</div>
                     <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;">{nombre_hotel}</h1>
                 </div>
 
                 <div style="padding: 40px; text-align: center;">
-                    <p style="color: #4b5563; font-size: 16px;">Estimado/a <strong>{reserva.nombre_cliente}</strong>,</p>
+                    <p style="color: #4b5563; font-size: 16px;">Estimado/a <strong>{_e(reserva.nombre_cliente)}</strong>,</p>
                     <p style="color: #6b7280; font-size: 15px; line-height: 1.6;">Le confirmamos que su reserva con código <strong>{reserva.codigo}</strong> ha sido cancelada exitosamente.</p>
-                    
+
                     <div style="background-color: #fef2f2; padding: 25px; border-radius: 16px; border: 1px solid #fecaca; margin: 25px 0; text-align: left;">
                         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
                             <tr style="border-bottom: 1px solid #fee2e2;">
@@ -435,7 +439,7 @@ class EmailService:
         </body>
         </html>
         """
-        
+
         return EmailService.enviar_correo(
             subject=f"Cancelación de reserva #{reserva.codigo} - {nombre_hotel}",
             recipients=[reserva.email_cliente],

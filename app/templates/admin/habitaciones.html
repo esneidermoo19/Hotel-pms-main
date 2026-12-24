@@ -20,7 +20,7 @@
         
         <div class="room-image-container" style="position: relative; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 16px;">
             {% if hab.imagen %}
-            <img src="{{ url_for('static', filename='img/habitaciones/' + hab.imagen) }}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 16px;" loading="lazy" decoding="async">
+            <img src="{{ url_for('static', filename=hab.imagen_ruta) }}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 16px;" loading="lazy" decoding="async">
             {% else %}
             {% set default_img = 'default_simple.webp' %}
             {% if 'doble' in hab.tipo|lower %}

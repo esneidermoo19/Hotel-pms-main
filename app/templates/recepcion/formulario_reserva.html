@@ -230,7 +230,7 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
                     <div class="premium-input-group">
                         <label class="label-gold" for="telefono_huesped">Teléfono de Contacto</label>
-                        <input type="tel" id="telefono_huesped" name="telefono_huesped" class="input-elegant" placeholder="+57 3xx xxx xxxx">
+                        <input type="tel" id="telefono_huesped" name="telefono_huesped" class="input-elegant" required placeholder="+57 3xx xxx xxxx">
                     </div>
                     <div class="premium-input-group">
                         <label class="label-gold" for="email_huesped">Email de Facturación</label>
@@ -296,7 +296,7 @@
         const nit = document.getElementById('cedula_nit').value.trim();
         if (nit.length < 3) return;
         
-        fetch('/reportes/clientes/buscar/' + encodeURIComponent(nit))
+        fetch({{ url_for('reportes.buscar_cliente', nit='__NIT__')|tojson }}.replace('__NIT__', encodeURIComponent(nit)))
         .then(r => r.json())
         .then(data => {
             const foundDiv = document.getElementById('cliente_encontrado_div');
@@ -313,6 +313,9 @@
             } else {
                 foundDiv.style.display = 'none';
             }
+        })
+        .catch(() => {
+            document.getElementById('cliente_encontrado_div').style.display = 'none';
         });
     }
 

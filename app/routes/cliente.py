@@ -1,8 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_user, logout_user, current_user
-from werkzeug.security import generate_password_hash
 from app.models import User, Habitacion, Reservacion, ConfigHotel
 from app.services.email_service import EmailService
+from app.services.reservas_service import buscar_conflicto, cancelar_reserva
+from app.helpers.security import SecurityManager
 from app import db
 from datetime import datetime, timedelta
 
@@ -45,11 +46,15 @@ def habitaciones():
         if current_user.is_authenticated:
             email = current_user.email
         
-        ip_addr = request.remote_addr
+        # Detrás de un proxy, remote_addr es la misma para todos los huéspedes.
+        ip_addr = SecurityManager.get_client_ip()
         hace_24h = datetime.now() - timedelta(days=1)
         
+        mismo_origen = Reservacion.ip_address == ip_addr
+        if email:
+            mismo_origen = mismo_origen | (Reservacion.email_cliente == email)
         conteo_reservas = Reservacion.query.filter(
-            ((Reservacion.email_cliente == email) | (Reservacion.ip_address == ip_addr)),
+            mismo_origen,
             Reservacion.fecha_creacion >= hace_24h
         ).count()
         
@@ -58,19 +63,14 @@ def habitaciones():
             return redirect(url_for('cliente.habitaciones'))
         
         # 2. Verificar Disponibilidad
-        reserva_existente = Reservacion.query.filter(
-            Reservacion.habitacion_id == habitacion_id,
-            Reservacion.estado == 'activa',
-            ((Reservacion.fecha_inicio <= fecha_fin) & (Reservacion.fecha_fin >= fecha_inicio))
-        ).first()
-        
-        if reserva_existente:
+        en_mantenimiento = habitacion.estado == 'Mantenimiento' and fecha_inicio.date() == datetime.now().date()
+        if en_mantenimiento or buscar_conflicto(habitacion.id, fecha_inicio.date(), fecha_fin.date()):
             flash('La habitación no está disponible en las fechas seleccionadas.', 'danger')
             return redirect(url_for('cliente.habitaciones'))
         
         # 3. Crear Reserva en estado 'pendiente_pago'
         reserva = Reservacion(
-            habitacion_id=habitacion_id,
+            habitacion_id=habitacion.id,
             fecha_inicio=fecha_inicio,
             fecha_fin=fecha_fin,
             estado='pendiente_pago',
@@ -128,9 +128,21 @@ def procesar_pago(reserva_id):
         return redirect(url_for('cliente.home'))
     
     metodo = request.form.get('metodo_pago', 'efectivo')
+    if metodo not in ('nequi', 'efectivo'):
+        # Cualquier otro valor marcaba la reserva como pagada sin haber pagado.
+        flash('Seleccione un método de pago válido.', 'danger')
+        return redirect(url_for('cliente.pago', reserva_id=reserva.id))
+    
+    # Otro huésped pudo confirmar las mismas fechas mientras esta esperaba el pago.
+    if buscar_conflicto(reserva.habitacion_id, reserva.fecha_inicio.date(), reserva.fecha_fin.date(), excluir_id=reserva.id):
+        reserva.estado = 'cancelada'
+        db.session.commit()
+        flash('La habitación acaba de ser reservada por otro huésped en esas fechas. No realice el pago y elija otra habitación.', 'danger')
+        return redirect(url_for('cliente.habitaciones'))
+    
     reserva.metodo_pago = metodo
     config = ConfigHotel.query.first()
-    habitacion = Habitacion.query.get(reserva.habitacion_id)
+    habitacion = db.session.get(Habitacion, reserva.habitacion_id)
 
     if metodo == 'nequi':
         file = request.files.get('comprobante')
@@ -162,7 +174,7 @@ def procesar_pago(reserva_id):
         reserva.pagado = False
 
         if reserva.fecha_inicio.date() <= datetime.now().date():
-            if habitacion:
+            if habitacion and habitacion.estado == 'Disponible':
                 habitacion.estado = 'Ocupada'
 
         db.session.commit()
@@ -171,15 +183,6 @@ def procesar_pago(reserva_id):
         if reserva.email_estado == 'fallido':
             flash('Su reserva quedó confirmada, pero el correo no pudo enviarse. Guarde su código y el personal le contactará.', 'warning')
         flash(f'¡Reserva confirmada! Su código es {reserva.codigo}. El pago en efectivo se realizará al momento del Check-in.', 'success')
-        return redirect(url_for('cliente.home'))
-        
-    else:
-        # Compatibilidad con otros métodos anteriores si aplica
-        reserva.estado = 'activa'
-        reserva.pagado = True
-        db.session.commit()
-        EmailService.enviar_confirmacion_reserva(reserva, habitacion, config)
-        flash(f'¡Pago exitoso! Su reserva ha sido confirmada.', 'success')
         return redirect(url_for('cliente.home'))
 
 
@@ -192,13 +195,21 @@ def cliente_login():
         email = request.form.get('email', '').strip()
         password = request.form.get('password', '')
         
-        user = User.query.filter_by(email=email, rol='cliente').first()
+        rate_key = f"cliente_login_{SecurityManager.get_client_ip()}"
+        bloqueado, segundos, _ = SecurityManager.check_rate_limit(rate_key)
+        if bloqueado:
+            flash(f'Demasiados intentos fallidos. Intente de nuevo en {segundos // 60 + 1} minutos.', 'danger')
+            return render_template('cliente/login.html')
         
-        if user and user.check_password(password):
+        user = User.query.filter(db.func.lower(User.email) == email.lower(), User.rol == 'cliente').first()
+        
+        if user and user.activo and user.check_password(password):
             login_user(user)
+            SecurityManager.reset_attempts(rate_key)
             flash('¡Bienvenido de nuevo!', 'success')
             return redirect(url_for('cliente.mis_reservas'))
         else:
+            SecurityManager.record_failed_attempt(rate_key)
             flash('Credenciales incorrectas. Por favor, intente de nuevo.', 'danger')
             
     return render_template('cliente/login.html')
@@ -221,7 +232,11 @@ def cliente_registro():
             flash('Las contraseñas no coinciden.', 'danger')
         elif len(password) < 8:
             flash('La contraseña debe tener al menos 8 caracteres.', 'danger')
-        elif User.query.filter_by(email=email).first():
+        elif len(email) > 80:
+            flash('El correo electrónico es demasiado largo.', 'danger')
+        elif User.query.filter(
+            (db.func.lower(User.email) == email.lower()) | (db.func.lower(User.username) == email.lower())
+        ).first():
             flash('Este correo electrónico ya está registrado.', 'danger')
         else:
             new_user = User(
@@ -262,10 +277,7 @@ def cancelar_codigo():
             flash('Código de reserva no encontrado o ya fue cancelado.', 'danger')
             return redirect(url_for('cliente.cancelar_codigo'))
         
-        reserva.estado = 'cancelada'
-        if reserva.habitacion and reserva.habitacion.estado == 'Ocupada':
-            reserva.habitacion.estado = 'Disponible'
-            
+        cancelar_reserva(reserva)
         db.session.commit()
         
         habitacion = Habitacion.query.get(reserva.habitacion_id)
@@ -286,7 +298,7 @@ def mis_reservas():
     reservas = Reservacion.query.filter_by(usuario_id=current_user.id).order_by(Reservacion.fecha_creacion.desc()).all()
     return render_template('cliente/reservas.html', reservas=reservas)
 
-@cliente_bp.route('/cancelar/<int:reserva_id>')
+@cliente_bp.route('/cancelar/<int:reserva_id>', methods=['POST'])
 def cancelar(reserva_id):
     if not current_user.is_authenticated or getattr(current_user, 'rol', None) != 'cliente':
         flash('Acceso no autorizado.', 'danger')
@@ -298,10 +310,11 @@ def cancelar(reserva_id):
         flash('No tiene permiso para cancelar esta reserva.', 'danger')
         return redirect(url_for('cliente.mis_reservas'))
     
-    reserva.estado = 'cancelada'
-    if reserva.habitacion and reserva.habitacion.estado == 'Ocupada':
-        reserva.habitacion.estado = 'Disponible'
-        
+    if reserva.estado not in ('activa', 'pendiente_pago'):
+        flash('Esta reserva ya no se puede cancelar en línea.', 'warning')
+        return redirect(url_for('cliente.mis_reservas'))
+    
+    cancelar_reserva(reserva)
     db.session.commit()
     
     habitacion = Habitacion.query.get(reserva.habitacion_id)
