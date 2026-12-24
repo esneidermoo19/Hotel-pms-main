@@ -1,5 +1,6 @@
 import os
-from flask import Flask, flash, redirect, request, url_for
+import posixpath
+from flask import Flask, abort, flash, redirect, request, url_for
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_mail import Mail
@@ -108,6 +109,14 @@ def create_app(config_class=None):
                 values['v'] = int(os.stat(ruta).st_mtime)
             except OSError:
                 pass
+
+    @app.before_request
+    def proteger_archivos_subidos():
+        """Los comprobantes contienen datos personales: solo se sirven por recep.comprobante."""
+        if request.endpoint == 'static':
+            ruta = posixpath.normpath((request.view_args or {}).get('filename', '')).lower()
+            if ruta.split('/')[0] == 'uploads':
+                abort(404)
 
     @app.after_request
     def add_header(response):
