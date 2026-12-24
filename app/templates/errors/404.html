@@ -22,31 +22,24 @@
             background-color: var(--clr-bone);
             color: var(--clr-ink);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
         }
 
         .container {
             text-align: center;
-            padding: 2rem;
+            padding: 0 1.5rem 2rem;
             max-width: 500px;
-            animation: fadeIn 1.2s ease-out;
         }
 
         .error-code {
             font-family: 'Playfair Display', serif;
-            font-size: 8rem;
+            font-size: clamp(4.5rem, 20vw, 7rem);
             line-height: 1;
             margin: 0;
-            opacity: 0.1;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            letter-spacing: 0.2em;
+            color: #A39080;
         }
 
         h1 {
@@ -85,11 +78,6 @@
             font-size: 3rem;
             margin-bottom: 2rem;
             display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>

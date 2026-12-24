@@ -404,7 +404,7 @@
         
         <div class="room-mini-card">
             {% if habitacion and habitacion.imagen %}
-                <img src="{{ url_for('static', filename=habitacion.imagen) }}" alt="Habitación">
+                <img src="{{ url_for('static', filename=habitacion.imagen_ruta) }}" alt="Habitación">
             {% else %}
                 <img src="{{ url_for('static', filename='img/room_placeholder.png') }}" alt="Habitación">
             {% endif %}

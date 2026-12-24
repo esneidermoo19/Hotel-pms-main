@@ -101,6 +101,8 @@
         display: inline-block;
         padding: 1rem 2.5rem;
         border: 1px solid var(--clr-rose);
+        background: transparent;
+        cursor: pointer;
         color: var(--clr-rose);
         text-decoration: none;
         font-size: 0.75rem;
@@ -252,11 +254,11 @@
                     {% endif %}
 
                     {% if reserva.estado in ['activa', 'pendiente_pago'] %}
-                    <a href="{{ url_for('cliente.cancelar', reserva_id=reserva.id) }}" 
-                       class="btn-cancel-reserva" 
-                       onclick="return confirm('¿Está seguro de que desea cancelar esta reserva?')">
-                        Cancelar Reserva
-                    </a>
+                    <form method="POST" action="{{ url_for('cliente.cancelar', reserva_id=reserva.id) }}" style="margin: 0;"
+                          onsubmit="return confirm('¿Está seguro de que desea cancelar esta reserva?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-cancel-reserva">Cancelar Reserva</button>
+                    </form>
                     {% endif %}
                 </div>
             </div>

@@ -1,5 +1,4 @@
 import os
-import re
 import secrets
 from dotenv import load_dotenv
 
@@ -10,7 +9,9 @@ class Config:
     # 1. Obtener la URI y aplicar parches de compatibilidad
     raw_uri = os.getenv("DATABASE_URL", "").strip().replace('\r', '').replace('\n', '')
     
-    if raw_uri:
+    if raw_uri.startswith('sqlite:'):
+        SQLALCHEMY_DATABASE_URI = raw_uri
+    elif raw_uri:
         # Extraer el 'resto' después del esquema (después de : o ://)
         if "://" in raw_uri:
             rest = raw_uri.split("://", 1)[1]
@@ -61,16 +62,16 @@ class Config:
     RECEP_ANA_PASS = os.environ.get('RECEP_ANA_PASS')
 
     # 4. Configuración de Correo
-    MAIL_SERVER = os.environ.get('MAIL_SERVER', 'smtp.gmail.com')
-    MAIL_PORT = int(os.environ.get('MAIL_PORT', 587))
-    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'True').lower() == 'true'
-    MAIL_USE_SSL = os.environ.get('MAIL_USE_SSL', 'False').lower() == 'true'
+    # docker-compose pasa cadenas vacías cuando la variable no está definida,
+    # por eso se usa "or" en lugar del valor por defecto de environ.get.
+    MAIL_SERVER = os.environ.get('MAIL_SERVER') or 'smtp.gmail.com'
+    MAIL_PORT = int(os.environ.get('MAIL_PORT') or 587)
+    MAIL_USE_TLS = (os.environ.get('MAIL_USE_TLS') or 'True').lower() == 'true'
+    MAIL_USE_SSL = (os.environ.get('MAIL_USE_SSL') or 'False').lower() == 'true'
     MAIL_USERNAME = os.environ.get('MAIL_USERNAME')
     # Google muestra la App Password con espacios ("abcd efgh ijkl mnop");
     # SMTP la rechaza con 535 si se dejan, así que se normaliza aquí.
     _raw_pwd = os.environ.get('MAIL_PASSWORD') or ''
     MAIL_PASSWORD = ''.join(_raw_pwd.split()) or None
-    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER', 'Hotel Boutique La Orquidea <laorquideahotel45@gmail.com>')
+    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER') or 'Hotel Boutique La Orquidea <laorquideahotel45@gmail.com>'
 
-# Log de verificación
-print(f"DEBUG: URI final lista")

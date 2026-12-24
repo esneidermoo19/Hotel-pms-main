@@ -75,8 +75,8 @@
                 <div class="action-btn" style="border-color: var(--accent); background: var(--accent); color: var(--primary);"><i class="fas fa-user" aria-hidden="true"></i></div>
             </div>
             <div style="margin-bottom: 20px;">
-                <div style="font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ item.reserva.nombre_cliente }}</div>
-                <div style="font-size: 0.7rem; color: var(--text-dim);">Finaliza: {{ item.reserva.fecha_fin.strftime('%d %b') }}</div>
+                <div style="font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ item.reserva.nombre_cliente if item.reserva else 'Sin reserva asociada' }}</div>
+                {% if item.reserva %}<div style="font-size: 0.7rem; color: var(--text-dim);">Finaliza: {{ item.reserva.fecha_fin.strftime('%d %b') }}</div>{% endif %}
             </div>
             
             <div style="margin-bottom: 12px;">
@@ -91,8 +91,9 @@
                 </form>
             </div>
             
+            {% if item.reserva %}
             <div style="display: flex; gap: 8px;">
-                {% if item.reserva.estado == 'checkin' %}
+                {% if item.reserva.estado in ('checkin', 'facturada') %}
                 <form method="POST" action="{{ url_for('empleado.accion_reserva', reserva_id=item.reserva.id) }}" style="flex: 1;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="accion" value="checkout">
@@ -106,6 +107,7 @@
                 </form>
                 {% endif %}
             </div>
+            {% endif %}
         </div>
         {% endfor %}
 
@@ -153,7 +155,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for item in pendientes + pagadas %}
+                {% for item in pendientes + pagadas if item.reserva %}
                 <tr class="table-row">
                     <td style="padding: 24px 32px;">
                         <div style="font-weight: 800; font-size: 0.95rem;">{{ item.reserva.nombre_cliente }}</div>

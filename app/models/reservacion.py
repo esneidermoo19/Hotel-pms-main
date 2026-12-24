@@ -1,5 +1,6 @@
 from app import db
 from datetime import datetime
+from decimal import Decimal
 import secrets
 
 class Reservacion(db.Model):
@@ -45,6 +46,18 @@ class Reservacion(db.Model):
     empleado = db.relationship('Empleado', backref='reservas')
     usuario = db.relationship('User', backref='reservas')
     
+    @property
+    def saldo_pendiente(self):
+        """Valor de la reserva que todavía no está en ninguna factura."""
+        facturado = sum((f.total for f in self.facturas), Decimal('0'))
+        return Decimal(str(self.total_pago or 0)) - facturado
+
+    @property
+    def costo_alojamiento(self):
+        """total_pago incluye los consumos; aquí se descuentan."""
+        consumos = sum((c.monto for c in self.consumos_pos), Decimal('0'))
+        return Decimal(str(self.total_pago or 0)) - consumos
+
     @staticmethod
     def generar_codigo():
         while True:

@@ -407,8 +407,8 @@
             {% for item in occupations_pagadas %}
             <div class="habitacion-card pagada">
                 <div class="habitacion-numero">{{ item.habitacion.numero }}</div>
-                <div class="habitacion-huesped">{{ item.reserva.nombre_cliente }}</div>
-                <div class="habitacion-precio">${{ "{:,}".format(item.reserva.total_pago) }}</div>
+                <div class="habitacion-huesped">{{ item.reserva.nombre_cliente if item.reserva else 'Sin reserva asociada' }}</div>
+                {% if item.reserva %}<div class="habitacion-precio">${{ "{:,}".format(item.reserva.total_pago or 0) }}</div>{% endif %}
                 <form method="POST" action="{{ url_for('recep.cambiar_estado_habitacion', habitacion_id=item.habitacion.id) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="estado" value="Disponible">
@@ -509,33 +509,21 @@
 
 <script>
 function filterDashboard() {
-    const query = document.getElementById('dashboard-search').value.toLowerCase();
+    const query = document.getElementById('dashboard-search').value.trim().toLowerCase();
     const cards = document.querySelectorAll('.habitacion-card');
     
     cards.forEach(card => {
-        const numero = card.querySelector('.habitacion-numero')?.textContent.toLowerCase() || "";
-        const huesped = card.querySelector('.habitacion-huesped')?.textContent.toLowerCase() || "";
-        const tipo = card.querySelector('.habitacion-tipo')?.textContent.toLowerCase() || "";
-        
-        if (numero.includes(query) || huesped.includes(query) || tipo.includes(query)) {
-            card.style.display = "";
-            card.parentElement.parentElement.style.display = ""; // Show section if matches
-        } else {
-            card.style.display = "none";
-        }
+        const texto = ['.habitacion-numero', '.habitacion-huesped', '.habitacion-tipo']
+            .map(sel => card.querySelector(sel)?.textContent.toLowerCase() || '')
+            .join(' ');
+        card.style.display = texto.includes(query) ? '' : 'none';
     });
 
-    // Hide sections that have no visible cards
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-        const visibleCards = section.querySelectorAll('.habitacion-card[style=""]');
-        const habitacionGrid = section.querySelector('.habitacion-grid');
-        
-        if (habitacionGrid && visibleCards.length === 0) {
-            section.style.display = "none";
-        } else {
-            section.style.display = "";
-        }
+    // Ocultar las secciones de tarjetas que se quedan sin resultados
+    document.querySelectorAll('.section').forEach(section => {
+        const tarjetas = [...section.querySelectorAll('.habitacion-card')];
+        if (tarjetas.length === 0) return;
+        section.style.display = tarjetas.some(c => c.style.display !== 'none') ? '' : 'none';
     });
 }
 </script>

@@ -1,11 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_user, logout_user, login_required, current_user
-from werkzeug.security import check_password_hash
-from app.models import User, Empleado, TurnoEmpleado
+from app.models import User, Empleado
 from app import db
-from app.config import Config
 from app.helpers.security import SecurityManager
-from datetime import datetime, date
+from app.services.turnos_service import abrir_turno, cerrar_turno, turno_abierto
 from sqlalchemy import func
 
 staff_bp = Blueprint('staff', __name__)
@@ -46,18 +44,7 @@ def login():
             if user.rol != 'admin':
                 empleado = Empleado.query.filter_by(user_id=user.id).first()
                 if empleado:
-                    now = datetime.now()
-                    empleado.hora_entrada = now
-                    db.session.flush()
-                    
-                    # Crear registro de turno
-                    turno = TurnoEmpleado(
-                        empleado_id=empleado.id,
-                        fecha=now.date(),
-                        hora_entrada=now,
-                        estado='activo'
-                    )
-                    db.session.add(turno)
+                    abrir_turno(empleado)
                     db.session.commit()
             
             flash('¡Bienvenido!', 'success')
@@ -75,27 +62,16 @@ def login():
 @staff_bp.route('/logout')
 @login_required
 def logout():
-    now = datetime.now()
     user = current_user
     
     # Registrar hora de salida si es empleado
     if user.rol != 'admin':
         empleado = Empleado.query.filter_by(user_id=user.id).first()
         if empleado:
-            empleado.hora_salida = now
-            
-            # Cerrar registro de turno
-            turno = TurnoEmpleado.query.filter_by(
-                empleado_id=empleado.id,
-                fecha=now.date(),
-                estado='activo'
-            ).first()
+            turno = turno_abierto(empleado.id)
             if turno:
-                turno.hora_salida = now
-                turno.horas = turno.calcular_horas()
-                turno.estado = 'completado'
-            
-            db.session.commit()
+                cerrar_turno(turno)
+                db.session.commit()
     
     SecurityManager.log_audit_event('LOGOUT', True, username=user.username, details="Sesión cerrada correctamente")
     logout_user()

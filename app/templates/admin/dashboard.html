@@ -396,7 +396,7 @@
 {% set ocupadas = habitaciones|selectattr('estado', 'equalto', 'Ocupada')|list|length %}
 {% set mantenimiento = habitaciones|selectattr('estado', 'equalto', 'Mantenimiento')|list|length %}
 {% set total_habs = habitaciones|length %}
-{% set ocupacion_pct = ((ocupadas / total_habs * 100)|int) if total_habs > 0 else 0 %}
+{% set ocupacion_pct = ((ocupadas / total_habs * 100)|round|int) if total_habs > 0 else 0 %}
 {% set dispon_pct = ((disponibles / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
 {% set ocup_pct = ((ocupadas / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
 {% set mant_pct = ((mantenimiento / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
@@ -531,6 +531,7 @@
     </div>
 
     <!-- Operations Status -->
+    {% set ocupadas_ahora = habitaciones|selectattr('estado', 'equalto', 'Ocupada')|list|length %}
     <div class="chart-card">
         <div class="chart-header">
             <h3 class="chart-title"><i class="fas fa-tasks" style="color: var(--clr-taupe-ink);"></i> Resumen Operativo</h3>
@@ -539,9 +540,9 @@
 
         <div style="background: linear-gradient(135deg, var(--clr-ink) 0%, var(--clr-ink-light) 100%); border-radius: 16px; padding: 20px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
             <div>
-                <div style="color: var(--clr-taupe-ink); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Eficiencia de Servicio</div>
-                <div style="font-size: 1.8rem; font-weight: 700; margin-top: 2px;">98.4%</div>
-                <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 4px;">Operación continuada sin interrupciones</div>
+                <div style="color: var(--clr-taupe-ink); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Ocupación Actual</div>
+                <div style="font-size: 1.8rem; font-weight: 700; margin-top: 2px;">{{ (ocupadas_ahora * 100 / habitaciones|length)|round|int if habitaciones else 0 }}%</div>
+                <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 4px;">{{ ocupadas_ahora }} de {{ habitaciones|length }} habitaciones ocupadas</div>
             </div>
             <div style="width: 54px; height: 54px; background: rgba(197, 180, 165, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--clr-taupe-ink);">
                 <i class="fas fa-bolt"></i>
@@ -562,8 +563,8 @@
                 <div class="ops-box-lbl">Turnos Registrados</div>
             </div>
             <div class="ops-box">
-                <div class="ops-box-val" style="color: var(--clr-sage);">100%</div>
-                <div class="ops-box-lbl">Base de Datos Saludable</div>
+                <div class="ops-box-val" style="color: var(--clr-warning);">{{ reservas_verificacion|length }}</div>
+                <div class="ops-box-lbl">Pagos por Verificar</div>
             </div>
         </div>
     </div>

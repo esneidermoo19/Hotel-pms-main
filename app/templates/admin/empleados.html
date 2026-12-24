@@ -47,7 +47,7 @@
                     <td style="padding: 25px 30px;">
                         <div style="margin-bottom: 5px;">
                             <span class="badge" style="background: rgba(197, 180, 165, 0.1); color: var(--clr-taupe-ink); border: 1px solid rgba(197, 180, 165, 0.2);">
-                                @{{ usuarios[emp.user_id] if emp.user_id else 'sin_usuario' }}
+                                @{{ usuarios.get(emp.user_id, 'sin_usuario') }}
                             </span>
                         </div>
                         <div style="font-size: 13px; color: var(--clr-muted);">{{ emp.cargo }}</div>
@@ -66,7 +66,7 @@
                             <a href="{{ url_for('admin.editar_empleado', id=emp.id) }}" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: var(--clr-border); color: var(--clr-ink); text-decoration: none;" title="Editar">
                                 <i class="fas fa-pen"></i>
                             </a>
-                            <form action="{{ url_for('admin.eliminar_empleado', id=emp.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Está seguro de eliminar a {{ emp.nombre }}? Esta acción no se puede deshacer.')">
+                            <form action="{{ url_for('admin.eliminar_empleado', id=emp.id) }}" method="POST" style="display: inline;" onsubmit='return confirm({{ ("¿Está seguro de eliminar a " ~ emp.nombre ~ "? Se borrarán sus turnos y se desactivará su usuario. Esta acción no se puede deshacer.")|tojson }})'>
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: rgba(158, 74, 74, 0.2); color: var(--clr-rose); cursor: pointer;" title="Eliminar">
                                     <i class="fas fa-times"></i>

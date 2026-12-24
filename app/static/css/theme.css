@@ -536,6 +536,7 @@
 
     /* Formularios de dos columnas fijadas en línea: una sola en el teléfono */
     .main-content [style*="grid-template-columns: 1fr 1fr"]:not(.grid-rooms *) { grid-template-columns: minmax(0, 1fr) !important; gap: var(--space-4) !important; }
+    .main-content [style*="grid-template-columns: 1fr 1fr"] > [style*="grid-column"] { grid-column: auto !important; }
     .main-content :is(.elegant-card, .form-panel-elegant, .registration-panel, .room-luxury-card, .resumen-habitacion, .form-card, .formulario-cargo, .historial-panel) { padding: var(--space-5) !important; }
     .main-content .elegant-card:has(> .table-wrapper, > table) { padding: 0 !important; }
     .main-content :is(.admission-container, .consumo-layout) { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }

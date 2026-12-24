@@ -1,18 +1,24 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from app.models import Habitacion, Reservacion, ConsumoPOS, Factura, ConfigHotel, ClienteFactura
-from app import db, mail
-from flask_mail import Message
+from app import db
 from datetime import datetime, timedelta
-from flask_login import login_required, current_user
+from flask_login import current_user
 from app.helpers.rbac import admin_required, empleado_required
-from sqlalchemy import func
+from app.services.facturacion_service import FacturacionService
+from app.services.reservas_service import ESTADOS_ESTANCIA
 
 reportes_bp = Blueprint('reportes', __name__)
 
-def enviar_factura_email(factura, reserva, habitacion, config):
-    """Envía la factura por correo electrónico usando EmailService"""
-    from app.services.email_service import EmailService
-    return EmailService.enviar_factura(factura, reserva, habitacion, config)
+# Reservas que nunca llegaron a confirmarse: no cuentan como ingreso.
+ESTADOS_SIN_INGRESO = ('cancelada', 'pendiente_pago')
+
+
+def leer_fecha(valor):
+    """Convierte AAAA-MM-DD en datetime; None si falta o no es válida."""
+    try:
+        return datetime.strptime(valor or '', '%Y-%m-%d')
+    except ValueError:
+        return None
 
 
 
@@ -22,22 +28,23 @@ def historial():
     fecha_inicio = request.args.get('fecha_inicio')
     fecha_fin = request.args.get('fecha_fin')
     habitacion_id = request.args.get('habitacion_id')
+    desde = leer_fecha(fecha_inicio)
+    hasta = leer_fecha(fecha_fin)
     
     query = Reservacion.query
     
-    if fecha_inicio:
-        query = query.filter(Reservacion.fecha_creacion >= datetime.strptime(fecha_inicio, '%Y-%m-%d'))
-    if fecha_fin:
-        fin = datetime.strptime(fecha_fin, '%Y-%m-%d') + timedelta(days=1)
-        query = query.filter(Reservacion.fecha_creacion < fin)
-    if habitacion_id and habitacion_id != '':
+    if desde:
+        query = query.filter(Reservacion.fecha_creacion >= desde)
+    if hasta:
+        query = query.filter(Reservacion.fecha_creacion < hasta + timedelta(days=1))
+    if habitacion_id and habitacion_id.isdigit():
         query = query.filter(Reservacion.habitacion_id == int(habitacion_id))
     
     reservas = query.order_by(Reservacion.fecha_creacion.desc()).all()
     
     habitaciones = Habitacion.query.all()
     
-    total_ingresos = sum(r.total_pago for r in reservas)
+    total_ingresos = sum(r.total_pago or 0 for r in reservas if r.estado not in ESTADOS_SIN_INGRESO)
     
     return render_template('reportes/historial.html', 
                          reservas=reservas, 
@@ -50,19 +57,22 @@ def historial():
 @reportes_bp.route('/resumen_diario')
 @admin_required
 def resumen_diario():
-    fecha = request.args.get('fecha', datetime.now().strftime('%Y-%m-%d'))
-    fecha_dt = datetime.strptime(fecha, '%Y-%m-%d')
+    fecha_dt = leer_fecha(request.args.get('fecha')) or datetime.combine(datetime.now().date(), datetime.min.time())
+    fecha = fecha_dt.strftime('%Y-%m-%d')
     
     reservas = Reservacion.query.filter(
         Reservacion.fecha_creacion >= fecha_dt,
-        Reservacion.fecha_creacion < fecha_dt + timedelta(days=1)
+        Reservacion.fecha_creacion < fecha_dt + timedelta(days=1),
+        Reservacion.estado.notin_(ESTADOS_SIN_INGRESO)
     ).all()
     
-    ingresos_noches = sum(r.total_pago for r in reservas)
+    # total_pago ya incluye los consumos: aquí va solo el alojamiento.
+    ingresos_noches = sum(r.costo_alojamiento for r in reservas)
     
     consumos = ConsumoPOS.query.join(Reservacion).filter(
-        Reservacion.fecha_creacion >= fecha_dt,
-        Reservacion.fecha_creacion < fecha_dt + timedelta(days=1)
+        ConsumoPOS.fecha >= fecha_dt,
+        ConsumoPOS.fecha < fecha_dt + timedelta(days=1),
+        Reservacion.estado != 'cancelada'
     ).all()
     
     ingresos_pos = sum(c.monto for c in consumos)
@@ -73,7 +83,7 @@ def resumen_diario():
     for hab in habitaciones:
         reservas_hab = [r for r in reservas if r.habitacion_id == hab.id]
         consumos_hab = [c for c in consumos if c.reservacion.habitacion_id == hab.id]
-        total_hab = sum(r.total_pago for r in reservas_hab) + sum(c.monto for c in consumos_hab)
+        total_hab = sum(r.costo_alojamiento for r in reservas_hab) + sum(c.monto for c in consumos_hab)
         if total_hab > 0:
             detalle_habitaciones.append({
                 'habitacion': hab,
@@ -97,7 +107,10 @@ def resumen_diario():
 @empleado_required
 def facturacion():
     reservacion_id = request.args.get('reservacion_id')
-    reservas_activas = Reservacion.query.filter_by(estado='activa').all()
+    reservas_activas = [
+        r for r in Reservacion.query.filter(Reservacion.estado.in_(ESTADOS_ESTANCIA)).all()
+        if r.saldo_pendiente > 0
+    ]
     
     config = ConfigHotel.query.first()
     if not config:
@@ -111,7 +124,7 @@ def facturacion():
         consumos = ConsumoPOS.query.filter_by(reservacion_id=reserva.id).all()
         
         total_extras = sum(c.monto for c in consumos)
-        costo_noches = reserva.total_pago - total_extras
+        costo_noches = reserva.costo_alojamiento
         
         return render_template('reportes/factura_imprimir.html',
                              reserva=reserva,
@@ -119,6 +132,7 @@ def facturacion():
                              consumos=consumos,
                              costo_noches=costo_noches,
                              total_extras=total_extras,
+                             total=reserva.total_pago,
                              config=config,
                              factura=None)
     
@@ -127,75 +141,39 @@ def facturacion():
 @reportes_bp.route('/generar_factura', methods=['POST'])
 @empleado_required
 def generar_factura():
+    reserva = Reservacion.query.get_or_404(request.form.get('reservacion_id', type=int) or 0)
+    enviar_email = request.form.get('enviar_email', 'no') == 'si'
     try:
-        reservacion_id = request.form.get('reservacion_id')
-        reserva = Reservacion.query.get_or_404(reservacion_id)
-        
-        direccion = request.form.get('direccion_cliente', '')
-        metodo_pago = request.form.get('metodo_pago', 'Efectivo')
-        enviar_email = request.form.get('enviar_email', 'no') == 'si'
-        
-        ultimo_numero = Factura.query.order_by(Factura.id.desc()).first()
-        if ultimo_numero:
-            try:
-                ultimo_num = int(ultimo_numero.numero_factura.split('-')[-1])
-                nuevo_numero = f"FACE-{datetime.now().year}-{(ultimo_num + 1):04d}"
-            except:
-                nuevo_numero = f"FACE-{datetime.now().year}-{(ultimo_numero.id + 1):04d}"
-        else:
-            nuevo_numero = f"FACE-{datetime.now().year}-0001"
-        
-        subtotal = reserva.total_pago
-        impuesto = 0
-        total = subtotal
-        
-        factura = Factura(
-            reservacion_id=reserva.id,
-            numero_factura=nuevo_numero,
-            subtotal=subtotal,
-            impuesto=impuesto,
-            total=total,
-            nombre_cliente=reserva.nombre_cliente,
-            nit_cliente=reserva.cedula_nit,
-            tipo_documento=reserva.tipo_documento,
-            direccion_cliente=direccion,
-            metodo_pago=metodo_pago,
-            estado='pagada',
-            email_cliente=reserva.email_cliente
+        if reserva.estado not in ESTADOS_ESTANCIA:
+            raise ValueError(f'La reserva {reserva.codigo} no se puede facturar (estado: {reserva.estado}).')
+        factura = FacturacionService.facturar(
+            reserva,
+            metodo_pago=request.form.get('metodo_pago'),
+            direccion=request.form.get('direccion_cliente', ''),
         )
-        db.session.add(factura)
-        db.session.flush()
-        
-        reserva.estado = 'facturada'
-        
-        # Enviar email si se pidió
-        if enviar_email and reserva.email_cliente:
-            config = ConfigHotel.query.first()
-            habitacion = reserva.habitacion
-            try:
-                email_enviado = enviar_factura_email(factura, reserva, habitacion, config)
-                if email_enviado:
-                    factura.correo_enviado = True
-            except Exception as e:
-                print(f"Error enviando correo: {e}")
-        
+        if reserva.habitacion.estado == 'Ocupada':
+            reserva.estado = 'facturada'
         db.session.commit()
-    
-        flash(f'Factura {nuevo_numero} generada exitosamente.', 'success')
-    except Exception as e:
+        flash(f'Factura {factura.numero_factura} generada exitosamente.', 'success')
+        if enviar_email and not FacturacionService.enviar(factura):
+            flash('La factura no se pudo enviar por correo.', 'warning')
+    except ValueError as e:
         db.session.rollback()
-        flash(f'Error: {str(e)}', 'danger')
+        flash(str(e), 'warning')
     
-    return redirect(url_for('reportes.lista_facturas'))
+    # La lista de reportes es solo para administradores.
+    if current_user.rol == 'admin':
+        return redirect(url_for('reportes.lista_facturas'))
+    return redirect(url_for('empleado.lista_facturas'))
 
 @reportes_bp.route('/factura_gen/<int:reservacion_id>')
-@login_required
+@empleado_required
 def generar_factura_get(reservacion_id):
     reserva = Reservacion.query.get_or_404(reservacion_id)
     habitacion = reserva.habitacion
-    config = ConfigHotel.query.first()
+    config = ConfigHotel.query.first() or ConfigHotel()
     consumos = ConsumoPOS.query.filter_by(reservacion_id=reserva.id).all()
-    costo_noches = reserva.total_pago - sum(c.monto for c in consumos)
+    costo_noches = reserva.costo_alojamiento
     return render_template('reportes/factura_generar.html', 
                         reserva=reserva, habitacion=habitacion, config=config,
                         consumos=consumos, costo_noches=costo_noches)
@@ -210,13 +188,9 @@ def config_hotel():
         db.session.commit()
     
     if request.method == 'POST':
-        config.nit = request.form.get('nit')
-        config.nombre = request.form.get('nombre')
-        config.direccion = request.form.get('direccion')
-        config.ciudad = request.form.get('ciudad')
-        config.telefono = request.form.get('telefono')
-        config.email = request.form.get('email')
-        config.web = request.form.get('web')
+        for campo in ('nit', 'nombre', 'direccion', 'ciudad', 'telefono', 'email', 'web', 'nequi_numero'):
+            if campo in request.form:
+                setattr(config, campo, request.form.get(campo).strip())
         db.session.commit()
         flash('Configuración del hotel actualizada.', 'success')
         return redirect(url_for('reportes.config_hotel'))
@@ -224,15 +198,12 @@ def config_hotel():
     return render_template('reportes/config_hotel.html', config=config)
 
 @reportes_bp.route('/imprimir_factura/<int:factura_id>')
-@login_required
+@empleado_required
 def imprimir_factura(factura_id):
     factura = Factura.query.get_or_404(factura_id)
-    reserva = Reservacion.query.get(factura.reservacion_id)
-    habitacion = Habitacion.query.get(reserva.habitacion_id)
-    consumos = ConsumoPOS.query.filter_by(reservacion_id=reserva.id).all()
-    
-    total_extras = sum(c.monto for c in consumos)
-    costo_noches = reserva.total_pago - total_extras
+    reserva = factura.reservacion
+    habitacion = reserva.habitacion
+    consumos, total_extras, costo_noches = FacturacionService.detalle(factura)
     
     config = ConfigHotel.query.first()
     if not config:
@@ -246,6 +217,7 @@ def imprimir_factura(factura_id):
                           consumos=consumos,
                           costo_noches=costo_noches,
                           total_extras=total_extras,
+                          total=factura.total,
                           config=config,
                           factura=factura)
 
@@ -255,19 +227,14 @@ def lista_facturas():
     facturas = Factura.query.order_by(Factura.fecha_emision.desc()).all()
     return render_template('reportes/lista_facturas.html', facturas=facturas)
 
-@reportes_bp.route('/facturas/reenviar/<int:factura_id>')
+@reportes_bp.route('/facturas/reenviar/<int:factura_id>', methods=['POST'])
 @admin_required
 def reenviar_factura(factura_id):
     factura = Factura.query.get_or_404(factura_id)
-    reserva = Reservacion.query.get(factura.reservacion_id)
-    habitacion = Habitacion.query.get(reserva.habitacion_id)
-    config = ConfigHotel.query.first()
+    reserva = factura.reservacion
     
     if reserva and reserva.email_cliente:
-        email_enviado = enviar_factura_email(factura, reserva, habitacion, config)
-        if email_enviado:
-            factura.correo_enviado = True
-            db.session.commit()
+        if FacturacionService.enviar(factura):
             flash(f'Factura enviada a {reserva.email_cliente}', 'success')
         else:
             flash('Error al enviar el correo. Verifique que el email sea válido.', 'danger')

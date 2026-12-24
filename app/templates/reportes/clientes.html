@@ -283,6 +283,7 @@
                         <option value="nit">NIT (Empresa)</option>
                         <option value="cedula">Cédula de Ciudadanía</option>
                         <option value="cedula_extranjeria">Cédula Extranjería</option>
+                        <option value="pasaporte">Pasaporte</option>
                     </select>
                 </div>
 
@@ -354,7 +355,7 @@
                     <td style="color: var(--clr-muted); font-size: 0.9rem;">{{ c.email or '—' }}</td>
                     <td style="color: var(--clr-muted); font-size: 0.9rem;">{{ c.telefono or '—' }}</td>
                     <td style="text-align: right;">
-                        <button class="action-btn" title="Editar" onclick="editClient('{{ c.nit }}', '{{ c.nombre }}', '{{ c.tipo_documento }}', '{{ c.email }}', '{{ c.telefono }}', '{{ c.direccion }}')">
+                        <button class="action-btn" title="Editar" onclick='editClient({{ c.nit|tojson }}, {{ c.nombre|tojson }}, {{ (c.tipo_documento or "nit")|tojson }}, {{ (c.email or "")|tojson }}, {{ (c.telefono or "")|tojson }}, {{ (c.direccion or "")|tojson }})'>
                             <i class="fas fa-edit"></i>
                         </button>
                     </td>

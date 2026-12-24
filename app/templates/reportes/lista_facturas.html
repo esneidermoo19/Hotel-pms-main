@@ -332,9 +332,10 @@
                         <i class="fas fa-print" aria-hidden="true"></i>
                     </a>
                     {% if f.email_cliente %}
-                    <a href="{{ url_for('reportes.reenviar_factura', factura_id=f.id) }}" class="btn-accion email" title="Reenviar Email" onclick="return confirm('¿Reenviar factura a {{ f.email_cliente }}?')">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
+                    <form method="POST" action="{{ url_for('reportes.reenviar_factura', factura_id=f.id) }}" style="display: inline;" onsubmit='return confirm({{ ("¿Reenviar factura a " ~ f.email_cliente ~ "?")|tojson }})'>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-accion email" title="Reenviar Email" style="border: none; cursor: pointer;"><i class="fas fa-envelope" aria-hidden="true"></i></button>
+                    </form>
                     {% endif %}
                 </td>
             </tr>

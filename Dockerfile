@@ -19,6 +19,8 @@ ENV FLASK_APP=run.py
 ENV FLASK_ENV=production
 ENV PORT=5000
 ENV WEB_CONCURRENCY=3
+# Turnos, facturas y reservas usan la hora local del hotel
+ENV TZ=America/Bogota
 
 # Expose port
 EXPOSE 5000

@@ -449,7 +449,7 @@
   </div>
   <div class="ov-item accent">
     <span class="ov-label">Facturadas</span>
-    <span class="ov-value">{{ reservas|selectattr('estado','equalto','facturada')|list|length }}</span>
+    <span class="ov-value">{{ reservas|selectattr('facturas')|list|length }}</span>
     <span class="ov-detail">de {{ reservas|length }} totales</span>
   </div>
 </div>
@@ -491,7 +491,7 @@
         <td>
           <div class="cell-stack">
             <span class="cell-main">{{ r.nombre_cliente }}</span>
-            <span class="cell-sub">{{ r.cedula_nit }}</span>
+            <span class="cell-sub">{{ r.cedula_nit or '' }}</span>
           </div>
         </td>
         <td class="cell-stay">
@@ -499,7 +499,7 @@
           <span class="arr">→</span>
           {{ r.fecha_fin.strftime('%d/%m/%Y') }}
         </td>
-        <td class="cell-money">${{ r.total_pago|currency }}</td>
+        <td class="cell-money">${{ (r.total_pago or 0)|currency }}</td>
         <td style="text-align:center">
           <span class="pill {{ r.estado }}">{{ r.estado }}</span>
         </td>
