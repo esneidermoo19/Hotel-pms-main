@@ -621,7 +621,7 @@
             
             {% if res.comprobante_pago %}
             <div style="margin-top: 15px;">
-                <a href="{{ url_for('static', filename='uploads/comprobantes/' ~ res.comprobante_pago) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: var(--clr-ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; background: var(--clr-taupe-light); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--clr-taupe-light); width: 100%; justify-content: center;">
+                <a href="{{ url_for('recep.comprobante', reserva_id=res.id) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: var(--clr-ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; background: var(--clr-taupe-light); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--clr-taupe-light); width: 100%; justify-content: center;">
                     <i class="fas fa-file-invoice-dollar"></i> Ver Comprobante
                 </a>
             </div>

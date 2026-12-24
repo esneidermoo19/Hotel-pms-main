@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, current_app, render_template, request, redirect, send_from_directory, url_for, flash
 from app.models import Habitacion, Reservacion, Empleado
 from app import db
 from datetime import datetime
+import os
 from flask_login import current_user
 from app.helpers.rbac import empleado_required
 from app.services.email_service import EmailService
@@ -15,6 +16,19 @@ recep_bp = Blueprint('recep', __name__)
 @empleado_required
 def index():
     return redirect(url_for('recep.dashboard'))
+
+@recep_bp.route('/comprobante/<int:reserva_id>')
+@empleado_required
+def comprobante(reserva_id):
+    """Comprobante de pago de una reserva, visible solo para el personal."""
+    reserva = db.get_or_404(Reservacion, reserva_id)
+    carpeta = os.path.join(current_app.static_folder, 'uploads', 'comprobantes')
+    if not reserva.comprobante_pago or not os.path.isfile(os.path.join(carpeta, reserva.comprobante_pago)):
+        flash('El archivo del comprobante no está disponible. Pídalo de nuevo al huésped.', 'warning')
+        return redirect(url_for('recep.dashboard'))
+    respuesta = send_from_directory(carpeta, reserva.comprobante_pago)
+    respuesta.headers['X-Content-Type-Options'] = 'nosniff'
+    return respuesta
 
 @recep_bp.route('/dashboard')
 @empleado_required
