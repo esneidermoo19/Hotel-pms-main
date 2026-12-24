@@ -6,19 +6,19 @@
     <title>500 - Error Interno</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --clr-ink: #0F0F0F;
-            --clr-bone: #F9F8F6;
-            --clr-rose: #B28E8E;
-            --radius-md: 12px;
+            --clr-bone: #FAF8F5;
+            --clr-rose: #9E4A4A;
+            --radius-md: 6px;
         }
 
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: var(--clr-bone);
             color: var(--clr-ink);
             display: flex;
@@ -58,22 +58,20 @@
 
         p {
             font-size: 1.1rem;
-            color: #666;
+            color: #6B655E;
             margin-bottom: 2.5rem;
             line-height: 1.6;
         }
 
         .btn {
             display: inline-block;
-            padding: 1.2rem 2.5rem;
+            padding: 0.9rem 1.75rem;
             background: var(--clr-rose);
             color: white;
             text-decoration: none;
             border-radius: var(--radius-md);
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            font-size: 0.8rem;
+            font-size: 0.95rem;
             transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
@@ -99,7 +97,6 @@
 <body>
     <div class="error-code">500</div>
     <div class="container">
-        <span class="orchid-icon">🕯️</span>
         <h1>Susurro en el Sistema</h1>
         <p>Hemos tenido un inconveniente técnico inesperado. Nuestro equipo ha sido notificado y estamos trabajando para restaurar la calma.</p>
         <a href="/" class="btn">Volver al Inicio</a>

@@ -12,7 +12,7 @@
     <a href="{{ url_for('admin.nuevo_empleado') }}" class="btn-primary" style="width: auto; padding: 14px 25px; display: flex; align-items: center; gap: 10px; text-decoration: none;">
         <i class="fas fa-plus"></i> Añadir Empleado
     </a>
-    <a href="{{ url_for('admin.reportes_empleados') }}" class="btn-liberar" style="width: auto; padding: 14px 25px; display: flex; align-items: center; gap: 10px; border-color: var(--clr-taupe); color: var(--clr-taupe); text-decoration: none;">
+    <a href="{{ url_for('admin.reportes_empleados') }}" class="btn-liberar" style="width: auto; padding: 14px 25px; display: flex; align-items: center; gap: 10px; border-color: var(--clr-taupe); color: var(--clr-taupe-ink); text-decoration: none;">
         <i class="fas fa-chart-bar"></i> Ver Reportes
     </a>
 </div>
@@ -35,26 +35,26 @@
                 <tr style="transition: all 0.3s ease;">
                     <td style="padding: 25px 30px;">
                         <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 45px; height: 45px; background: var(--clr-bone); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.2rem; color: var(--clr-taupe); border: 1px solid var(--clr-border);">
+                            <div style="width: 45px; height: 45px; background: var(--clr-bone); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.2rem; color: var(--clr-taupe-ink); border: 1px solid var(--clr-border);">
                                 {{ emp.nombre[0] | upper }}
                             </div>
                             <div>
                                 <strong style="display: block; font-size: 16px; color: var(--clr-ink);">{{ emp.nombre }}</strong>
-                                <span style="font-size: 12px; color: var(--clr-taupe); text-transform: uppercase; letter-spacing: 0.05em;">ID: #{{ emp.id }}</span>
+                                <span style="font-size: 12px; color: var(--clr-taupe-ink); text-transform: uppercase; letter-spacing: 0.05em;">ID: #{{ emp.id }}</span>
                             </div>
                         </div>
                     </td>
                     <td style="padding: 25px 30px;">
                         <div style="margin-bottom: 5px;">
-                            <span class="badge" style="background: rgba(197, 180, 165, 0.1); color: var(--clr-taupe); border: 1px solid rgba(197, 180, 165, 0.2);">
+                            <span class="badge" style="background: rgba(197, 180, 165, 0.1); color: var(--clr-taupe-ink); border: 1px solid rgba(197, 180, 165, 0.2);">
                                 @{{ usuarios[emp.user_id] if emp.user_id else 'sin_usuario' }}
                             </span>
                         </div>
-                        <div style="font-size: 13px; color: #777;">{{ emp.cargo }}</div>
+                        <div style="font-size: 13px; color: var(--clr-muted);">{{ emp.cargo }}</div>
                     </td>
                     <td style="padding: 25px 30px;">
                         <div style="font-size: 14px; color: var(--clr-ink);">{{ emp.telefono or '—' }}</div>
-                        <div style="font-size: 12px; color: #999;">{{ emp.email or '—' }}</div>
+                        <div style="font-size: 12px; color: var(--clr-muted);">{{ emp.email or '—' }}</div>
                     </td>
                     <td style="padding: 25px 30px; text-align: center;">
                         <span class="badge {{ 'badge-success' if emp.activo else 'badge-danger' }}" style="padding: 8px 15px; border-radius: 20px;">
@@ -63,12 +63,12 @@
                     </td>
                     <td style="padding: 25px 30px; text-align: right;">
                         <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                            <a href="{{ url_for('admin.editar_empleado', id=emp.id) }}" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: #EEE; color: var(--clr-ink); text-decoration: none;" title="Editar">
+                            <a href="{{ url_for('admin.editar_empleado', id=emp.id) }}" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: var(--clr-border); color: var(--clr-ink); text-decoration: none;" title="Editar">
                                 <i class="fas fa-pen"></i>
                             </a>
                             <form action="{{ url_for('admin.eliminar_empleado', id=emp.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Está seguro de eliminar a {{ emp.nombre }}? Esta acción no se puede deshacer.')">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: rgba(178, 142, 142, 0.2); color: var(--clr-rose); cursor: pointer;" title="Eliminar">
+                                <button type="submit" class="btn-liberar" style="width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border-color: rgba(158, 74, 74, 0.2); color: var(--clr-rose); cursor: pointer;" title="Eliminar">
                                     <i class="fas fa-times"></i>
                                 </button>
                             </form>

@@ -17,12 +17,12 @@
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 700;
-    color: #1F1528;
+    color: var(--clr-ink);
     margin: 4px 0 0 0;
 }
 
 .horarios-title p {
-    color: #6B7280;
+    color: var(--clr-muted);
     font-size: 0.95rem;
     margin-top: 4px;
 }
@@ -31,15 +31,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #FEF3C7;
-    color: #92400E;
+    background: var(--clr-warning-bg);
+    color: var(--clr-warning);
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    border: 1px solid #FDE68A;
+    border: 1px solid var(--clr-warning-border);
 }
 
 /* Form Card */
@@ -48,14 +48,14 @@
     border-radius: 18px;
     padding: 24px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     margin-bottom: 30px;
 }
 
 .form-card-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     margin-bottom: 15px;
     display: flex;
     align-items: center;
@@ -74,22 +74,22 @@
     min-width: 250px;
     padding: 12px 16px;
     border-radius: 12px;
-    border: 1px solid #D1D5DB;
+    border: 1px solid var(--clr-border-strong);
     font-size: 0.95rem;
-    color: #1F1528;
-    background: #F9FAFB;
+    color: var(--clr-ink);
+    background: var(--clr-subtle);
     outline: none;
     transition: all 0.2s ease;
 }
 
 .shift-form select:focus {
-    border-color: #1F1528;
+    border-color: var(--clr-ink);
     background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(31, 21, 40, 0.1);
+    box-shadow: 0 0 0 3px rgba(15, 15, 15, 0.1);
 }
 
 .btn-start-shift {
-    background: #10B981;
+    background: var(--clr-sage);
     color: white;
     border: none;
     padding: 12px 24px;
@@ -104,9 +104,9 @@
 }
 
 .btn-start-shift:hover {
-    background: #059669;
+    background: var(--clr-sage);
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 6px 15px rgba(78, 110, 88, 0.25);
 }
 
 /* Stats Row */
@@ -122,7 +122,7 @@
     border-radius: 18px;
     padding: 22px 24px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     position: relative;
     overflow: hidden;
 }
@@ -132,13 +132,13 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #1F1528 0%, #C5A059 100%);
+    background: linear-gradient(90deg, var(--clr-ink) 0%, var(--clr-taupe) 100%);
 }
 
 .stat-label-lux {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -146,7 +146,7 @@
 .stat-value-lux {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     margin-top: 4px;
     line-height: 1.1;
 }
@@ -156,7 +156,7 @@
     background: #FFFFFF;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     box-shadow: 0 10px 25px rgba(0,0,0,0.04);
     margin-bottom: 40px;
 }
@@ -167,7 +167,7 @@
 }
 
 .custom-table th {
-    background: #1F1528;
+    background: var(--clr-ink);
     color: #FFFFFF;
     padding: 18px 24px;
     text-align: left;
@@ -179,14 +179,14 @@
 
 .custom-table td {
     padding: 18px 24px;
-    border-bottom: 1px solid #F3F4F6;
-    color: #374151;
+    border-bottom: 1px solid var(--clr-subtle);
+    color: var(--clr-ink-light);
     font-size: 0.92rem;
     vertical-align: middle;
 }
 
 .custom-table tr:hover td {
-    background-color: #F9FAFB;
+    background-color: var(--clr-subtle);
 }
 
 /* Badges */
@@ -203,34 +203,34 @@
 }
 
 .badge-status.activo {
-    background: #ECFDF5;
-    color: #047857;
-    border: 1px solid #A7F3D0;
+    background: var(--clr-sage-bg);
+    color: var(--clr-sage);
+    border: 1px solid var(--clr-sage-border);
 }
 
 .badge-status.completado {
-    background: #F3F4F6;
-    color: #4B5563;
-    border: 1px solid #E5E7EB;
+    background: var(--clr-subtle);
+    color: var(--clr-ink-light);
+    border: 1px solid var(--clr-border);
 }
 
 .pulse-dot {
     width: 8px;
     height: 8px;
-    background: #10B981;
+    background: var(--clr-sage);
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 0 rgba(78, 110, 88, 0.7);
     animation: pulse-ring 1.8s infinite;
 }
 
 @keyframes pulse-ring {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(78, 110, 88, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(78, 110, 88, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(78, 110, 88, 0); }
 }
 
 .btn-end-shift {
-    background: #EF4444;
+    background: var(--clr-rose);
     color: white;
     padding: 8px 16px;
     border-radius: 10px;
@@ -244,9 +244,9 @@
 }
 
 .btn-end-shift:hover {
-    background: #DC2626;
+    background: var(--clr-rose);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    box-shadow: 0 4px 12px rgba(158, 74, 74, 0.25);
 }
 
 /* Empty State */
@@ -259,26 +259,26 @@
 .empty-icon-box {
     width: 70px;
     height: 70px;
-    background: #F9FAFB;
+    background: var(--clr-subtle);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
     font-size: 2rem;
-    color: #9CA3AF;
-    border: 1px solid #F3F4F6;
+    color: var(--clr-muted);
+    border: 1px solid var(--clr-subtle);
 }
 
 .empty-state-card h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     margin: 0 0 8px 0;
 }
 
 .empty-state-card p {
-    color: #6B7280;
+    color: var(--clr-muted);
     font-size: 0.9rem;
     margin: 0;
 }
@@ -297,7 +297,7 @@
     </div>
 
     <div>
-        <a href="{{ url_for('admin.gestionar_empleados') }}" class="btn-secondary" style="background: #FFFFFF; border: 1px solid #E5E7EB; padding: 12px 20px; border-radius: 12px; color: #1F1528; text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
+        <a href="{{ url_for('admin.gestionar_empleados') }}" class="btn-secondary" style="background: #FFFFFF; border: 1px solid var(--clr-border); padding: 12px 20px; border-radius: 12px; color: var(--clr-ink); text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
             <i class="fas fa-arrow-left"></i> Volver a Empleados
         </a>
     </div>
@@ -308,7 +308,7 @@
 <!-- Quick Shift Start Form -->
 <div class="form-card animated stagger-2">
     <div class="form-card-title">
-        <i class="fas fa-user-plus" style="color: #C5A059;"></i> Registrar Entrada de Turno
+        <i class="fas fa-user-plus" style="color: var(--clr-taupe-ink);"></i> Registrar Entrada de Turno
     </div>
     
     <form action="{{ url_for('admin.iniciar_horario') }}" method="POST" class="shift-form">
@@ -337,19 +337,19 @@
             <div class="pulse-dot"></div>
             {% endif %}
         </div>
-        <div style="font-size: 0.8rem; color: #6B7280; margin-top: 6px;">Colaboradores laborando en este momento</div>
+        <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 6px;">Colaboradores laborando en este momento</div>
     </div>
 
     <div class="stat-card-lux">
         <div class="stat-label-lux">Productividad Semanal</div>
-        <div class="stat-value-lux">{{ "%.1f"|format(horarios|sum(attribute='horas')) }} <span style="font-size: 1.1rem; color: #6B7280; font-weight: 500;">hrs</span></div>
-        <div style="font-size: 0.8rem; color: #6B7280; margin-top: 6px;">Total de horas acumuladas esta semana</div>
+        <div class="stat-value-lux">{{ "%.1f"|format(horarios|sum(attribute='horas')) }} <span style="font-size: 1.1rem; color: var(--clr-muted); font-weight: 500;">hrs</span></div>
+        <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 6px;">Total de horas acumuladas esta semana</div>
     </div>
 
     <div class="stat-card-lux">
         <div class="stat-label-lux">Total Turnos de la Semana</div>
         <div class="stat-value-lux">{{ horarios|length }}</div>
-        <div style="font-size: 0.8rem; color: #6B7280; margin-top: 6px;">Registros de entrada contabilizados</div>
+        <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 6px;">Registros de entrada contabilizados</div>
     </div>
 </div>
 
@@ -372,31 +372,31 @@
             <tr>
                 <td>
                     <div style="display: flex; align-items: center; gap: 14px;">
-                        <div style="width: 42px; height: 42px; background: #1F1528; color: #C5A059; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;">
+                        <div style="width: 42px; height: 42px; background: var(--clr-ink); color: var(--clr-taupe-ink); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;">
                             {{ h.empleado.nombre[0]|upper if h.empleado else '?' }}
                         </div>
                         <div>
-                            <strong style="display: block; font-size: 0.95rem; color: #111827;">{{ h.empleado.nombre if h.empleado else 'Desconocido' }}</strong>
-                            <span style="font-size: 0.78rem; color: #6B7280;">{{ h.empleado.cargo if h.empleado else '-' }}</span>
+                            <strong style="display: block; font-size: 0.95rem; color: var(--clr-ink);">{{ h.empleado.nombre if h.empleado else 'Desconocido' }}</strong>
+                            <span style="font-size: 0.78rem; color: var(--clr-muted);">{{ h.empleado.cargo if h.empleado else '-' }}</span>
                         </div>
                     </div>
                 </td>
                 <td>
-                    <div style="font-size: 0.95rem; color: #111827; font-weight: 600;">{{ h.hora_entrada.strftime('%H:%M') if h.hora_entrada else '-' }}</div>
-                    <div style="font-size: 0.78rem; color: #6B7280;">{{ h.hora_entrada.strftime('%d/%m/%Y') if h.hora_entrada else '-' }}</div>
+                    <div style="font-size: 0.95rem; color: var(--clr-ink); font-weight: 600;">{{ h.hora_entrada.strftime('%H:%M') if h.hora_entrada else '-' }}</div>
+                    <div style="font-size: 0.78rem; color: var(--clr-muted);">{{ h.hora_entrada.strftime('%d/%m/%Y') if h.hora_entrada else '-' }}</div>
                 </td>
                 <td>
                     {% if h.hora_salida %}
-                    <div style="font-size: 0.95rem; color: #111827; font-weight: 600;">{{ h.hora_salida.strftime('%H:%M') }}</div>
-                    <div style="font-size: 0.78rem; color: #6B7280;">{{ h.hora_salida.strftime('%d/%m/%Y') }}</div>
+                    <div style="font-size: 0.95rem; color: var(--clr-ink); font-weight: 600;">{{ h.hora_salida.strftime('%H:%M') }}</div>
+                    <div style="font-size: 0.78rem; color: var(--clr-muted);">{{ h.hora_salida.strftime('%d/%m/%Y') }}</div>
                     {% else %}
-                    <span style="color: #9CA3AF; font-style: italic; font-size: 0.85rem;">En progreso...</span>
+                    <span style="color: var(--clr-muted); font-style: italic; font-size: 0.85rem;">En progreso...</span>
                     {% endif %}
                 </td>
                 <td style="text-align: center;">
-                    <div style="font-size: 1.1rem; font-weight: 700; color: #111827;">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: var(--clr-ink);">
                         {{ "%.1f"|format(h.horas) if h.horas else ('%.1f'|format(h.calcular_horas()) if h.hora_entrada else '0.0') }}
-                        <span style="font-size: 0.78rem; font-weight: 400; color: #6B7280;">hrs</span>
+                        <span style="font-size: 0.78rem; font-weight: 400; color: var(--clr-muted);">hrs</span>
                     </div>
                 </td>
                 <td style="text-align: center;">
@@ -416,7 +416,7 @@
                         <i class="fas fa-sign-out-alt"></i> Finalizar Turno
                     </a>
                     {% else %}
-                    <span style="color: #9CA3AF; font-size: 0.8rem;">✓ Completado</span>
+                    <span style="color: var(--clr-muted); font-size: 0.8rem;">✓ Completado</span>
                     {% endif %}
                 </td>
             </tr>

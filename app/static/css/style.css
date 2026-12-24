@@ -44,7 +44,7 @@
     font-size: var(--font-size-xs);
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    color: #6B7280;
+    color: var(--clr-muted);
     font-weight: 700;
 }
 
@@ -161,7 +161,7 @@
 
 /* Misc */
 .no-data {
-    color: #6B7280;
+    color: var(--clr-muted);
     font-style: italic;
     padding: var(--space-10);
     text-align: center;
@@ -203,7 +203,7 @@ th {
     font-size: var(--font-size-xs);
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #6B7280;
+    color: var(--clr-muted);
     font-weight: 700;
     border-bottom: 1.5px solid var(--clr-border);
 }

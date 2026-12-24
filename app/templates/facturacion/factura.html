@@ -57,7 +57,7 @@
         /* Asegurar que la tarjeta de la factura ocupe todo el ancho y sea visible */
         .elegant-card {
             box-shadow: none !important;
-            border: 1px solid #ddd !important;
+            border: 1px solid var(--clr-border) !important;
             max-width: 100% !important;
             width: 100% !important;
             margin: 0 !important;
@@ -80,7 +80,7 @@
 </style>
 
 <div class="page-header no-print">
-    <h1 class="animated stagger-1">📄 Resumen de Cuenta</h1>
+    <h1 class="animated stagger-1"><i class="fas fa-file-invoice" aria-hidden="true"></i> Resumen de Cuenta</h1>
     <p><a href="{{ url_for('recep.dashboard') }}" class="btn-outline">← Volver al Panel de Recepción</a></p>
 </div>
 
@@ -96,7 +96,7 @@
     
     <!-- Cuadrícula de Datos -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 50px;">
-        <div style="background: rgba(15, 5, 29, 0.02); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary-dark);">
+        <div style="background: rgba(15, 15, 15, 0.02); padding: 25px; border-radius: 16px; border-left: 5px solid var(--primary-dark);">
             <h4 style="margin: 0 0 15px 0; text-transform: uppercase; font-size: 11px; color: var(--text-muted); letter-spacing: 1px; font-weight: 700;">Huésped Titular</h4>
             <p style="margin: 5px 0; font-weight: 700; font-size: 18px; color: var(--primary-dark);">{{ reserva.nombre_cliente }}</p>
             <p style="margin: 2px 0; color: var(--text-light); font-size: 14px;">{{ reserva.tipo_documento|capitalize }}: {{ reserva.cedula_nit }}</p>
@@ -106,7 +106,7 @@
             {% endif %}
         </div>
         
-        <div style="background: rgba(197, 160, 89, 0.03); padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent-gold);">
+        <div style="background: rgba(197, 180, 165, 0.03); padding: 25px; border-radius: 16px; border-left: 5px solid var(--accent-gold);">
             <h4 style="margin: 0 0 15px 0; text-transform: uppercase; font-size: 11px; color: var(--text-muted); letter-spacing: 1px; font-weight: 700;">Detalle Estancia</h4>
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;">
                 <span>Habitación:</span> <strong style="color: var(--primary-dark);">{{ habitacion.numero }} ({{ habitacion.tipo }})</strong>
@@ -149,7 +149,7 @@
             {% endfor %}
         </tbody>
         <tfoot>
-            <tr style="background: rgba(197, 160, 89, 0.05);">
+            <tr style="background: rgba(197, 180, 165, 0.05);">
                 <td style="padding: 25px 15px; font-size: 18px; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; border-radius: 0 0 0 12px;">Total General</td>
                 <td style="text-align: right; padding: 25px 15px; font-size: 32px; font-weight: 800; color: var(--accent-gold-rich); border-radius: 0 0 12px 0;">${{ reserva.total_pago|currency }}</td>
             </tr>
@@ -160,7 +160,7 @@
         <form method="POST" style="display: inline;">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn-gold" style="padding: 18px 40px; font-size: 15px;">
-                ✅ Registrar Pago y Finalizar
+                <i class="fas fa-check" aria-hidden="true"></i> Registrar Pago y Finalizar
             </button>
         </form>
         
@@ -175,7 +175,7 @@
     </div>
 </div>
     
-    <div style="text-align: center; color: var(--text-light); font-size: 12px; margin-top: 30px; border-top: 1px dotted #ccc; padding-top: 20px;">
+    <div style="text-align: center; color: var(--text-light); font-size: 12px; margin-top: 30px; border-top: 1px dotted var(--clr-border-strong); padding-top: 20px;">
         <p style="margin: 0;">Esta es una representación física de una factura digital de propiedad interna.</p>
         <p style="margin: 5px 0 0 0;">Gracias por su preferencia en <strong>La Orquídea</strong>.</p>
     </div>

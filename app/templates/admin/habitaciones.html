@@ -28,7 +28,7 @@
             {% elif 'suite' in hab.tipo|lower %}
                 {% set default_img = 'default_suite.webp' %}
             {% endif %}
-            <img src="{{ url_for('static', filename='img/habitaciones/' ~ default_img) }}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 16px; border: 1px solid rgba(197, 160, 89, 0.2);" loading="lazy" decoding="async">
+            <img src="{{ url_for('static', filename='img/habitaciones/' ~ default_img) }}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 16px; border: 1px solid rgba(197, 180, 165, 0.2);" loading="lazy" decoding="async">
             {% endif %}
             <div style="position: absolute; top: 15px; right: 15px;">
                 <span class="badge badge-{{ 'disponible' if hab.estado == 'Disponible' else 'ocupada' if hab.estado == 'Ocupada' else 'mantenimiento' }}">
@@ -49,7 +49,7 @@
                 {% if hab.estado != 'Ocupada' %}
                 <form action="{{ url_for('admin.eliminar_habitacion', id=hab.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar esta habitación?')">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="btn-gold" style="padding: 10px; border-radius: 10px; background: #EF4444; border-color: #EF4444; cursor: pointer; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;" title="Eliminar">
+                    <button type="submit" class="btn-gold" style="padding: 10px; border-radius: 10px; background: var(--clr-rose); border-color: var(--clr-rose); cursor: pointer; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;" title="Eliminar">
                         <i class="fas fa-trash-alt"></i>
                     </button>
                 </form>
@@ -64,7 +64,7 @@
             </p>
         </div>
         
-        <div style="background: rgba(197, 160, 89, 0.03); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(197, 160, 89, 0.05);">
+        <div style="background: rgba(197, 180, 165, 0.03); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(197, 180, 165, 0.05);">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px;">
                 <div><i class="fas fa-bed" style="margin-right: 5px; color: var(--primary-mid);"></i> <strong>Camas:</strong> {{ hab.cantidad_camas }}</div>
                 <div><i class="fas fa-users" style="margin-right: 5px; color: var(--primary-mid);"></i> <strong>Capacidad:</strong> {{ hab.capacidad_max }}</div>
@@ -72,10 +72,10 @@
         </div>
         
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            {% if hab.tiene_bano_privado %}<span style="font-size: 11px; background: #f0fdf4; padding: 4px 10px; border-radius: 20px; color: #166534; border: 1px solid #dcfce7;"><i class="fas fa-bath"></i> Baño</span>{% endif %}
-            {% if hab.tiene_aire %}<span style="font-size: 11px; background: #eff6ff; padding: 4px 10px; border-radius: 20px; color: #1e40af; border: 1px solid #dbeafe;"><i class="fas fa-snowflake"></i> A/C</span>{% endif %}
-            {% if hab.wifi %}<span style="font-size: 11px; background: #fffbeb; padding: 4px 10px; border-radius: 20px; color: #92400e; border: 1px solid #fef3c7;"><i class="fas fa-wifi"></i> WiFi</span>{% endif %}
-            {% if hab.tiene_television %}<span style="font-size: 11px; background: #f8fafc; padding: 4px 10px; border-radius: 20px; color: #334155; border: 1px solid #f1f5f9;"><i class="fas fa-tv"></i> TV</span>{% endif %}
+            {% if hab.tiene_bano_privado %}<span style="font-size: 11px; background: var(--clr-sage-bg); padding: 4px 10px; border-radius: 20px; color: var(--clr-sage); border: 1px solid var(--clr-sage-bg);"><i class="fas fa-bath"></i> Baño</span>{% endif %}
+            {% if hab.tiene_aire %}<span style="font-size: 11px; background: var(--clr-info-bg); padding: 4px 10px; border-radius: 20px; color: var(--clr-info); border: 1px solid var(--clr-info-bg);"><i class="fas fa-snowflake"></i> A/C</span>{% endif %}
+            {% if hab.wifi %}<span style="font-size: 11px; background: var(--clr-warning-bg); padding: 4px 10px; border-radius: 20px; color: var(--clr-warning); border: 1px solid var(--clr-warning-bg);"><i class="fas fa-wifi"></i> WiFi</span>{% endif %}
+            {% if hab.tiene_television %}<span style="font-size: 11px; background: var(--clr-subtle); padding: 4px 10px; border-radius: 20px; color: var(--clr-info); border: 1px solid var(--clr-subtle);"><i class="fas fa-tv"></i> TV</span>{% endif %}
         </div>
     </div>
     {% endfor %}

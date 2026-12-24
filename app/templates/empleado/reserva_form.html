@@ -58,13 +58,13 @@
         </div>
 
         <!-- Sección de Menores -->
-        <div class="form-group" style="margin-top: 24px; padding: 32px; background: rgba(212, 175, 55, 0.05); border: 1px solid var(--accent); border-radius: 12px;">
+        <div class="form-group" style="margin-top: 24px; padding: 32px; background: rgba(197, 180, 165, 0.05); border: 1px solid var(--accent); border-radius: 12px;">
             <label style="display: flex; align-items: center; gap: 16px; cursor: pointer;">
                 <input type="checkbox" id="hay_menores" name="hay_menores" value="si" style="width: 20px; height: 20px;">
                 <span style="font-size: 1.1rem; color: var(--accent); font-weight: 800;">¿Huésped acompañado de menores?</span>
             </label>
             
-            <div id="seccion_menores" style="display: none; margin-top: 32px; border-top: 1px solid rgba(212, 175, 55, 0.2); padding-top: 32px;">
+            <div id="seccion_menores" style="display: none; margin-top: 32px; border-top: 1px solid rgba(197, 180, 165, 0.2); padding-top: 32px;">
                 <div class="form-group">
                     <label>Cantidad de menores</label>
                     <input type="number" id="cantidad_menores" name="cantidad_menores" class="form-control" min="1" max="10" value="1" style="max-width: 120px;">
@@ -76,7 +76,7 @@
         </div>
 
         <div style="margin-top: 48px; border-top: 1px solid var(--border); padding-top: 48px; display: flex; gap: 24px;">
-            <button type="submit" class="btn-premium" style="flex: 2; height: 64px; font-size: 1rem; letter-spacing: 4px;">CONFIRMAR RESERVACIÓN 🛎️</button>
+            <button type="submit" class="btn-premium" style="flex: 2; height: 64px; font-size: 1rem; letter-spacing: 4px;">CONFIRMAR RESERVACIÓN <i class="fas fa-concierge-bell" aria-hidden="true"></i></button>
             <a href="{{ url_for('empleado.recepcion') }}" class="btn-premium btn-outline" style="flex: 1; height: 64px; display: flex; align-items: center; justify-content: center;">CANCELAR</a>
         </div>
     </form>

@@ -4,18 +4,18 @@
 
 {% block content %}
 <div class="no-print" style="margin-bottom: 20px;">
-    <button onclick="window.print()" class="btn-gold">🖨️ Imprimir Factura</button>
+    <button onclick="window.print()" class="btn-gold"><i class="fas fa-print" aria-hidden="true"></i> Imprimir Factura</button>
     <a href="{{ url_for('recep.dashboard') }}" class="btn-purple">← Volver a Recepción</a>
 </div>
 
 {% if reserva.email_cliente %}
-<div class="no-print elegant-card" style="max-width: 800px; margin: 20px auto; background: #e8f5e9; border: 2px solid var(--success-green);">
-    <h3 style="margin: 0 0 15px 0;">📧 Enviar Factura Electrónica</h3>
+<div class="no-print elegant-card" style="max-width: 800px; margin: 20px auto; background: var(--clr-sage-bg); border: 2px solid var(--success-green);">
+    <h3 style="margin: 0 0 15px 0;"><i class="fas fa-envelope" aria-hidden="true"></i> Enviar Factura Electrónica</h3>
     <p style="margin: 0 0 15px 0;">El cliente <strong>{{ reserva.email_cliente }}</strong> tiene correo registrado.</p>
     <form method="POST" action="{{ url_for('reportes.generar_factura') }}" style="display: inline;">
         <input type="hidden" name="reservacion_id" value="{{ reserva.id }}">
         <input type="hidden" name="enviar_email" value="si">
-        <button type="submit" class="btn-gold">✅ Generar y Enviar por Email</button>
+        <button type="submit" class="btn-gold"><i class="fas fa-check" aria-hidden="true"></i> Generar y Enviar por Email</button>
     </form>
     <form method="POST" action="{{ url_for('reportes.generar_factura') }}" style="display: inline; margin-left: 10px;">
         <input type="hidden" name="reservacion_id" value="{{ reserva.id }}">
@@ -25,35 +25,35 @@
 </div>
 {% else %}
 <div class="no-print elegant-card" style="max-width: 800px; margin: 20px auto;">
-    <h3 style="margin: 0 0 15px 0;">⚠️ Sin correo registrado</h3>
+    <h3 style="margin: 0 0 15px 0;"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Sin correo registrado</h3>
     <p>El huésped no tiene email registrado. ¿ generar factura?</p>
     <form method="POST" action="{{ url_for('reportes.generar_factura') }}" style="display: inline;">
         <input type="hidden" name="reservacion_id" value="{{ reserva.id }}">
         <input type="hidden" name="enviar_email" value="no">
-        <button type="submit" class="btn-gold">✅ Generar Factura</button>
+        <button type="submit" class="btn-gold"><i class="fas fa-check" aria-hidden="true"></i> Generar Factura</button>
     </form>
     <a href="{{ url_for('recep.dashboard') }}" class="btn-purple" style="margin-left: 10px;">Cancelar</a>
 </div>
 {% endif %}
 
-<div class="factura" style="background: white; padding: 30px; max-width: 800px; margin: 0 auto; border: 1px solid #ddd;">
-    <div style="text-align: center; border-bottom: 2px solid #4a235a; padding-bottom: 20px; margin-bottom: 20px;">
+<div class="factura" style="background: white; padding: 30px; max-width: 800px; margin: 0 auto; border: 1px solid var(--clr-border);">
+    <div style="text-align: center; border-bottom: 2px solid var(--clr-ink); padding-bottom: 20px; margin-bottom: 20px;">
         <img src="{{ url_for('static', filename='img/logo.png') }}" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 10px;">
-        <h1 style="font-family: var(--font-headings); color: #1F1528; margin: 5px 0;">{{ config.nombre }}</h1>
-        <p style="margin: 5px 0; color: #666;">NIT: {{ config.nit }}</p>
-        <p style="margin: 5px 0; color: #666;">{{ config.direccion }}</p>
-        <p style="margin: 5px 0; color: #666;">{{ config.ciudad }}, Colombia</p>
-        <p style="margin: 5px 0; color: #666;">Tel: {{ config.telefono }}</p>
+        <h1 style="font-family: var(--font-headings); color: var(--clr-ink); margin: 5px 0;">{{ config.nombre }}</h1>
+        <p style="margin: 5px 0; color: var(--clr-muted);">NIT: {{ config.nit }}</p>
+        <p style="margin: 5px 0; color: var(--clr-muted);">{{ config.direccion }}</p>
+        <p style="margin: 5px 0; color: var(--clr-muted);">{{ config.ciudad }}, Colombia</p>
+        <p style="margin: 5px 0; color: var(--clr-muted);">Tel: {{ config.telefono }}</p>
     </div>
     
     <div style="text-align: center; margin-bottom: 25px;">
-        <h2 style="background: #4a235a; color: white; padding: 10px; display: inline-block; border-radius: 5px;">FACTURA ELECTRÓNICA DE VENTA</h2>
+        <h2 style="background: var(--clr-ink); color: white; padding: 10px; display: inline-block; border-radius: 5px;">FACTURA ELECTRÓNICA DE VENTA</h2>
         <p style="margin-top: 10px;"><strong>No.:</strong> FACE-{{ "%04d"|format(reserva.id) }}</p>
     </div>
     
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
-            <p style="margin: 5px 0; font-size: 12px; color: #666;">DATOS DEL CLIENTE</p>
+        <div style="background: var(--clr-subtle); padding: 15px; border-radius: 8px;">
+            <p style="margin: 5px 0; font-size: 12px; color: var(--clr-muted);">DATOS DEL CLIENTE</p>
             <p style="margin: 5px 0;"><strong>Nombre:</strong> {{ reserva.nombre_cliente }}</p>
             <p style="margin: 5px 0;"><strong>Tipo Documento:</strong> 
                 {% if reserva.tipo_documento == 'cedula' %}Cédula
@@ -64,8 +64,8 @@
             <p style="margin: 5px 0;"><strong>No. Identificación:</strong> {{ reserva.cedula_nit }}</p>
             <p style="margin: 5px 0;"><strong>Teléfono:</strong> {{ reserva.telefono_cliente }}</p>
         </div>
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
-            <p style="margin: 5px 0; font-size: 12px; color: #666;">DATOS DE LA RESERVA</p>
+        <div style="background: var(--clr-subtle); padding: 15px; border-radius: 8px;">
+            <p style="margin: 5px 0; font-size: 12px; color: var(--clr-muted);">DATOS DE LA RESERVA</p>
             <p style="margin: 5px 0;"><strong>Habitación:</strong> {{ habitacion.numero }} - {{ habitacion.tipo }}</p>
             <p style="margin: 5px 0;"><strong>Fecha Ingreso:</strong> {{ reserva.fecha_inicio.strftime('%Y-%m-%d') }}</p>
             <p style="margin: 5px 0;"><strong>Fecha Salida:</strong> {{ reserva.fecha_fin.strftime('%Y-%m-%d') }}</p>
@@ -75,13 +75,13 @@
     
     <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
         <thead>
-            <tr style="background: #4a235a; color: white;">
+            <tr style="background: var(--clr-ink); color: white;">
                 <th style="text-align: left; padding: 12px;">Concepto</th>
                 <th style="text-align: right; padding: 12px;">Valor</th>
             </tr>
         </thead>
         <tbody>
-            <tr style="border-bottom: 1px solid #ddd;">
+            <tr style="border-bottom: 1px solid var(--clr-border);">
                 <td style="padding: 12px;">
                     Alojamiento ({{ ((reserva.fecha_fin - reserva.fecha_inicio).days) }} noches) - Hab. {{ habitacion.numero }}
                 </td>
@@ -89,24 +89,24 @@
             </tr>
             
             {% for consumo in consumos %}
-            <tr style="border-bottom: 1px solid #ddd;">
+            <tr style="border-bottom: 1px solid var(--clr-border);">
                 <td style="padding: 12px;">
                     {{ consumo.producto }}
-                    <br><small style="color: #999;">{{ consumo.fecha.strftime('%Y-%m-%d %H:%M') }}</small>
+                    <br><small style="color: var(--clr-muted);">{{ consumo.fecha.strftime('%Y-%m-%d %H:%M') }}</small>
                 </td>
                 <td style="text-align: right; padding: 12px;">${{ "%.0f"|format(consumo.monto) }} COP</td>
             </tr>
             {% endfor %}
         </tbody>
         <tfoot>
-            <tr style="background: #f8f9fa;">
+            <tr style="background: var(--clr-subtle);">
                 <td style="padding: 15px; font-size: 18px; font-weight: bold;">TOTAL A PAGAR</td>
-                <td style="text-align: right; padding: 15px; font-size: 22px; font-weight: bold; color: #4a235a;">${{ "%.0f"|format(reserva.total_pago) }} COP</td>
+                <td style="text-align: right; padding: 15px; font-size: 22px; font-weight: bold; color: var(--clr-ink);">${{ "%.0f"|format(reserva.total_pago) }} COP</td>
             </tr>
         </tfoot>
     </table>
     
-    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--clr-border); color: var(--clr-muted); font-size: 12px;">
         <p>Gracias por su preferencia</p>
         <p>{{ config.nombre }} - {{ config.ciudad }}</p>
         <p>{{ config.web }} - {{ config.email }}</p>

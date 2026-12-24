@@ -32,14 +32,14 @@
                 <tr style="transition: all 0.3s ease; border-bottom: 1px solid var(--clr-border);">
                     <td style="padding: 25px 30px;">
                         <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 40px; height: 40px; background: var(--clr-bone); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.1rem; color: var(--clr-taupe);">
+                            <div style="width: 40px; height: 40px; background: var(--clr-bone); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.1rem; color: var(--clr-taupe-ink);">
                                 {{ v.empleado.nombre[0] | upper }}
                             </div>
                             <strong style="font-size: 15px; color: var(--clr-ink);">{{ v.empleado.nombre }}</strong>
                         </div>
                     </td>
                     <td style="padding: 25px 30px;">
-                        <span style="font-size: 13px; color: var(--clr-taupe); text-transform: uppercase; letter-spacing: 0.05em;">{{ v.empleado.cargo }}</span>
+                        <span style="font-size: 13px; color: var(--clr-taupe-ink); text-transform: uppercase; letter-spacing: 0.05em;">{{ v.empleado.cargo }}</span>
                     </td>
                     <td style="padding: 25px 30px; text-align: right;">
                         <div style="font-size: 15px; font-weight: 700; color: var(--clr-sage);">${{ "{:,}".format(v.diario) }}</div>
@@ -57,15 +57,15 @@
                 <tr>
                     <td colspan="2" style="padding: 30px; font-family: var(--font-serif); font-size: 1.2rem;">TOTAL GENERAL</td>
                     <td style="padding: 30px; text-align: right;">
-                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe); margin-bottom: 5px;">Hoy</div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe-ink); margin-bottom: 5px;">Hoy</div>
                         <div style="font-size: 1.2rem; font-weight: 700; color: var(--clr-sage);">${{ "{:,}".format(ventas|sum(attribute='diario')|default(0)) }}</div>
                     </td>
                     <td style="padding: 30px; text-align: right;">
-                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe); margin-bottom: 5px;">Quincena</div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe-ink); margin-bottom: 5px;">Quincena</div>
                         <div style="font-size: 1.2rem; font-weight: 700; color: var(--clr-ink); opacity: 0.7;">${{ "{:,}".format(ventas|sum(attribute='quincenal')|default(0)) }}</div>
                     </td>
                     <td style="padding: 30px; text-align: right;">
-                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe); margin-bottom: 5px;">Mes</div>
+                        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-taupe-ink); margin-bottom: 5px;">Mes</div>
                         <div style="font-size: 1.4rem; font-weight: 800; color: var(--clr-ink);">${{ "{:,}".format(ventas|sum(attribute='mensual')|default(0)) }}</div>
                     </td>
                 </tr>
@@ -75,7 +75,7 @@
 </div>
 {% else %}
 <div class="elegant-card animated stagger-2" style="text-align: center; padding: 80px 40px; border: 2px dashed var(--clr-border); background: transparent; box-shadow: none;">
-    <div style="font-size: 4rem; margin-bottom: 25px; opacity: 0.2;">📈</div>
+    <div style="font-size: 4rem; margin-bottom: 25px; opacity: 0.2;"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
     <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px;">Sin Datos de Ventas</h3>
     <p class="text-muted" style="max-width: 400px; margin: 0 auto;">No se han registrado transacciones para el personal en el período seleccionado.</p>
 </div>

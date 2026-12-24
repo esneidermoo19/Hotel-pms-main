@@ -19,12 +19,12 @@
             
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
                 <div class="form-group" style="grid-column: span 2;">
-                    <label for="nombre" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Nombre Completo *</label>
+                    <label for="nombre" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Nombre Completo *</label>
                     <input type="text" id="nombre" name="nombre" class="form-control" value="{{ request.form.get('nombre', empleado.nombre if empleado else '') }}" required placeholder="Ej: Juan Pérez" style="font-size: 1.1rem; border-bottom-width: 2px;">
                 </div>
                 
                 <div class="form-group">
-                    <label for="cargo" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Cargo / Posición</label>
+                    <label for="cargo" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Cargo / Posición</label>
                     <select id="cargo" name="cargo" class="form-control" style="background: transparent; -webkit-appearance: none; cursor: pointer;">
                         <option value="Empleado" {{ 'selected' if (request.form.get('cargo') == 'Empleado' or (empleado and empleado.cargo == 'Empleado')) else '' }}>Empleado</option>
                         <option value="Recepcionista" {{ 'selected' if (request.form.get('cargo') == 'Recepcionista' or (empleado and empleado.cargo == 'Recepcionista')) else '' }}>Recepcionista</option>
@@ -35,24 +35,24 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="telefono" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Teléfono de Contacto</label>
+                    <label for="telefono" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Teléfono de Contacto</label>
                     <input type="text" id="telefono" name="telefono" class="form-control" value="{{ request.form.get('telefono', empleado.telefono if empleado else '') }}" placeholder="+57 300 000 0000">
                 </div>
                 
                 {% if not empleado %}
                 <div class="form-group">
-                    <label for="username" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Usuario (Login)</label>
+                    <label for="username" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Usuario (Login)</label>
                     <input type="text" id="username" name="username" class="form-control" value="{{ request.form.get('username', '') }}" placeholder="Ej: juan.p (Generado si está vacío)">
                 </div>
                 
                 <div class="form-group">
-                    <label for="password" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Contraseña</label>
+                    <label for="password" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Contraseña</label>
                     <input type="password" id="password" name="password" class="form-control" placeholder="•••••••• (Default: 123456)">
                 </div>
                 {% endif %}
                 
                 <div class="form-group" style="grid-column: span 2;">
-                    <label for="email" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Correo Electrónico</label>
+                    <label for="email" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe-ink);">Correo Electrónico</label>
                     <input type="email" id="email" name="email" class="form-control" value="{{ request.form.get('email', empleado.email if empleado else '') }}" placeholder="juan.perez@hotel.com">
                 </div>
             </div>

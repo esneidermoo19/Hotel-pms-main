@@ -13,7 +13,7 @@
     .glass-header {
         background: rgba(255, 255, 255, 0.7);
         backdrop-filter: blur(15px);
-        border: 1px solid rgba(197, 160, 89, 0.2);
+        border: 1px solid rgba(197, 180, 165, 0.2);
         border-radius: 24px;
         padding: 40px;
         margin-bottom: 40px;
@@ -32,7 +32,7 @@
         margin: 0 auto 20px;
         font-size: 1.8rem;
         color: var(--primary-dark);
-        box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+        box-shadow: 0 8px 20px rgba(197, 180, 165, 0.2);
     }
 
     .registration-panel {
@@ -69,8 +69,8 @@
         width: 100%;
         padding: 14px 18px;
         border-radius: 12px;
-        border: 1px solid #E5E7EB;
-        background: #F9FAFB;
+        border: 1px solid var(--clr-border);
+        background: var(--clr-subtle);
         font-family: inherit;
         font-size: 0.95rem;
         transition: all 0.3s;
@@ -80,7 +80,7 @@
     .input-premium:focus {
         background: white;
         border-color: var(--primary-light);
-        box-shadow: 0 0 0 4px rgba(162, 116, 184, 0.1);
+        box-shadow: 0 0 0 4px rgba(197, 180, 165, 0.1);
         outline: none;
     }
 
@@ -88,7 +88,7 @@
         display: block;
         font-size: 0.85rem;
         font-weight: 600;
-        color: #6B7280;
+        color: var(--clr-muted);
         margin-bottom: 10px;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -110,13 +110,13 @@
         justify-content: center;
         gap: 12px;
         margin-top: 20px;
-        box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+        box-shadow: 0 8px 20px rgba(197, 180, 165, 0.2);
     }
 
     .btn-submit:hover {
-        background: #d4af37;
+        background: var(--clr-taupe);
         transform: translateY(-2px);
-        box-shadow: 0 12px 25px rgba(197, 160, 89, 0.3);
+        box-shadow: 0 12px 25px rgba(197, 180, 165, 0.3);
     }
 
     @media (max-width: 600px) {

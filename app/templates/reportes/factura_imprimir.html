@@ -2,44 +2,47 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Factura - La Orquídea</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; font-size: 12px; color: #333; padding: 20px; }
+        body { font-family: Arial, sans-serif; font-size: 12px; color: #2A2A2A; padding: 20px; }
         
-        .factura { max-width: 700px; margin: 0 auto; border: 1px solid #ccc; padding: 30px; }
+        .factura { max-width: 700px; margin: 0 auto; border: 1px solid #CFC8BE; padding: 30px; }
         
-        .header { text-align: center; border-bottom: 2px solid #C5A059; padding-bottom: 15px; margin-bottom: 20px; }
+        .header { text-align: center; border-bottom: 2px solid #C5B4A5; padding-bottom: 15px; margin-bottom: 20px; }
         .header img { width: 80px; height: 80px; object-fit: contain; }
-        .header h1 { font-size: 22px; color: #0F051D; margin: 10px 0 5px; font-family: 'Playfair Display', serif; }
-        .header p { font-size: 11px; color: #6A5B7B; margin: 2px 0; }
+        .header h1 { font-size: 22px; color: #0F0F0F; margin: 10px 0 5px; font-family: 'Playfair Display', serif; }
+        .header p { font-size: 11px; color: #7A6755; margin: 2px 0; }
         
         .titulo-factura { text-align: center; margin-bottom: 20px; }
-        .titulo-factura h2 { background: #0F051D; color: white; padding: 10px 20px; display: inline-block; border-radius: 8px; font-size: 14px; letter-spacing: 1px; }
-        .titulo-factura p { margin-top: 10px; font-weight: bold; color: #C5A059; text-transform: uppercase; font-size: 12px; }
+        .titulo-factura h2 { background: #0F0F0F; color: white; padding: 10px 20px; display: inline-block; border-radius: 8px; font-size: 14px; letter-spacing: 1px; }
+        .titulo-factura p { margin-top: 10px; font-weight: bold; color: #7A6755; text-transform: uppercase; font-size: 12px; }
         
         .datos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
-        .datos-box { background: #fdfbff; padding: 15px; border-radius: 12px; border: 1px solid #eee; }
-        .datos-box h4 { font-size: 10px; color: #C5A059; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-        .datos-box p { font-size: 11px; margin: 6px 0; color: #1F1528; }
+        .datos-box { background: #FAF8F5; padding: 15px; border-radius: 12px; border: 1px solid #E6E1DA; }
+        .datos-box h4 { font-size: 10px; color: #7A6755; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; border-bottom: 1px solid #E6E1DA; padding-bottom: 5px; }
+        .datos-box p { font-size: 11px; margin: 6px 0; color: #0F0F0F; }
         
         table { width: 100%; border-collapse: collapse; margin-bottom: 30px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
-        thead tr { background: #0F051D; color: white; }
+        thead tr { background: #0F0F0F; color: white; }
         th { padding: 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
         th:last-child { text-align: right; }
-        td { padding: 12px; border-bottom: 1px solid #f9f9f9; font-size: 11px; }
+        td { padding: 12px; border-bottom: 1px solid #FAF8F5; font-size: 11px; }
         td:last-child { text-align: right; font-weight: 600; }
         
-        tfoot tr { background: #fdfbff; }
-        tfoot td { padding: 15px; font-weight: bold; font-size: 13px; border-top: 2px solid #0F051D; }
-        tfoot td:last-child { color: #0F051D; font-size: 18px; font-weight: 800; }
+        tfoot tr { background: #FAF8F5; }
+        tfoot td { padding: 15px; font-weight: bold; font-size: 13px; border-top: 2px solid #0F0F0F; }
+        tfoot td:last-child { color: #0F0F0F; font-size: 18px; font-weight: 800; }
         
-        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ccc; color: #6A5B7B; font-size: 10px; line-height: 1.5; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #CFC8BE; color: #7A6755; font-size: 10px; line-height: 1.5; }
         
         @media print {
             body { padding: 0; }
             .factura { border: none; padding: 10mm; }
         }
+        .btn-gold, .btn-outline { display: inline-block; padding: 12px 22px !important; background: #0F0F0F; color: #fff; border: 1px solid #0F0F0F; border-radius: 6px; font: 600 14px Arial, sans-serif !important; text-decoration: none; cursor: pointer; }
+        .btn-outline { background: #fff; color: #0F0F0F; }
     </style>
 </head>
 <body>
@@ -94,7 +97,7 @@
                 </tr>
                 {% for consumo in consumos %}
                 <tr>
-                    <td>{{ consumo.producto }}<br><small style="color:#999;">{{ consumo.fecha.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                    <td>{{ consumo.producto }}<br><small style="color:#6B655E;">{{ consumo.fecha.strftime('%Y-%m-%d %H:%M') }}</small></td>
                     <td>${{ consumo.monto|currency }} COP</td>
                 </tr>
                 {% endfor %}
@@ -115,7 +118,7 @@
     </div>
     
     <div style="text-align: center; margin: 20px;">
-        <button onclick="window.print()" class="btn-gold" style="padding: 15px 30px; font-size: 16px;">🖨️ IMPRIMIR FACTURA</button>
+        <button onclick="window.print()" class="btn-gold" style="padding: 15px 30px; font-size: 16px;">IMPRIMIR FACTURA</button>
         <a href="{{ url_for('reportes.facturacion') }}" class="btn-outline" style="margin-left: 10px;">CERRAR</a>
     </div>
     

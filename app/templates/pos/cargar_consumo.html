@@ -82,7 +82,7 @@
                             <tr>
                                 <td><span class="servicio">{{ consumo.producto }}</span></td>
                                 <td><span class="fecha">{{ consumo.fecha.strftime('%d/%m/%Y %H:%M') }}</span></td>
-                                <td style="text-align: right; font-weight: 700; color: #10B981;">${{ "{:,}".format(consumo.monto) }}</td>
+                                <td style="text-align: right; font-weight: 700; color: var(--clr-sage);">${{ "{:,}".format(consumo.monto) }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
@@ -90,7 +90,7 @@
                 </div>
                 {% else %}
                 <div class="historial-vacio">
-                    <div class="icono-vacio">🍽️</div>
+                    <div class="icono-vacio"><i class="fas fa-utensils" aria-hidden="true"></i></div>
                     <p>No hay consumos registrados</p>
                 </div>
                 {% endif %}
@@ -110,7 +110,7 @@
 
 .panel-izquierdo, .panel-derecho { display: flex; flex-direction: column; gap: 20px; }
 
-.resumen-habitacion { background: linear-gradient(135deg, #2D1540 0%, #4C1D95 100%); border-radius: 20px; padding: 30px; color: white; }
+.resumen-habitacion { background: linear-gradient(135deg, var(--clr-ink-light) 0%, var(--clr-ink) 100%); border-radius: 20px; padding: 30px; color: white; }
 .resumen-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
 .resumen-header h3 { margin: 0; font-size: 28px; }
 .hab-tipo { font-size: 12px; opacity: 0.7; text-transform: uppercase; }
@@ -122,27 +122,27 @@
 
 .resumen-total { padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); }
 .resumen-total .label { display: block; font-size: 11px; opacity: 0.6; text-transform: uppercase; margin-bottom: 5px; }
-.resumen-total .monto { font-size: 36px; font-weight: 700; color: #FFD700; }
+.resumen-total .monto { font-size: 36px; font-weight: 700; color: var(--clr-taupe-ink); }
 
 .formulario-cargo { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 .formulario-cargo h3 { margin: 0 0 25px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-.icon-plus { width: 32px; height: 32px; background: #10B981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.icon-plus { width: 32px; height: 32px; background: var(--clr-sage); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
 
 .form-group { margin-bottom: 20px; }
 .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--clr-text-light); margin-bottom: 8px; text-transform: uppercase; }
-.form-group select, .form-group input { width: 100%; padding: 14px; border: 1px solid #E5E7EB; border-radius: 10px; font-size: 14px; }
-.form-group select:focus, .form-group input:focus { outline: none; border-color: #10B981; }
-.empleado-actual { padding: 14px; background: #10B981; color: white; border-radius: 10px; font-size: 16px; font-weight: 700; text-align: center; }
+.form-group select, .form-group input { width: 100%; padding: 14px; border: 1px solid var(--clr-border); border-radius: 10px; font-size: 14px; }
+.form-group select:focus, .form-group input:focus { outline: none; border-color: var(--clr-sage); }
+.empleado-actual { padding: 14px; background: var(--clr-sage); color: white; border-radius: 10px; font-size: 16px; font-weight: 700; text-align: center; }
 
-.btn-cargar { width: 100%; padding: 16px; background: #10B981; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-.btn-cargar:hover { background: #059669; }
+.btn-cargar { width: 100%; padding: 16px; background: var(--clr-sage); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.btn-cargar:hover { background: var(--clr-sage); }
 
 .historial-panel { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); height: 100%; }
 .historial-panel h3 { margin: 0 0 25px; font-size: 18px; }
 
 .tabla-historial table { width: 100%; border-collapse: collapse; }
-.tabla-historial th { text-align: left; font-size: 11px; color: var(--clr-text-light); text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid #E5E7EB; }
-.tabla-historial td { padding: 15px 0; border-bottom: 1px solid #F3F4F6; }
+.tabla-historial th { text-align: left; font-size: 11px; color: var(--clr-text-light); text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid var(--clr-border); }
+.tabla-historial td { padding: 15px 0; border-bottom: 1px solid var(--clr-subtle); }
 .servicio { font-weight: 600; color: var(--clr-ink); }
 .fecha { font-size: 13px; color: var(--clr-text-light); }
 

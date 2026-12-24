@@ -14,7 +14,7 @@
     .glass-header {
         background: rgba(255, 255, 255, 0.7);
         backdrop-filter: blur(15px);
-        border: 1px solid rgba(197, 160, 89, 0.2);
+        border: 1px solid rgba(197, 180, 165, 0.2);
         border-radius: 24px;
         padding: 40px;
         margin-bottom: 40px;
@@ -33,7 +33,7 @@
         margin: 0 auto 20px;
         font-size: 2rem;
         color: var(--primary-dark);
-        box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+        box-shadow: 0 8px 20px rgba(197, 180, 165, 0.2);
     }
 
     /* Directory Table */
@@ -56,7 +56,7 @@
         left: 16px;
         top: 50%;
         transform: translateY(-50%);
-        color: #9CA3AF;
+        color: var(--clr-muted);
         pointer-events: none;
     }
 
@@ -64,7 +64,7 @@
         width: 100%;
         padding: 12px 16px 12px 45px;
         border-radius: 12px;
-        border: 1px solid #E5E7EB;
+        border: 1px solid var(--clr-border);
         background: white;
         font-size: 0.9rem;
         transition: all 0.2s;
@@ -80,7 +80,7 @@
         background: white;
         border-radius: 20px;
         overflow: hidden;
-        border: 1px solid #F3F4F6;
+        border: 1px solid var(--clr-subtle);
         box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     }
 
@@ -90,20 +90,20 @@
     }
 
     .custom-table th {
-        background: #F9FAFB;
+        background: var(--clr-subtle);
         padding: 20px 24px;
         text-align: left;
         font-size: 0.75rem;
         font-weight: 700;
-        color: #6B7280;
+        color: var(--clr-muted);
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        border-bottom: 1px solid #F3F4F6;
+        border-bottom: 1px solid var(--clr-subtle);
     }
 
     .custom-table td {
         padding: 20px 24px;
-        border-bottom: 1px solid #F3F4F6;
+        border-bottom: 1px solid var(--clr-subtle);
         vertical-align: middle;
     }
 
@@ -112,7 +112,7 @@
     }
 
     .custom-table tr:hover {
-        background: #FDFBFA;
+        background: var(--clr-subtle);
     }
 
     .client-avatar {
@@ -132,7 +132,7 @@
         font-family: 'Courier New', Courier, monospace;
         font-weight: 700;
         color: var(--primary-mid);
-        background: rgba(162, 116, 184, 0.1);
+        background: rgba(197, 180, 165, 0.1);
         padding: 4px 10px;
         border-radius: 6px;
         font-size: 0.85rem;
@@ -146,9 +146,9 @@
         text-transform: uppercase;
     }
 
-    .type-nit { background: #FEF3C7; color: #92400e; }
-    .type-cedula { background: #E0F2FE; color: #0369a1; }
-    .type-other { background: #F3E8FF; color: #6b21a8; }
+    .type-nit { background: var(--clr-warning-bg); color: var(--clr-warning); }
+    .type-cedula { background: var(--clr-info-bg); color: var(--clr-info); }
+    .type-other { background: var(--clr-taupe-light); color: var(--clr-ink); }
 
     .action-btn {
         width: 32px;
@@ -157,8 +157,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid #E5E7EB;
-        color: #6B7280;
+        border: 1px solid var(--clr-border);
+        color: var(--clr-muted);
         transition: all 0.2s;
         cursor: pointer;
         background: white;
@@ -168,7 +168,7 @@
     .action-btn:hover {
         border-color: var(--primary-mid);
         color: var(--primary-mid);
-        background: #FDFBFA;
+        background: var(--clr-subtle);
     }
 
     @media (max-width: 768px) {
@@ -235,8 +235,8 @@
                             {{ (c.tipo_documento or 'NIT')|upper }}
                         </span>
                     </td>
-                    <td style="color: #6B7280; font-size: 0.9rem;">{{ c.email or '—' }}</td>
-                    <td style="color: #6B7280; font-size: 0.9rem;">{{ c.telefono or '—' }}</td>
+                    <td style="color: var(--clr-muted); font-size: 0.9rem;">{{ c.email or '—' }}</td>
+                    <td style="color: var(--clr-muted); font-size: 0.9rem;">{{ c.telefono or '—' }}</td>
                     <td style="text-align: right;">
                         <a href="#" class="action-btn" title="Editar" style="opacity: 0.5; pointer-events: none;">
                             <i class="fas fa-edit"></i>
@@ -248,10 +248,10 @@
         </table>
     </div>
     {% else %}
-    <div class="table-card animated stagger-3" style="text-align: center; padding: 100px 40px; border: 2px dashed #E5E7EB; background: #F9FAFB;">
-        <i class="fas fa-users-slash" style="font-size: 4rem; color: #D1D5DB; margin-bottom: 20px;"></i>
+    <div class="table-card animated stagger-3" style="text-align: center; padding: 100px 40px; border: 2px dashed var(--clr-border); background: var(--clr-subtle);">
+        <i class="fas fa-users-slash" style="font-size: 4rem; color: var(--clr-muted); margin-bottom: 20px;"></i>
         <h3 style="color: var(--primary-dark); font-size: 1.5rem;">No hay clientes registrados</h3>
-        <p style="color: #9CA3AF;">Aún no hay clientes en la base de datos. Comience registrando el primero.</p>
+        <p style="color: var(--clr-muted);">Aún no hay clientes en la base de datos. Comience registrando el primero.</p>
         <a href="{{ url_for('empleado.nuevo_cliente') }}" class="btn-gold" style="margin-top: 20px; display: inline-flex; text-decoration: none;">Añadir Cliente</a>
     </div>
     {% endif %}
