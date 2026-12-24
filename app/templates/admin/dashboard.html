@@ -18,13 +18,13 @@
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 700;
-    color: #1F1528;
+    color: var(--clr-ink);
     margin: 6px 0 0 0;
     letter-spacing: -0.02em;
 }
 
 .dash-title-group p {
-    color: #6B7280;
+    color: var(--clr-muted);
     font-size: 0.95rem;
     margin-top: 4px;
 }
@@ -33,15 +33,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #FEF3C7;
-    color: #92400E;
+    background: var(--clr-warning-bg);
+    color: var(--clr-warning);
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    border: 1px solid #FDE68A;
+    border: 1px solid var(--clr-warning-border);
 }
 
 .kpi-grid {
@@ -56,7 +56,7 @@
     border-radius: 18px;
     padding: 24px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
@@ -68,7 +68,7 @@
 .kpi-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-    border-color: #C5A059;
+    border-color: var(--clr-taupe);
 }
 
 .kpi-card::before {
@@ -76,7 +76,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #1F1528 0%, #C5A059 100%);
+    background: linear-gradient(90deg, var(--clr-ink) 0%, var(--clr-taupe) 100%);
 }
 
 .kpi-header {
@@ -90,19 +90,19 @@
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    background: #F9FAFB;
+    background: var(--clr-subtle);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
-    color: #1F1528;
-    border: 1px solid #F3F4F6;
+    color: var(--clr-ink);
+    border: 1px solid var(--clr-subtle);
 }
 
 .kpi-label {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -110,14 +110,14 @@
 .kpi-value {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     line-height: 1.1;
     margin-top: 4px;
 }
 
 .kpi-sub {
     font-size: 0.8rem;
-    color: #6B7280;
+    color: var(--clr-muted);
     margin-top: 8px;
     display: flex;
     align-items: center;
@@ -128,7 +128,7 @@
 .progress-bg {
     width: 100%;
     height: 6px;
-    background: #F3F4F6;
+    background: var(--clr-subtle);
     border-radius: 3px;
     margin-top: 12px;
     overflow: hidden;
@@ -136,7 +136,7 @@
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #10B981, #059669);
+    background: linear-gradient(90deg, var(--clr-sage), var(--clr-sage));
     border-radius: 3px;
     transition: width 0.6s ease;
 }
@@ -160,7 +160,7 @@
     border-radius: 20px;
     padding: 28px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.04);
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
 }
 
 .chart-header {
@@ -173,7 +173,7 @@
 .chart-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     margin: 0;
     display: flex;
     align-items: center;
@@ -198,10 +198,10 @@
 }
 
 .ops-box {
-    background: #F9FAFB;
+    background: var(--clr-subtle);
     border-radius: 14px;
     padding: 18px;
-    border: 1px solid #F3F4F6;
+    border: 1px solid var(--clr-subtle);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -210,13 +210,13 @@
 .ops-box-val {
     font-size: 1.6rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
 }
 
 .ops-box-lbl {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-top: 2px;
@@ -236,7 +236,7 @@
     padding: 22px 18px;
     text-align: center;
     text-decoration: none;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     transition: all 0.25s ease;
     display: flex;
     flex-direction: column;
@@ -246,15 +246,15 @@
 }
 
 .action-card:hover {
-    background: #1F1528;
-    border-color: #1F1528;
+    background: var(--clr-ink);
+    border-color: var(--clr-ink);
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(31, 21, 40, 0.2);
+    box-shadow: 0 12px 25px rgba(15, 15, 15, 0.2);
 }
 
 .action-card:hover .action-icon {
-    background: rgba(197, 160, 89, 0.2);
-    color: #C5A059;
+    background: rgba(197, 180, 165, 0.2);
+    color: var(--clr-taupe-ink);
 }
 
 .action-card:hover .action-title {
@@ -265,8 +265,8 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: #F3F4F6;
-    color: #1F1528;
+    background: var(--clr-subtle);
+    color: var(--clr-ink);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -277,7 +277,7 @@
 .action-title {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     transition: all 0.25s ease;
@@ -295,7 +295,7 @@
     background: #FFFFFF;
     border-radius: 16px;
     padding: 20px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     box-shadow: 0 4px 15px rgba(0,0,0,0.02);
     transition: all 0.2s ease;
 }
@@ -305,9 +305,9 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.06);
 }
 
-.room-card-modern.disponible { border-top: 4px solid #10B981; }
-.room-card-modern.ocupada { border-top: 4px solid #EF4444; }
-.room-card-modern.mantenimiento { border-top: 4px solid #F59E0B; }
+.room-card-modern.disponible { border-top: 4px solid var(--clr-sage); }
+.room-card-modern.ocupada { border-top: 4px solid var(--clr-rose); }
+.room-card-modern.mantenimiento { border-top: 4px solid var(--clr-warning); }
 
 .status-badge {
     padding: 4px 10px;
@@ -318,16 +318,16 @@
     letter-spacing: 0.05em;
 }
 
-.status-badge.disponible { background: #ECFDF5; color: #047857; }
-.status-badge.ocupada { background: #FEF2F2; color: #B91C1C; }
-.status-badge.mantenimiento { background: #FFFBEB; color: #B45309; }
+.status-badge.disponible { background: var(--clr-sage-bg); color: var(--clr-sage); }
+.status-badge.ocupada { background: var(--clr-rose-bg); color: var(--clr-rose); }
+.status-badge.mantenimiento { background: var(--clr-warning-bg); color: var(--clr-warning); }
 
 /* Table styling */
 .custom-table-card {
     background: #FFFFFF;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     box-shadow: 0 10px 25px rgba(0,0,0,0.04);
     margin-bottom: 35px;
 }
@@ -338,7 +338,7 @@
 }
 
 .custom-table th {
-    background: #1F1528;
+    background: var(--clr-ink);
     color: #FFFFFF;
     padding: 16px 20px;
     text-align: left;
@@ -350,19 +350,19 @@
 
 .custom-table td {
     padding: 16px 20px;
-    border-bottom: 1px solid #F3F4F6;
-    color: #374151;
+    border-bottom: 1px solid var(--clr-subtle);
+    color: var(--clr-ink-light);
     font-size: 0.9rem;
 }
 
 .custom-table tr:hover td {
-    background-color: #F9FAFB;
+    background-color: var(--clr-subtle);
 }
 
 .section-title {
     font-size: 1.15rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--clr-ink);
     margin-bottom: 18px;
     display: flex;
     align-items: center;
@@ -383,10 +383,10 @@
     </div>
     
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="{{ url_for('admin.gestionar_habitaciones') }}" class="btn-primary" style="background: #1F1528; border: none; padding: 12px 20px; border-radius: 12px; color: white; text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
-            <i class="fas fa-plus-circle" style="color: #C5A059;"></i> Nueva Habitación
+        <a href="{{ url_for('admin.gestionar_habitaciones') }}" class="btn-primary" style="background: var(--clr-ink); border: none; padding: 12px 20px; border-radius: 12px; color: white; text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
+            <i class="fas fa-plus-circle" style="color: var(--clr-taupe-ink);"></i> Nueva Habitación
         </a>
-        <a href="{{ url_for('reportes.config_hotel') }}" class="btn-secondary" style="background: #FFFFFF; border: 1px solid #E5E7EB; padding: 12px 20px; border-radius: 12px; color: #1F1528; text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
+        <a href="{{ url_for('reportes.config_hotel') }}" class="btn-secondary" style="background: #FFFFFF; border: 1px solid var(--clr-border); padding: 12px 20px; border-radius: 12px; color: var(--clr-ink); text-decoration: none; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;">
             <i class="fas fa-sliders-h"></i> Configuración
         </a>
     </div>
@@ -396,7 +396,7 @@
 {% set ocupadas = habitaciones|selectattr('estado', 'equalto', 'Ocupada')|list|length %}
 {% set mantenimiento = habitaciones|selectattr('estado', 'equalto', 'Mantenimiento')|list|length %}
 {% set total_habs = habitaciones|length %}
-{% set ocupacion_pct = ((ocupadas / total_habs * 100)|int) if total_habs > 0 else 0 %}
+{% set ocupacion_pct = ((ocupadas / total_habs * 100)|round|int) if total_habs > 0 else 0 %}
 {% set dispon_pct = ((disponibles / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
 {% set ocup_pct = ((ocupadas / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
 {% set mant_pct = ((mantenimiento / total_habs * 100)|round(1)) if total_habs > 0 else 0 %}
@@ -408,13 +408,13 @@
         <div>
             <div class="kpi-header">
                 <span class="kpi-label">Inventario Habitaciones</span>
-                <div class="kpi-icon"><i class="fas fa-door-open" style="color: #4F46E5;"></i></div>
+                <div class="kpi-icon"><i class="fas fa-door-open" style="color: var(--clr-taupe-ink);"></i></div>
             </div>
             <div class="kpi-value">{{ total_habs }}</div>
         </div>
         <div class="kpi-sub">
-            <span style="color: #10B981; font-weight: 700;">{{ disponibles }} Libres</span> • 
-            <span style="color: #EF4444; font-weight: 700;">{{ ocupadas }} Ocupadas</span>
+            <span style="color: var(--clr-sage); font-weight: 700;">{{ disponibles }} Libres</span> • 
+            <span style="color: var(--clr-rose); font-weight: 700;">{{ ocupadas }} Ocupadas</span>
         </div>
     </div>
 
@@ -423,7 +423,7 @@
         <div>
             <div class="kpi-header">
                 <span class="kpi-label">Tasa de Ocupación</span>
-                <div class="kpi-icon"><i class="fas fa-chart-line" style="color: #10B981;"></i></div>
+                <div class="kpi-icon"><i class="fas fa-chart-line" style="color: var(--clr-sage);"></i></div>
             </div>
             <div class="kpi-value">{{ ocupacion_pct }}%</div>
         </div>
@@ -442,7 +442,7 @@
         <div>
             <div class="kpi-header">
                 <span class="kpi-label">Ingresos de Hoy</span>
-                <div class="kpi-icon"><i class="fas fa-coins" style="color: #D97706;"></i></div>
+                <div class="kpi-icon"><i class="fas fa-coins" style="color: var(--clr-warning);"></i></div>
             </div>
             <div class="kpi-value">${{ "{:,}".format(total_ingresos_hoy|default(0)) }}</div>
         </div>
@@ -456,12 +456,12 @@
         <div>
             <div class="kpi-header">
                 <span class="kpi-label">Personal & Sistema</span>
-                <div class="kpi-icon"><i class="fas fa-users-cog" style="color: #8B5CF6;"></i></div>
+                <div class="kpi-icon"><i class="fas fa-users-cog" style="color: var(--clr-taupe-ink);"></i></div>
             </div>
             <div class="kpi-value">{{ usuarios|length }}</div>
         </div>
         <div class="kpi-sub">
-            <span style="color: #059669; font-weight: 700;">{{ empleados_en_turno|length }} activos</span> en turno laboral
+            <span style="color: var(--clr-sage); font-weight: 700;">{{ empleados_en_turno|length }} activos</span> en turno laboral
         </div>
     </div>
 </div>
@@ -471,8 +471,8 @@
     <!-- Chart: Room Distribution -->
     <div class="chart-card">
         <div class="chart-header">
-            <h3 class="chart-title"><i class="fas fa-chart-pie" style="color: #C5A059;"></i> Distribución de Habitaciones</h3>
-            <span style="font-size: 0.8rem; color: #10B981; font-weight: 700; background: #ECFDF5; padding: 4px 10px; border-radius: 12px;"><i class="fas fa-circle" style="font-size: 8px;"></i> En vivo</span>
+            <h3 class="chart-title"><i class="fas fa-chart-pie" style="color: var(--clr-taupe-ink);"></i> Distribución de Habitaciones</h3>
+            <span style="font-size: 0.8rem; color: var(--clr-sage); font-weight: 700; background: var(--clr-sage-bg); padding: 4px 10px; border-radius: 12px;"><i class="fas fa-circle" style="font-size: 8px;"></i> En vivo</span>
         </div>
         
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0;">
@@ -480,50 +480,50 @@
             <div style="position: relative; width: 210px; height: 210px; display: flex; align-items: center; justify-content: center;">
                 <svg viewBox="0 0 42 42" style="width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.06));">
                     <!-- Base Track Circle -->
-                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#F3F4F6" stroke-width="4"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#FAF8F5" stroke-width="4"></circle>
 
                     <!-- Segment 1: Disponibles (Green) -->
                     {% if dispon_pct > 0 %}
-                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#10B981" stroke-width="4.8" 
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#4E6E58" stroke-width="4.8" 
                             stroke-dasharray="{{ dispon_pct }} {{ 100 - dispon_pct }}" stroke-dashoffset="0" stroke-linecap="round"></circle>
                     {% endif %}
 
                     <!-- Segment 2: Ocupadas (Red) -->
                     {% if ocup_pct > 0 %}
-                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#EF4444" stroke-width="4.8" 
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#9E4A4A" stroke-width="4.8" 
                             stroke-dasharray="{{ ocup_pct }} {{ 100 - ocup_pct }}" stroke-dashoffset="-{{ dispon_pct }}" stroke-linecap="round"></circle>
                     {% endif %}
 
                     <!-- Segment 3: Mantenimiento (Gold) -->
                     {% if mant_pct > 0 %}
-                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#F59E0B" stroke-width="4.8" 
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#96600F" stroke-width="4.8" 
                             stroke-dasharray="{{ mant_pct }} {{ 100 - mant_pct }}" stroke-dashoffset="-{{ dispon_pct + ocup_pct }}" stroke-linecap="round"></circle>
                     {% endif %}
                 </svg>
 
                 <!-- Center Data Display -->
                 <div style="position: absolute; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    <span style="font-size: 2.4rem; font-weight: 800; color: #1F1528; line-height: 1;">{{ total_habs }}</span>
-                    <span style="font-size: 0.68rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">Habitaciones</span>
+                    <span style="font-size: 2.4rem; font-weight: 800; color: var(--clr-ink); line-height: 1;">{{ total_habs }}</span>
+                    <span style="font-size: 0.68rem; font-weight: 700; color: var(--clr-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">Habitaciones</span>
                 </div>
             </div>
 
             <!-- Legend Badges with Exact Percentages -->
             <div style="display: flex; justify-content: center; gap: 14px; margin-top: 22px; width: 100%; flex-wrap: wrap;">
-                <div style="background: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
-                    <span style="width: 10px; height: 10px; background: #10B981; border-radius: 50%;"></span>
-                    <span style="font-weight: 600; color: #374151;">Disponibles: <strong style="color: #10B981;">{{ disponibles }}</strong> <small style="color: #6B7280;">({{ dispon_pct }}%)</small></span>
+                <div style="background: var(--clr-subtle); border: 1px solid var(--clr-border); padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
+                    <span style="width: 10px; height: 10px; background: var(--clr-sage); border-radius: 50%;"></span>
+                    <span style="font-weight: 600; color: var(--clr-ink-light);">Disponibles: <strong style="color: var(--clr-sage);">{{ disponibles }}</strong> <small style="color: var(--clr-muted);">({{ dispon_pct }}%)</small></span>
                 </div>
                 
-                <div style="background: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
-                    <span style="width: 10px; height: 10px; background: #EF4444; border-radius: 50%;"></span>
-                    <span style="font-weight: 600; color: #374151;">Ocupadas: <strong style="color: #EF4444;">{{ ocupadas }}</strong> <small style="color: #6B7280;">({{ ocup_pct }}%)</small></span>
+                <div style="background: var(--clr-subtle); border: 1px solid var(--clr-border); padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
+                    <span style="width: 10px; height: 10px; background: var(--clr-rose); border-radius: 50%;"></span>
+                    <span style="font-weight: 600; color: var(--clr-ink-light);">Ocupadas: <strong style="color: var(--clr-rose);">{{ ocupadas }}</strong> <small style="color: var(--clr-muted);">({{ ocup_pct }}%)</small></span>
                 </div>
 
                 {% if mantenimiento > 0 %}
-                <div style="background: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
-                    <span style="width: 10px; height: 10px; background: #F59E0B; border-radius: 50%;"></span>
-                    <span style="font-weight: 600; color: #374151;">Mantenimiento: <strong style="color: #F59E0B;">{{ mantenimiento }}</strong> <small style="color: #6B7280;">({{ mant_pct }}%)</small></span>
+                <div style="background: var(--clr-subtle); border: 1px solid var(--clr-border); padding: 8px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; font-size: 0.82rem;">
+                    <span style="width: 10px; height: 10px; background: var(--clr-warning); border-radius: 50%;"></span>
+                    <span style="font-weight: 600; color: var(--clr-ink-light);">Mantenimiento: <strong style="color: var(--clr-warning);">{{ mantenimiento }}</strong> <small style="color: var(--clr-muted);">({{ mant_pct }}%)</small></span>
                 </div>
                 {% endif %}
             </div>
@@ -534,36 +534,36 @@
     {% set ocupadas_ahora = habitaciones|selectattr('estado', 'equalto', 'Ocupada')|list|length %}
     <div class="chart-card">
         <div class="chart-header">
-            <h3 class="chart-title"><i class="fas fa-tasks" style="color: #C5A059;"></i> Resumen Operativo</h3>
+            <h3 class="chart-title"><i class="fas fa-tasks" style="color: var(--clr-taupe-ink);"></i> Resumen Operativo</h3>
             <span class="badge-gold" style="padding: 4px 10px; font-size: 0.7rem;">Auditoría PMS</span>
         </div>
 
-        <div style="background: linear-gradient(135deg, #1F1528 0%, #3B244C 100%); border-radius: 16px; padding: 20px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="background: linear-gradient(135deg, var(--clr-ink) 0%, var(--clr-ink-light) 100%); border-radius: 16px; padding: 20px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
             <div>
-                <div style="color: #C5A059; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Ocupación Actual</div>
+                <div style="color: var(--clr-taupe-ink); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Ocupación Actual</div>
                 <div style="font-size: 1.8rem; font-weight: 700; margin-top: 2px;">{{ (ocupadas_ahora * 100 / habitaciones|length)|round|int if habitaciones else 0 }}%</div>
-                <div style="font-size: 0.8rem; color: #D1D5DB; margin-top: 4px;">{{ ocupadas_ahora }} de {{ habitaciones|length }} habitaciones ocupadas</div>
+                <div style="font-size: 0.8rem; color: var(--clr-muted); margin-top: 4px;">{{ ocupadas_ahora }} de {{ habitaciones|length }} habitaciones ocupadas</div>
             </div>
-            <div style="width: 54px; height: 54px; background: rgba(197, 160, 89, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #C5A059;">
+            <div style="width: 54px; height: 54px; background: rgba(197, 180, 165, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--clr-taupe-ink);">
                 <i class="fas fa-bolt"></i>
             </div>
         </div>
 
         <div class="ops-grid">
             <div class="ops-box">
-                <div class="ops-box-val" style="color: #10B981;">{{ disponibles }}</div>
+                <div class="ops-box-val" style="color: var(--clr-sage);">{{ disponibles }}</div>
                 <div class="ops-box-lbl">Habitaciones Listas</div>
             </div>
             <div class="ops-box">
-                <div class="ops-box-val" style="color: #4F46E5;">{{ empleados_en_turno|length }}</div>
+                <div class="ops-box-val" style="color: var(--clr-taupe-ink);">{{ empleados_en_turno|length }}</div>
                 <div class="ops-box-lbl">Staff en Turno</div>
             </div>
             <div class="ops-box">
-                <div class="ops-box-val" style="color: #D97706;">{{ turnos_hoy|length }}</div>
+                <div class="ops-box-val" style="color: var(--clr-warning);">{{ turnos_hoy|length }}</div>
                 <div class="ops-box-lbl">Turnos Registrados</div>
             </div>
             <div class="ops-box">
-                <div class="ops-box-val" style="color: #059669;">{{ reservas_verificacion|length }}</div>
+                <div class="ops-box-val" style="color: var(--clr-warning);">{{ reservas_verificacion|length }}</div>
                 <div class="ops-box-lbl">Pagos por Verificar</div>
             </div>
         </div>
@@ -572,7 +572,7 @@
 
 <!-- Quick Actions -->
 <div class="animated stagger-3" style="margin-bottom: 35px;">
-    <h3 class="section-title"><i class="fas fa-th-large" style="color: #C5A059;"></i> Accesos Rápidos de Administración</h3>
+    <h3 class="section-title"><i class="fas fa-th-large" style="color: var(--clr-taupe-ink);"></i> Accesos Rápidos de Administración</h3>
     <div class="quick-actions-grid">
         <a href="{{ url_for('admin.gestionar_habitaciones') }}" class="action-card">
             <div class="action-icon"><i class="fas fa-bed"></i></div>
@@ -603,30 +603,30 @@
 
 <!-- Verificación de Pagos Nequi -->
 <div class="animated stagger-4" style="margin-bottom: 35px;">
-    <h3 class="section-title"><i class="fas fa-money-check-alt" style="color: #8B5CF6;"></i> Verificación de Pagos (Nequi)</h3>
+    <h3 class="section-title"><i class="fas fa-money-check-alt" style="color: var(--clr-taupe-ink);"></i> Verificación de Pagos (Nequi)</h3>
     {% if reservas_verificacion %}
     <div class="rooms-grid">
         {% for res in reservas_verificacion %}
-        <div class="room-card-modern" style="border-top: 4px solid #8B5CF6;">
+        <div class="room-card-modern" style="border-top: 4px solid var(--clr-taupe-ink);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
-                    <div style="font-size: 1.2rem; font-weight: 700; color: #111827;">Res. {{ res.codigo }}</div>
-                    <div style="font-size: 0.85rem; color: #6B7280; font-weight: 600; margin-top: 4px;">{{ res.nombre_cliente }}</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--clr-ink);">Res. {{ res.codigo }}</div>
+                    <div style="font-size: 0.85rem; color: var(--clr-muted); font-weight: 600; margin-top: 4px;">{{ res.nombre_cliente }}</div>
                 </div>
-                <span class="status-badge" style="background: #EDE9FE; color: #6D28D9;">Validación</span>
+                <span class="status-badge" style="background: var(--clr-taupe-light); color: var(--clr-ink);">Validación</span>
             </div>
-            <div style="margin-top: 10px; font-weight: 700; font-size: 1.1rem; color: #1F1528;">
+            <div style="margin-top: 10px; font-weight: 700; font-size: 1.1rem; color: var(--clr-ink);">
                 ${{ "{:,}".format(res.total_pago) }}
             </div>
             
             {% if res.comprobante_pago %}
             <div style="margin-top: 15px;">
-                <a href="{{ url_for('static', filename='uploads/comprobantes/' ~ res.comprobante_pago) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #6D28D9; font-size: 0.85rem; font-weight: 600; text-decoration: none; background: #F5F3FF; padding: 8px 12px; border-radius: 8px; border: 1px solid #EDE9FE; width: 100%; justify-content: center;">
+                <a href="{{ url_for('static', filename='uploads/comprobantes/' ~ res.comprobante_pago) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: var(--clr-ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; background: var(--clr-taupe-light); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--clr-taupe-light); width: 100%; justify-content: center;">
                     <i class="fas fa-file-invoice-dollar"></i> Ver Comprobante
                 </a>
             </div>
             {% else %}
-            <div style="margin-top: 15px; color: #DC2626; font-size: 0.85rem; font-weight: 600; text-align: center; background: #FEF2F2; padding: 8px; border-radius: 8px;">
+            <div style="margin-top: 15px; color: var(--clr-rose); font-size: 0.85rem; font-weight: 600; text-align: center; background: var(--clr-rose-bg); padding: 8px; border-radius: 8px;">
                 <i class="fas fa-exclamation-circle"></i> Sin comprobante
             </div>
             {% endif %}
@@ -641,7 +641,7 @@
                     <input type="hidden" name="accion" value="aprobar">
                     <!-- Added a hidden field to redirect back to admin -->
                     <input type="hidden" name="from_admin" value="1">
-                    <button type="submit" style="width: 100%; padding: 8px; background: #10B981; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
+                    <button type="submit" style="width: 100%; padding: 8px; background: var(--clr-sage); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
                         <i class="fas fa-check"></i> Aprobar
                     </button>
                 </form>
@@ -649,7 +649,7 @@
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="accion" value="rechazar">
                     <input type="hidden" name="from_admin" value="1">
-                    <button type="submit" style="width: 100%; padding: 8px; background: #EF4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
+                    <button type="submit" style="width: 100%; padding: 8px; background: var(--clr-rose); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
                         <i class="fas fa-times"></i> Rechazar
                     </button>
                 </form>
@@ -658,7 +658,7 @@
         {% endfor %}
     </div>
     {% else %}
-    <div style="background: #FFFFFF; border-radius: 16px; padding: 30px; text-align: center; border: 1px solid #E5E7EB; color: #6B7280; font-size: 0.95rem;">
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 30px; text-align: center; border: 1px solid var(--clr-border); color: var(--clr-muted); font-size: 0.95rem;">
         No hay pagos pendientes de verificación en este momento.
     </div>
     {% endif %}
@@ -666,19 +666,19 @@
 
 <!-- Real-time Property Status -->
 <div class="animated stagger-4" style="margin-bottom: 35px;">
-    <h3 class="section-title"><i class="fas fa-hotel" style="color: #C5A059;"></i> Estatus de Habitaciones</h3>
+    <h3 class="section-title"><i class="fas fa-hotel" style="color: var(--clr-taupe-ink);"></i> Estatus de Habitaciones</h3>
     <div class="rooms-grid">
         {% for hab in habitaciones %}
         <div class="room-card-modern {{ hab.estado|lower }}">
             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
-                    <div style="font-size: 1.4rem; font-weight: 700; color: #111827;">Hab. #{{ hab.numero }}</div>
-                    <div style="font-size: 0.78rem; color: #6B7280; font-weight: 500; text-transform: uppercase;">{{ hab.tipo }}</div>
+                    <div style="font-size: 1.4rem; font-weight: 700; color: var(--clr-ink);">Hab. #{{ hab.numero }}</div>
+                    <div style="font-size: 0.78rem; color: var(--clr-muted); font-weight: 500; text-transform: uppercase;">{{ hab.tipo }}</div>
                 </div>
                 <span class="status-badge {{ hab.estado|lower }}">{{ hab.estado }}</span>
             </div>
-            <div style="margin-top: 15px; font-weight: 700; font-size: 1.1rem; color: #1F1528;">
-                ${{ "{:,}".format(hab.precio_noche) }} <span style="font-size: 0.75rem; font-weight: 400; color: #6B7280;">/ noche</span>
+            <div style="margin-top: 15px; font-weight: 700; font-size: 1.1rem; color: var(--clr-ink);">
+                ${{ "{:,}".format(hab.precio_noche) }} <span style="font-size: 0.75rem; font-weight: 400; color: var(--clr-muted);">/ noche</span>
             </div>
         </div>
         {% endfor %}
@@ -688,7 +688,7 @@
 <!-- Active Staff & Shifts -->
 {% if empleados_en_turno %}
 <div class="animated stagger-5" style="margin-bottom: 35px;">
-    <h3 class="section-title"><i class="fas fa-user-clock" style="color: #C5A059;"></i> Personal Activo en Turno</h3>
+    <h3 class="section-title"><i class="fas fa-user-clock" style="color: var(--clr-taupe-ink);"></i> Personal Activo en Turno</h3>
     <div class="custom-table-card">
         <table class="custom-table">
             <thead>
@@ -703,10 +703,10 @@
             <tbody>
                 {% for emp in empleados_en_turno %}
                 <tr>
-                    <td style="font-weight: 700; color: #111827;">{{ emp.nombre }}</td>
+                    <td style="font-weight: 700; color: var(--clr-ink);">{{ emp.nombre }}</td>
                     <td>{{ emp.cargo }}</td>
                     <td>{{ emp.entrada }} hs</td>
-                    <td style="font-weight: 700; color: #10B981;">{{ emp.horas }} h</td>
+                    <td style="font-weight: 700; color: var(--clr-sage);">{{ emp.horas }} h</td>
                     <td><span class="status-badge disponible">En Turno</span></td>
                 </tr>
                 {% endfor %}
@@ -719,7 +719,7 @@
 <!-- Recent Invoices Audit -->
 {% if facturas_recientes %}
 <div class="animated stagger-6" style="margin-bottom: 35px;">
-    <h3 class="section-title"><i class="fas fa-receipt" style="color: #C5A059;"></i> Últimas Facturas Emitidas</h3>
+    <h3 class="section-title"><i class="fas fa-receipt" style="color: var(--clr-taupe-ink);"></i> Últimas Facturas Emitidas</h3>
     <div class="custom-table-card">
         <table class="custom-table">
             <thead>
@@ -734,11 +734,11 @@
             <tbody>
                 {% for f in facturas_recientes %}
                 <tr>
-                    <td style="font-weight: 700; color: #1F1528;">{{ f.numero_factura }}</td>
+                    <td style="font-weight: 700; color: var(--clr-ink);">{{ f.numero_factura }}</td>
                     <td>{{ f.nombre_cliente }}</td>
                     <td>{{ f.fecha_emision.strftime('%d/%m/%Y %H:%M') if f.fecha_emision else '-' }}</td>
                     <td>{{ f.metodo_pago }}</td>
-                    <td style="font-weight: 700; color: #059669;">${{ "{:,}".format(f.total) }} COP</td>
+                    <td style="font-weight: 700; color: var(--clr-sage);">${{ "{:,}".format(f.total) }} COP</td>
                 </tr>
                 {% endfor %}
             </tbody>

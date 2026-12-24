@@ -8,173 +8,102 @@
 <style>
     .hero-section {
         position: relative;
-        height: 85vh;
-        width: 100%;
+        min-height: min(82vh, 760px);
         display: flex;
-        align-items: center;
-        justify-content: center;
+        align-items: flex-end;
         overflow: hidden;
-        background: #000;
+        background: var(--clr-ink);
     }
 
     .hero-bg {
         position: absolute;
-        top: 0;
-        left: 0;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        opacity: 0.5;
-        filter: blur(12px) brightness(0.5); /* Hide original image text */
-        transform: scale(1.1);
-        animation: slowZoom 20s infinite alternate ease-in-out;
+        object-position: 50% 46%;
     }
 
-    @keyframes slowZoom {
-        from { transform: scale(1); }
-        to { transform: scale(1.15); }
-    }
-
+    /* Oscurece solo donde va el texto; las orquídeas quedan a la vista */
     .hero-overlay {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.6) 100%);
+        inset: 0;
+        background:
+            linear-gradient(90deg, rgba(15, 15, 15, 0.86) 0%, rgba(15, 15, 15, 0.6) 34%, rgba(15, 15, 15, 0) 62%),
+            linear-gradient(0deg, rgba(15, 15, 15, 0.55) 0%, rgba(15, 15, 15, 0) 45%);
     }
 
     .hero-content {
         position: relative;
-        z-index: 10;
-        text-align: center;
-        max-width: 900px;
-        padding: 0 2rem;
+        width: min(1200px, 100%);
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
         color: white;
     }
 
-    .hero-pretitle {
-        font-family: var(--font-ui);
-        text-transform: uppercase;
-        letter-spacing: 0.6em;
-        font-size: 0.8rem;
-        margin-bottom: 2.5rem;
-        opacity: 0.8;
-        display: block;
-        animation: fadeInUp 1.2s ease-out;
-    }
-
     .hero-title {
-        font-family: var(--font-serif);
-        font-size: clamp(4rem, 15vw, 10rem);
-        line-height: 0.8;
-        margin-bottom: 3rem;
-        letter-spacing: -0.05em;
-        text-shadow: 0 20px 80px rgba(0,0,0,1);
-        animation: fadeInUp 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        line-height: 1;
+        margin-bottom: 1.25rem;
+        color: white;
     }
 
     .hero-description {
-        font-size: 1.1rem;
-        margin-bottom: 4rem;
-        max-width: 500px;
-        margin-inline: auto;
-        opacity: 0.9;
-        font-weight: 300;
-        line-height: 2.2;
-        letter-spacing: 0.05em;
-        animation: fadeInUp 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+        max-width: 25rem;
+        margin-bottom: 2rem;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
     }
 
     .hero-btn {
         display: inline-block;
-        background: white;
+        padding: 14px 28px;
+        background: var(--clr-taupe);
         color: var(--clr-ink);
-        padding: 1.6rem 5rem;
         border-radius: var(--radius-sm);
         text-decoration: none;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.3em;
-        font-size: 0.85rem;
-        transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-        animation: fadeInUp 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both;
+        font-weight: 600;
+        transition: background-color 0.15s;
     }
 
-    .hero-btn:hover {
-        background: var(--clr-taupe);
-        color: white;
-        transform: translateY(-5px) scale(1.02);
-        box-shadow: 0 25px 50px rgba(0,0,0,0.4);
-    }
+    .hero-btn:hover { background: white; }
 
     .info-section {
-        padding: 12rem 4rem;
-        background: var(--clr-surface);
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 8rem;
-        max-width: 1400px;
+        max-width: 1200px;
         margin: 0 auto;
+        padding: 5rem 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 3rem;
     }
 
-    .info-card {
-        text-align: center;
-    }
-
-    .info-icon {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 2.5rem;
-        color: var(--clr-taupe);
-    }
-
-    .info-icon svg {
-        width: 54px;
-        height: 54px;
-        stroke-width: 1.2px;
-        opacity: 0.8;
-    }
-
-    .info-title {
-        font-family: var(--font-serif);
-        font-size: 2rem;
-        margin-bottom: 2rem;
-        color: var(--clr-ink);
-    }
-
-    .info-text {
-        color: #777;
-        line-height: 1.8;
-        font-size: 1rem;
-        font-weight: 300;
-    }
-
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(50px); filter: blur(20px); }
-        to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
+    .info-icon { display: block; margin-bottom: 1rem; color: var(--clr-taupe-ink); }
+    .info-icon svg { width: 34px; height: 34px; stroke-width: 1.4px; }
+    .info-title { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .info-text { color: var(--clr-muted); max-width: 34ch; margin: 0; }
 
     @media (max-width: 768px) {
-        .info-section { padding: 8rem 2rem; gap: 5rem; }
-        .hero-title { font-size: 5rem; }
+        .hero-section { min-height: 78svh; }
+        .hero-bg { object-position: 52% 50%; }
+        .hero-overlay { background: linear-gradient(0deg, rgba(15, 15, 15, 0.92) 0%, rgba(15, 15, 15, 0.7) 42%, rgba(15, 15, 15, 0.05) 75%); }
+        .hero-content { padding: 2.5rem 1.25rem; }
+        .info-section { padding: 3rem 1.25rem; gap: 2.25rem; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="hero-section">
-    <img src="{{ url_for('static', filename='img/hero_lobby.webp') }}" alt="Orquídea Lobby" class="hero-bg" decoding="async">
+    <img src="{{ url_for('static', filename='img/lobby_orquidea.webp') }}" alt="Recepción del hotel con un arreglo de orquídeas blancas" class="hero-bg" decoding="async">
     <div class="hero-overlay"></div>
     
     <div class="hero-content">
-        <span class="hero-pretitle">Experiencia Boutique de Lujo</span>
-        <h1 class="hero-title">Orquídea</h1>
+        <h1 class="hero-title">La Orquídea</h1>
         <p class="hero-description">
             Un refugio de sofisticación atemporal donde el arte de la hospitalidad se encuentra con el diseño contemporáneo.
         </p>
-        <a href="{{ url_for('cliente.habitaciones') }}" class="hero-btn">Explorar el Recinto</a>
+        <a href="{{ url_for('cliente.habitaciones') }}" class="hero-btn">Ver habitaciones</a>
     </div>
 </div>
 

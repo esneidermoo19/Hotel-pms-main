@@ -6,47 +6,40 @@
     <title>404 - Extraviado en La Orquídea</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --clr-ink: #0F0F0F;
-            --clr-bone: #F9F8F6;
+            --clr-bone: #FAF8F5;
             --clr-taupe: #C5B4A5;
-            --radius-md: 12px;
+            --radius-md: 6px;
         }
 
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: var(--clr-bone);
             color: var(--clr-ink);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
         }
 
         .container {
             text-align: center;
-            padding: 2rem;
+            padding: 0 1.5rem 2rem;
             max-width: 500px;
-            animation: fadeIn 1.2s ease-out;
         }
 
         .error-code {
             font-family: 'Playfair Display', serif;
-            font-size: 8rem;
+            font-size: clamp(4.5rem, 20vw, 7rem);
             line-height: 1;
             margin: 0;
-            opacity: 0.1;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            letter-spacing: 0.2em;
+            color: #A39080;
         }
 
         h1 {
@@ -58,30 +51,27 @@
 
         p {
             font-size: 1.1rem;
-            color: #666;
+            color: #6B655E;
             margin-bottom: 2.5rem;
             line-height: 1.6;
         }
 
         .btn {
             display: inline-block;
-            padding: 1.2rem 2.5rem;
+            padding: 0.9rem 1.75rem;
             background: var(--clr-ink);
             color: white;
             text-decoration: none;
             border-radius: var(--radius-md);
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            font-size: 0.8rem;
+            font-size: 0.95rem;
             transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         .btn:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            background: #222;
+            background: #0F0F0F;
         }
 
         .orchid-icon {
@@ -89,17 +79,11 @@
             margin-bottom: 2rem;
             display: block;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
     </style>
 </head>
 <body>
     <div class="error-code">404</div>
     <div class="container">
-        <span class="orchid-icon">🌿</span>
         <h1>Página Extraviada</h1>
         <p>Lo sentimos, la página que busca no se encuentra en nuestro jardín. Permítanos guiarle de vuelta a la elegancia.</p>
         <a href="/" class="btn">Regresar al Inicio</a>

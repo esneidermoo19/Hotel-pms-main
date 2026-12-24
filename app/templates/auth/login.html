@@ -8,238 +8,160 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='2') }}">
     
     <style>
-        :root {
-            --login-primary: #1A1A1A;
-            --login-accent: #C5B4A5;
-        }
-
         body {
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            background: #FAF9F8;
-            font-family: 'Outfit', sans-serif;
-            overflow: hidden;
+            min-height: 100vh;
+            background: var(--clr-surface);
         }
 
         .login-wrapper {
-            display: flex;
-            width: 100%;
-            height: 100%;
+            display: grid;
+            grid-template-columns: 1.3fr minmax(420px, 1fr);
+            min-height: 100vh;
         }
 
-        /* Image Side */
+        /* Lado de la foto */
         .login-hero {
-            flex: 1.2;
             position: relative;
-            background-color: #1a1a1a;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            align-items: flex-end;
+            background: var(--clr-ink) url("{{ url_for('static', filename='img/lobby_orquidea.webp') }}") 50% 45% / cover;
         }
 
         .login-hero-bg {
             position: absolute;
             inset: 0;
-            background-image: url("{{ url_for('static', filename='img/hero_lobby.webp') }}");
-            background-size: cover;
-            background-position: center;
-            filter: blur(15px) brightness(0.4); /* Stronger blur and darker to hide original text */
-            transform: scale(1.1);
+            background: linear-gradient(0deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0) 55%);
         }
 
-        .hero-overlay {
-            position: relative;
-            z-index: 2;
-            color: white;
-            text-align: center;
-            padding: 40px;
-        }
+        .hero-overlay { position: relative; padding: 56px; }
 
         .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 8rem;
-            margin: 0;
-            line-height: 0.75;
-            letter-spacing: -0.05em;
-            color: #FFFFFF;
-            text-shadow: 0 30px 60px rgba(0,0,0,0.9);
-            animation: fadeInHero 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1;
+            margin-bottom: 12px;
+            color: white;
         }
 
-        .hero-subtitle {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8em;
-            margin-top: 50px;
-            color: var(--login-accent);
-            font-weight: 700;
-            opacity: 0.9;
-            animation: fadeInHero 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s backwards;
-        }
+        .hero-subtitle { margin: 0; font-size: 1.125rem; color: var(--clr-taupe); }
 
-        @keyframes fadeInHero {
-            from { opacity: 0; transform: translateY(60px); filter: blur(30px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
-
-        /* Form Side */
+        /* Lado del formulario */
         .login-form-container {
-            flex: 0.8;
-            background: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 80px;
-            position: relative;
-            box-shadow: -20px 0 50px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 48px 40px;
         }
 
-        .login-header {
-            margin-bottom: 50px;
+        .login-header { margin-bottom: 28px; }
+
+        .orchid-mini-logo {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border-radius: 50%;
         }
+
+        .login-brand { font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; }
+        .login-tagline { color: var(--clr-muted); }
 
         .role-selector {
-            display: flex;
-            gap: 25px;
-            margin-bottom: 45px;
-            border-bottom: 1px solid #EEE;
-            padding-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 24px;
+            padding: 4px;
+            background: var(--clr-bone);
+            border-radius: var(--radius-md);
         }
 
         .role-tab {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: #AAA;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--clr-muted);
             cursor: pointer;
-            font-weight: 800;
-            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-            position: relative;
-            padding-bottom: 20px;
-            margin-bottom: -21px;
+            transition: background-color 0.15s, color 0.15s;
         }
 
         .role-tab.active {
-            color: var(--login-primary);
+            background: var(--clr-surface);
+            color: var(--clr-ink);
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(15, 15, 15, 0.12);
         }
 
-        .role-tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--login-primary);
-        }
-
-        .orchid-mini-logo {
-            width: 50px;
-            height: 50px;
-            margin-bottom: 35px;
-            object-fit: contain;
-            border-radius: 50%;
-            border: 1px solid var(--clr-border);
-        }
-
-        .login-brand {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--login-primary);
-            margin-bottom: 10px;
-            font-family: var(--font-heading);
-        }
-
-        .login-tagline {
-            font-size: 14px;
-            color: #888;
-            font-weight: 400;
-        }
-
-        .form-group {
-            margin-bottom: 30px;
-        }
+        .form-group { margin-bottom: 18px; }
 
         .form-group label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            font-weight: 800;
-            color: #AAA;
-            margin-bottom: 12px;
             display: block;
+            margin-bottom: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
         }
 
         .form-group input {
             width: 100%;
-            padding: 18px 0;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #EEE;
-            border-radius: 0;
-            font-size: 16px;
-            transition: all 0.3s;
+            padding: 12px 14px;
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border-strong);
+            border-radius: var(--radius-sm);
             font-family: inherit;
+            font-size: 1rem;
         }
 
         .form-group input:focus {
-            outline: none;
-            border-bottom-color: var(--login-primary);
+            outline: 2px solid var(--clr-taupe-dark);
+            border-color: var(--clr-taupe-dark);
         }
 
         .btn-login {
             width: 100%;
-            padding: 22px;
-            background: var(--login-primary);
+            margin-top: 8px;
+            padding: 14px;
+            background: var(--clr-ink);
             color: white;
             border: none;
             border-radius: var(--radius-sm);
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 25px;
-            transition: all 0.4s;
+            transition: background-color 0.15s;
         }
 
-        .btn-login:hover {
-            letter-spacing: 0.3em;
-            background: #000;
-            transform: translateY(-2px);
-        }
+        .btn-login:hover { background: var(--clr-ink-light); }
 
         .flash-message {
-            padding: 18px;
-            margin-bottom: 35px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
             border-radius: var(--radius-sm);
-            font-size: 13px;
-            text-align: left;
+            font-size: 0.875rem;
+            background: var(--clr-warning-bg);
+            color: var(--clr-warning);
         }
 
-        .danger { background: #FFF5F5; color: #C53030; border-left: 4px solid #FC8181; }
-        .success { background: #F0FFF4; color: #2F855A; border-left: 3px solid #68D391; }
+        .flash-message.danger { background: var(--clr-rose-bg); color: var(--clr-rose); }
+        .flash-message.success { background: var(--clr-sage-bg); color: var(--clr-sage); }
 
-        .login-footer {
-            margin-top: auto;
-            padding-top: 60px;
-            font-size: 10px;
-            color: #BBB;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
+        .login-footer { padding-top: 40px; font-size: 0.8125rem; color: var(--clr-muted); }
 
         @media (max-width: 1024px) {
-            .login-hero { display: none; }
-            .login-form-container { flex: 1; padding: 40px; }
+            .login-wrapper { grid-template-columns: 1fr; grid-template-rows: 26vh 1fr; }
+            .hero-overlay { display: none; }
+            .login-hero { background-position: 50% 48%; }
+            .login-form-container { justify-content: flex-start; padding: 28px 24px; }
         }
     </style>
 </head>
@@ -248,16 +170,16 @@
         <div class="login-hero">
             <div class="login-hero-bg"></div>
             <div class="hero-overlay">
-                <h1 class="hero-title">Orquídea</h1>
-                <p class="hero-subtitle">Boutique & Luxury Experience</p>
+                <h1 class="hero-title">La Orquídea</h1>
+                <p class="hero-subtitle">Hotel boutique</p>
             </div>
         </div>
         
         <div class="login-form-container">
             <div class="login-header">
                 <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo" class="orchid-mini-logo" decoding="async">
-                <div class="login-brand">SISTEMA PMS</div>
-                <div class="login-tagline">Panel de Gestión Administrativa</div>
+                <div class="login-brand">Acceso del personal</div>
+                <div class="login-tagline">Ingresa con tu usuario del hotel</div>
             </div>
 
             <div class="role-selector">
@@ -278,20 +200,20 @@
                 <input type="hidden" name="context" id="login-context" value="admin">
                 
                 <div class="form-group">
-                    <label for="username">Identificador</label>
-                    <input type="text" id="username" name="username" placeholder="Usuario" required autocomplete="username">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
                 </div>
                 
                 <div class="form-group">
-                    <label for="password">Clave de Acceso</label>
-                    <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
                 </div>
                 
-                <button type="submit" class="btn-login" id="login-button">Ingresar al Recinto</button>
+                <button type="submit" class="btn-login" id="login-button">Ingresar</button>
             </form>
             
             <div class="login-footer">
-                &copy; 2026 LA ORQUÍDEA HOTEL BOUTIQUE • VERSIÓN NEUTRAL 2.0
+                &copy; 2026 La Orquídea Hotel Boutique
             </div>
         </div>
     </div>
@@ -303,9 +225,9 @@
             document.getElementById('login-context').value = role;
             const btn = document.getElementById('login-button');
             if(role === 'admin') {
-                btn.innerText = 'Ingresar al Recinto';
+                btn.innerText = 'Ingresar';
             } else {
-                btn.innerText = 'Acceder a Recepción';
+                btn.innerText = 'Ingresar a recepción';
             }
         }
     </script>

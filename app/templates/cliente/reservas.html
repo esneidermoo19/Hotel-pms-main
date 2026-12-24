@@ -52,7 +52,7 @@
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.3em;
-        color: #AAA;
+        color: var(--clr-muted);
         margin-bottom: 0.5rem;
         display: block;
     }
@@ -81,7 +81,7 @@
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #AAA;
+        color: var(--clr-muted);
         font-weight: 600;
     }
 
@@ -195,13 +195,13 @@
         <div>
             <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--clr-taupe-dark); font-weight: 700;">Perfil de Huésped</div>
             <h2 style="margin: 0.3rem 0; font-family: var(--font-serif); font-size: 1.8rem;">{{ current_user.nombre or current_user.username }}</h2>
-            <div style="color: #6B7280; font-size: 0.9rem;">
+            <div style="color: var(--clr-muted); font-size: 0.9rem;">
                 <span><i class="fas fa-envelope" style="margin-right: 6px; color: var(--clr-taupe-dark);"></i> {{ current_user.email }}</span>
                 {% if current_user.telefono %} <span style="margin-left: 1.5rem;"><i class="fas fa-phone-alt" style="margin-right: 6px; color: var(--clr-taupe-dark);"></i> {{ current_user.telefono }}</span>{% endif %}
             </div>
         </div>
         <div>
-            <a href="{{ url_for('cliente.cliente_logout') }}" class="btn-cancel-reserva" style="border-color: #666; color: #444; padding: 0.8rem 1.8rem;">
+            <a href="{{ url_for('cliente.cliente_logout') }}" class="btn-cancel-reserva" style="border-color: var(--clr-muted); color: var(--clr-ink-light); padding: 0.8rem 1.8rem;">
                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
             </a>
         </div>
@@ -223,7 +223,7 @@
                 <span class="reserva-code">Código: {{ reserva.codigo }}</span>
                 <h2 class="reserva-room">
                     {% if reserva.habitacion %}
-                        {{ reserva.habitacion.tipo }} <small style="font-size: 1rem; color: #888;">(N° {{ reserva.habitacion.numero }})</small>
+                        {{ reserva.habitacion.tipo }} <small style="font-size: 1rem; color: var(--clr-muted);">(N° {{ reserva.habitacion.numero }})</small>
                     {% else %}
                         Habitación General
                     {% endif %}

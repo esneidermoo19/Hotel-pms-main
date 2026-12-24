@@ -8,7 +8,7 @@
         background: white;
         border-radius: 20px;
         overflow: hidden;
-        box-shadow: 0 4px 25px rgba(31, 21, 40, 0.08);
+        box-shadow: 0 4px 25px rgba(15, 15, 15, 0.08);
     }
     
     .facturas-table-header {
@@ -41,7 +41,7 @@
     }
     
     .facturas-table th {
-        background: rgba(31, 21, 40, 0.03);
+        background: rgba(15, 15, 15, 0.03);
         color: var(--text-light);
         padding: 16px 20px;
         text-align: left;
@@ -60,7 +60,7 @@
     }
     
     .facturas-table tr:hover td {
-        background: rgba(212, 175, 55, 0.03);
+        background: rgba(197, 180, 165, 0.03);
     }
     
     .facturas-table .factura-num {
@@ -68,7 +68,7 @@
         font-weight: 700;
         color: var(--primary-dark);
         font-size: 14px;
-        background: rgba(212, 175, 55, 0.1);
+        background: rgba(197, 180, 165, 0.1);
         padding: 6px 12px;
         border-radius: 8px;
     }
@@ -103,7 +103,7 @@
     .facturas-table .metodo-cell {
         font-size: 13px;
         padding: 6px 12px;
-        background: rgba(31, 21, 40, 0.05);
+        background: rgba(15, 15, 15, 0.05);
         border-radius: 8px;
     }
     
@@ -147,7 +147,7 @@
     }
     
     .btn-accion.imprimir {
-        background: rgba(212, 175, 55, 0.15);
+        background: rgba(197, 180, 165, 0.15);
         color: var(--primary-dark);
     }
     
@@ -157,7 +157,7 @@
     }
     
     .btn-accion.email {
-        background: rgba(107, 33, 168, 0.1);
+        background: rgba(15, 15, 15, 0.1);
         color: var(--primary-dark);
     }
     
@@ -172,7 +172,7 @@
         padding: 80px 40px;
         background: white;
         border-radius: 20px;
-        box-shadow: 0 4px 25px rgba(31, 21, 40, 0.08);
+        box-shadow: 0 4px 25px rgba(15, 15, 15, 0.08);
     }
     
     .empty-facturas .icon {
@@ -206,7 +206,7 @@
         display: flex;
         align-items: center;
         gap: 20px;
-        box-shadow: 0 4px 20px rgba(31, 21, 40, 0.08);
+        box-shadow: 0 4px 20px rgba(15, 15, 15, 0.08);
     }
     
     .resumen-card .icon {
@@ -224,7 +224,7 @@
     }
     
     .resumen-card.cantidad .icon {
-        background: rgba(107, 33, 168, 0.1);
+        background: rgba(15, 15, 15, 0.1);
     }
     
     .resumen-card.enviados .icon {
@@ -256,14 +256,14 @@
 
 {% block content %}
 <div class="page-header">
-    <h1>📃 Facturación Electrónica</h1>
+    <h1><i class="fas fa-file-invoice" aria-hidden="true"></i> Facturación Electrónica</h1>
     <p>Consulte y administre todos los comprobantes fiscales emitidos</p>
 </div>
 
 {% if facturas %}
 <div class="resumen-facturas">
     <div class="resumen-card ingresos">
-        <div class="icon">💰</div>
+        <div class="icon"><i class="fas fa-coins" aria-hidden="true"></i></div>
         <div class="info">
             <strong>${{ facturas|sum(attribute='total')|currency }}</strong>
             <span>Total Ingresos</span>
@@ -271,7 +271,7 @@
     </div>
     
     <div class="resumen-card cantidad">
-        <div class="icon">📊</div>
+        <div class="icon"><i class="fas fa-chart-column" aria-hidden="true"></i></div>
         <div class="info">
             <strong>{{ facturas|length }}</strong>
             <span>Facturas Emitidas</span>
@@ -279,7 +279,7 @@
     </div>
     
     <div class="resumen-card enviados">
-        <div class="icon">📧</div>
+        <div class="icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
         <div class="info">
             <strong>{{ facturas|selectattr('correo_enviado')|list|length }}</strong>
             <span>Enviadas por Email</span>
@@ -329,12 +329,12 @@
                 </td>
                 <td class="acciones-cell">
                     <a href="{{ url_for('reportes.imprimir_factura', factura_id=f.id) }}" target="_blank" class="btn-accion imprimir" title="Imprimir">
-                        🖨️
+                        <i class="fas fa-print" aria-hidden="true"></i>
                     </a>
                     {% if f.email_cliente %}
                     <form method="POST" action="{{ url_for('reportes.reenviar_factura', factura_id=f.id) }}" style="display: inline;" onsubmit='return confirm({{ ("¿Reenviar factura a " ~ f.email_cliente ~ "?")|tojson }})'>
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn-accion email" title="Reenviar Email" style="border: none; cursor: pointer;">📧</button>
+                        <button type="submit" class="btn-accion email" title="Reenviar Email" style="border: none; cursor: pointer;"><i class="fas fa-envelope" aria-hidden="true"></i></button>
                     </form>
                     {% endif %}
                 </td>
@@ -345,7 +345,7 @@
 </div>
 {% else %}
 <div class="empty-facturas">
-    <div class="icon">🧾</div>
+    <div class="icon"><i class="fas fa-receipt" aria-hidden="true"></i></div>
     <h3>Sin facturas emitidas</h3>
     <p>Aún no se ha realizado ninguna facturación en el sistema. Las facturas aparecerán aquí al realizar el check-out de una reservación.</p>
 </div>

@@ -49,7 +49,7 @@
         box-shadow: var(--shadow-soft);
     }
 
-    .tier-suite { background: var(--clr-ink); color: #D4AF37; border: 1px solid #D4AF37; }
+    .tier-suite { background: var(--clr-ink); color: var(--clr-taupe-ink); border: 1px solid var(--clr-taupe); }
 
     .room-media {
         position: relative;
@@ -100,7 +100,7 @@
 
     .room-description {
         font-size: 0.95rem;
-        color: #666;
+        color: var(--clr-muted);
         line-height: 1.7;
         margin-bottom: 2rem;
         font-weight: 300;
@@ -112,8 +112,8 @@
         gap: 1.2rem;
         margin-bottom: 2.5rem;
         padding: 1.5rem 0;
-        border-top: 1px solid #f0f0f0;
-        border-bottom: 1px solid #f0f0f0;
+        border-top: 1px solid var(--clr-border);
+        border-bottom: 1px solid var(--clr-border);
     }
 
     .amenity-item {
@@ -121,7 +121,7 @@
         align-items: center;
         gap: 0.6rem;
         font-size: 0.8rem;
-        color: #888;
+        color: var(--clr-muted);
         font-weight: 500;
     }
 
@@ -176,13 +176,13 @@
         font-size: 0.65rem;
         text-transform: uppercase;
         letter-spacing: 0.2em;
-        color: #BBB;
+        color: var(--clr-muted);
         font-weight: 800;
     }
 
     .form-input {
         border: none;
-        border-bottom: 1px solid #EEE;
+        border-bottom: 1px solid var(--clr-border);
         background: transparent;
         padding: 1rem 0;
         font-family: var(--font-ui);
@@ -222,7 +222,7 @@
     }
 
     .personal-info-section {
-        background: #f9f9f9;
+        background: var(--clr-subtle);
         padding: 2.5rem;
         border-radius: var(--radius-md);
         margin: 3.5rem 0;
@@ -303,7 +303,7 @@
         {% elif 'Superior' in habitacion.tipo %}
         <div class="room-tier-badge">Nivel Superior</div>
         {% else %}
-        <div class="room-tier-badge" style="background: #eee; color: #888;">Colección Base</div>
+        <div class="room-tier-badge" style="background: var(--clr-border); color: var(--clr-muted);">Colección Base</div>
         {% endif %}
 
         <div class="room-media">

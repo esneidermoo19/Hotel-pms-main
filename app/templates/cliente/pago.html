@@ -5,10 +5,10 @@
 {% block extra_css %}
 <style>
     :root {
-        --pay-bg: #f8f9fa;
+        --pay-bg: #FAF8F5;
         --pay-card: #ffffff;
-        --pay-accent: #1F1528;
-        --pay-gold: #C5A059;
+        --pay-accent: #0F0F0F;
+        --pay-gold: #C5B4A5;
     }
 
     .payment-container {
@@ -66,7 +66,7 @@
 
     .method-option {
         background: white;
-        border: 1px solid #edf2f7;
+        border: 1px solid var(--clr-border);
         padding: 2rem;
         border-radius: 20px;
         cursor: pointer;
@@ -83,8 +83,8 @@
 
     .method-option.active {
         border: 2px solid var(--pay-gold);
-        background: rgba(197, 160, 89, 0.04);
-        box-shadow: 0 10px 25px rgba(197, 160, 89, 0.15);
+        background: rgba(197, 180, 165, 0.04);
+        box-shadow: 0 10px 25px rgba(197, 180, 165, 0.15);
     }
 
     .method-name {
@@ -92,25 +92,25 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #4a5568;
+        color: var(--clr-ink-light);
     }
 
     .method-nequi.active { 
-        background: #F4F0FF; 
-        border-color: #7000FF; 
-        box-shadow: 0 10px 25px rgba(112, 0, 255, 0.15);
+        background: var(--clr-taupe-light); 
+        border-color: var(--clr-ink); 
+        box-shadow: 0 10px 25px rgba(15, 15, 15, 0.15);
     }
 
     .method-efectivo.active {
-        background: #F0FFF4;
-        border-color: #2ecc71;
-        box-shadow: 0 10px 25px rgba(46, 204, 113, 0.15);
+        background: var(--clr-sage-bg);
+        border-color: var(--clr-sage);
+        box-shadow: 0 10px 25px rgba(78, 110, 88, 0.15);
     }
 
     .pay-input {
         width: 100%;
         padding: 1rem;
-        border: 1px solid #eee;
+        border: 1px solid var(--clr-border);
         border-radius: 10px;
         font-size: 1rem;
         outline: none;
@@ -171,27 +171,27 @@
     }
 
     .btn-pay:hover {
-        background: #b08e4d;
+        background: var(--clr-taupe-ink);
         transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+        box-shadow: 0 10px 25px rgba(197, 180, 165, 0.3);
     }
 
     .btn-pay-nequi {
-        background: #7000FF !important;
+        background: var(--clr-ink) !important;
     }
 
     .btn-pay-nequi:hover {
-        background: #5900CC !important;
-        box-shadow: 0 10px 25px rgba(112, 0, 255, 0.3) !important;
+        background: var(--clr-ink-light) !important;
+        box-shadow: 0 10px 25px rgba(15, 15, 15, 0.3) !important;
     }
 
     .btn-pay-efectivo {
-        background: #27ae60 !important;
+        background: var(--clr-sage) !important;
     }
 
     .btn-pay-efectivo:hover {
-        background: #219150 !important;
-        box-shadow: 0 10px 25px rgba(39, 174, 96, 0.3) !important;
+        background: var(--clr-sage) !important;
+        box-shadow: 0 10px 25px rgba(78, 110, 88, 0.3) !important;
     }
 
     .secure-badge {
@@ -200,7 +200,7 @@
         justify-content: center;
         gap: 0.8rem;
         margin-top: 2rem;
-        color: #666;
+        color: var(--clr-muted);
         font-size: 0.85rem;
     }
 
@@ -233,7 +233,7 @@
 
     .nequi-qr-box {
         background: white;
-        border: 2px dashed #7000FF44;
+        border: 2px dashed var(--clr-taupe);
         border-radius: 16px;
         padding: 1.5rem;
         display: flex;
@@ -244,7 +244,7 @@
     }
 
     .nequi-number-pill {
-        background: #7000FF;
+        background: var(--clr-ink);
         color: white;
         padding: 0.8rem 1.5rem;
         border-radius: 30px;
@@ -253,7 +253,7 @@
         letter-spacing: 0.15em;
         margin: 1rem 0;
         display: inline-block;
-        box-shadow: 0 4px 15px rgba(112, 0, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(15, 15, 15, 0.2);
     }
 
     @media (max-width: 900px) {
@@ -298,7 +298,7 @@
             <div class="method-option method-efectivo" data-method="efectivo" onclick="selectMethod(this)">
                 <div class="logo-wrapper" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;">
                     <svg width="55" height="55" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#2ecc71"/>
+                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#4E6E58"/>
                         <circle cx="12" cy="12" r="3" fill="white" fill-opacity="0.3"/>
                         <rect x="5" y="8" width="2" height="2" rx="1" fill="white" fill-opacity="0.3"/>
                         <rect x="17" y="14" width="2" height="2" rx="1" fill="white" fill-opacity="0.3"/>
@@ -314,54 +314,54 @@
             
             <!-- Vista 1: Formulario Nequi -->
             <div id="form-nequi" class="animated fadeIn">
-                <div style="background: #F4F0FF; padding: 2.5rem; border-radius: 24px; text-align: center; border: 1px solid rgba(112, 0, 255, 0.15);">
-                    <div style="color: #7000FF; font-weight: 900; font-size: 1.6rem; letter-spacing: -1px; margin-bottom: 0.5rem;">
+                <div style="background: var(--clr-taupe-light); padding: 2.5rem; border-radius: 24px; text-align: center; border: 1px solid rgba(15, 15, 15, 0.15);">
+                    <div style="color: var(--clr-ink); font-weight: 900; font-size: 1.6rem; letter-spacing: -1px; margin-bottom: 0.5rem;">
                         NEQUI
                     </div>
-                    <h4 style="color: #4A154B; margin-bottom: 0.8rem; font-size: 1.2rem;">Transferencia Directa Nequi</h4>
+                    <h4 style="color: var(--clr-ink); margin-bottom: 0.8rem; font-size: 1.2rem;">Transferencia Directa Nequi</h4>
                     
-                    <p style="font-size: 0.95rem; color: #4A5568; line-height: 1.5; max-width: 500px; margin: 0 auto 1.5rem auto;">
+                    <p style="font-size: 0.95rem; color: var(--clr-ink-light); line-height: 1.5; max-width: 500px; margin: 0 auto 1.5rem auto;">
                         Realice la transferencia desde su aplicación Nequi al siguiente número por el monto exacto de su estancia:
                     </p>
 
                     <!-- Número de Nequi Configurable -->
                     <div class="nequi-number-pill">
-                        📱 {{ config.nequi_numero if config and config.nequi_numero else '300 123 4567' }}
+                        <i class="fas fa-mobile-screen" aria-hidden="true"></i> {{ config.nequi_numero if config and config.nequi_numero else '300 123 4567' }}
                     </div>
 
                     <!-- Código QR o Espacio de Imagen -->
                     <div class="nequi-qr-box">
-                        <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: #7000FF; letter-spacing: 0.1em; margin-bottom: 0.8rem;">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--clr-ink); letter-spacing: 0.1em; margin-bottom: 0.8rem;">
                             Escanea el Código QR para Pagar
                         </div>
                         {% if config and config.nequi_qr %}
                             <img src="{{ url_for('static', filename=config.nequi_qr) }}" alt="QR Nequi" style="max-width: 180px; height: auto; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);" onerror="this.onerror=null; this.style.display='none'; document.getElementById('qr-placeholder').style.display='block';">
-                            <div id="qr-placeholder" style="display: none; padding: 2rem; background: #F8F9FA; border-radius: 12px; color: #888; font-size: 0.85rem;">
-                                <i class="fas fa-qrcode fa-3x" style="color: #7000FF; margin-bottom: 0.5rem; display: block;"></i>
+                            <div id="qr-placeholder" style="display: none; padding: 2rem; background: var(--clr-subtle); border-radius: 12px; color: var(--clr-muted); font-size: 0.85rem;">
+                                <i class="fas fa-qrcode fa-3x" style="color: var(--clr-ink); margin-bottom: 0.5rem; display: block;"></i>
                                 Código QR Nequi del Hotel
                             </div>
                         {% else %}
-                            <div style="padding: 1.5rem; background: #F8F9FA; border-radius: 12px; color: #888; font-size: 0.85rem;">
-                                <i class="fas fa-qrcode fa-3x" style="color: #7000FF; margin-bottom: 0.5rem; display: block;"></i>
+                            <div style="padding: 1.5rem; background: var(--clr-subtle); border-radius: 12px; color: var(--clr-muted); font-size: 0.85rem;">
+                                <i class="fas fa-qrcode fa-3x" style="color: var(--clr-ink); margin-bottom: 0.5rem; display: block;"></i>
                                 Código QR Nequi del Hotel
                             </div>
                         {% endif %}
                     </div>
 
-                    <div style="background: white; padding: 1.2rem; border-radius: 14px; margin-bottom: 1.8rem; border: 1px solid #E2E8F0; text-align: center;">
-                        <span style="font-size: 0.85rem; color: #718096;">Monto Exacto a Transferir:</span>
-                        <div style="font-size: 1.6rem; font-weight: 800; color: #7000FF;">
+                    <div style="background: white; padding: 1.2rem; border-radius: 14px; margin-bottom: 1.8rem; border: 1px solid var(--clr-border); text-align: center;">
+                        <span style="font-size: 0.85rem; color: var(--clr-muted);">Monto Exacto a Transferir:</span>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--clr-ink);">
                             ${{ "{:,.0f}".format(reserva.total_pago) }} COP
                         </div>
                     </div>
 
                     <!-- Input para Subir Comprobante -->
                     <div style="text-align: left; max-width: 500px; margin: 0 auto;">
-                        <label class="form-label" style="color: #4A154B; font-weight: 800;">
-                            <i class="fas fa-paperclip" style="color: #7000FF;"></i> Adjuntar Comprobante o Captura de Pantalla:
+                        <label class="form-label" style="color: var(--clr-ink); font-weight: 800;">
+                            <i class="fas fa-paperclip" style="color: var(--clr-ink);"></i> Adjuntar Comprobante o Captura de Pantalla:
                         </label>
-                        <input type="file" name="comprobante" accept="image/*,.pdf" class="pay-input" style="border: 2px dashed #7000FF44; padding: 0.8rem; cursor: pointer; background: white;">
-                        <small style="color: #718096; display: block; margin-top: 0.5rem; font-size: 0.8rem;">
+                        <input type="file" name="comprobante" accept="image/*,.pdf" class="pay-input" style="border: 2px dashed var(--clr-taupe); padding: 0.8rem; cursor: pointer; background: white;">
+                        <small style="color: var(--clr-muted); display: block; margin-top: 0.5rem; font-size: 0.8rem;">
                             * Formatos permitidos: JPG, PNG, WEBP o PDF.
                         </small>
                     </div>
@@ -370,14 +370,14 @@
 
             <!-- Vista 2: Formulario Efectivo -->
             <div id="form-efectivo" style="display: none;" class="animated fadeIn">
-                <div style="background: #F0FFF4; padding: 3rem; border-radius: 24px; border: 1px solid #C6F6D5;">
+                <div style="background: var(--clr-sage-bg); padding: 3rem; border-radius: 24px; border: 1px solid var(--clr-sage-border);">
                     <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
-                        <div style="background: #2ecc71; width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);">
+                        <div style="background: var(--clr-sage); width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; box-shadow: 0 4px 12px rgba(78, 110, 88, 0.3);">
                             <i class="fas fa-hotel fa-2x"></i>
                         </div>
                         <div>
-                            <h4 style="color: #22543D; margin: 0 0 0.5rem 0; font-size: 1.2rem;">Pago en Efectivo al Llegar</h4>
-                            <p style="font-size: 0.95rem; color: #2F855A; line-height: 1.6; margin: 0;">
+                            <h4 style="color: var(--clr-sage); margin: 0 0 0.5rem 0; font-size: 1.2rem;">Pago en Efectivo al Llegar</h4>
+                            <p style="font-size: 0.95rem; color: var(--clr-sage); line-height: 1.6; margin: 0;">
                                 Su reserva se confirmará de inmediato y el cobro total se realizará en recepción durante el Check-in.<br>
                                 <small style="opacity: 0.8; display: block; margin-top: 10px;">
                                     * Recuerde presentar su documento de identidad original al momento del ingreso.

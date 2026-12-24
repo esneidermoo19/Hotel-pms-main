@@ -18,7 +18,7 @@
     <div class="buscador-box">
         <form method="GET" class="buscador-form">
             <input type="text" name="buscar" placeholder="Buscar por número o cliente..." value="{{ buscar or '' }}">
-            <button type="submit">🔍 Buscar</button>
+            <button type="submit"><i class="fas fa-search" aria-hidden="true"></i> Buscar</button>
         </form>
     </div>
 
@@ -49,12 +49,12 @@
             
             <div class="factura-acciones">
                 <a href="{{ url_for('empleado.imprimir_factura', factura_id=f.id) }}" class="btn-accion" title="Imprimir">
-                    🖨️ Imprimir
+                    <i class="fas fa-print" aria-hidden="true"></i> Imprimir
                 </a>
                 <form method="POST" action="{{ url_for('empleado.enviar_factura', factura_id=f.id) }}" style="display:inline;">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="btn-accion btn-enviar" title="Reenviar">
-                        📧 Reenviar
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Reenviar
                     </button>
                 </form>
             </div>
@@ -63,7 +63,7 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <div class="empty-icono">🧾</div>
+        <div class="empty-icono"><i class="fas fa-receipt" aria-hidden="true"></i></div>
         <p>No hay facturas registradas</p>
     </div>
     {% endif %}
@@ -75,31 +75,31 @@
 .historial-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
 .historial-header h1 { margin: 0; font-size: 28px; color: var(--clr-ink); }
 .historial-header p { margin: 5px 0 0; color: var(--clr-text-light); }
-.btn-volver { padding: 12px 20px; background: #F3F4F6; color: var(--clr-ink); text-decoration: none; border-radius: 8px; font-weight: 600; }
+.btn-volver { padding: 12px 20px; background: var(--clr-subtle); color: var(--clr-ink); text-decoration: none; border-radius: 8px; font-weight: 600; }
 
 .buscador-box { margin-bottom: 30px; }
 .buscador-form { display: flex; gap: 10px; }
-.buscador-form input { flex: 1; padding: 14px; border: 1px solid #E5E7EB; border-radius: 10px; font-size: 15px; }
-.buscador-form button { padding: 14px 24px; background: #7C3AED; color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+.buscador-form input { flex: 1; padding: 14px; border: 1px solid var(--clr-border); border-radius: 10px; font-size: 15px; }
+.buscador-form button { padding: 14px 24px; background: var(--clr-ink); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
 
 .facturas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .factura-card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
 .factura-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.factura-num { font-size: 20px; font-weight: 700; color: #7C3AED; }
-.factura-estado { padding: 4px 12px; background: #D1FAE5; color: #059669; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.factura-num { font-size: 20px; font-weight: 700; color: var(--clr-ink); }
+.factura-estado { padding: 4px 12px; background: var(--clr-sage-bg); color: var(--clr-sage); border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 
 .factura-cliente, .factura-fecha, .factura-total { margin-bottom: 12px; }
 .factura-cliente .label, .factura-fecha .label, .factura-total .label { display: block; font-size: 10px; color: var(--clr-text-light); text-transform: uppercase; }
 .factura-cliente .value { font-size: 16px; font-weight: 600; color: var(--clr-ink); }
 .factura-fecha .value { font-size: 14px; color: var(--clr-text-light); }
-.factura-total .monto { font-size: 24px; font-weight: 700; color: #059669; }
+.factura-total .monto { font-size: 24px; font-weight: 700; color: var(--clr-sage); }
 
 .factura-acciones { display: flex; gap: 10px; margin-top: 20px; }
-.btn-accion { flex: 1; padding: 12px; background: #F3F4F6; color: var(--clr-ink); text-align: center; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; }
-.btn-accion:hover { background: #E5E7EB; }
-.btn-enviar { background: #DBEAFE; color: #2563EB; }
-.btn-enviar:hover { background: #BFDBFE; }
+.btn-accion { flex: 1; padding: 12px; background: var(--clr-subtle); color: var(--clr-ink); text-align: center; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.btn-accion:hover { background: var(--clr-border); }
+.btn-enviar { background: var(--clr-info-bg); color: var(--clr-info); }
+.btn-enviar:hover { background: var(--clr-info-border); }
 
 .empty-state { padding: 60px; text-align: center; background: white; border-radius: 16px; }
 .empty-icono { font-size: 48px; opacity: 0.3; margin-bottom: 15px; }
@@ -107,7 +107,7 @@
 
 .flash-messages { margin-bottom: 20px; }
 .flash { padding: 15px; border-radius: 8px; margin-bottom: 10px; }
-.flash.success { background: #D1FAE5; color: #059669; }
-.flash.danger { background: #FEE2E2; color: #DC2626; }
+.flash.success { background: var(--clr-sage-bg); color: var(--clr-sage); }
+.flash.danger { background: var(--clr-rose-bg); color: var(--clr-rose); }
 </style>
 {% endblock %}

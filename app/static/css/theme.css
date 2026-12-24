@@ -1,0 +1,554 @@
+/*
+   Hotel La Orquídea - Capa visual del panel
+
+   Se carga después de base.css, style.css y del CSS propio de cada pantalla.
+   Aquí vive el aspecto compartido (tarjetas, botones, tablas, campos), para que
+   todas las pantallas se vean igual aunque cada plantilla traiga sus estilos.
+
+   Reglas de color:
+   - Tinta: acción principal.       - Taupe: marca y detalles.
+   - Salvia: disponible / cobrar.   - Rosa viejo: ocupada / eliminar.
+   - Ocre: pendiente.               - Pizarra: pagada / informativo.
+*/
+
+/* ---------- Ritmo de página ---------- */
+.dashboard-content {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.main-content :is(.dashboard-container, .caja-container, .historial-container, .pos-container, .consumo-container, .factura-container, .client-directory-container) {
+    max-width: none;
+    padding: 0;
+}
+
+/* Las etiquetas en mayúsculas muy espaciadas costaban de leer: van en texto normal.
+   Lleva !important porque muchas plantillas lo fijan en el atributo style. */
+.main-content *,
+.cliente-container * {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+.main-content h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2;
+    color: var(--clr-ink);
+    margin: 0 0 var(--space-1) !important;
+    gap: var(--space-3) !important;
+}
+
+/* Los iconos decorativos junto al título competían con él */
+.main-content h1 > :is(i, span:has(> i:only-child)) { display: none !important; }
+
+.main-content :is(h2, h3, .section-title, .chart-title) {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--clr-ink);
+}
+
+.main-content :is(.page-header, .dash-header, .dashboard-header, .header-editorial, .caja-header, .historial-header, .pos-header, .pg-title) {
+    margin-bottom: var(--space-6) !important;
+    text-align: left !important;
+}
+
+.main-content :is(.page-header, .dash-title-group, .dashboard-header, .header-editorial, .caja-header, .historial-header, .pos-header) p {
+    margin: 0 !important;
+    font-size: var(--font-size-sm) !important;
+    color: var(--clr-muted) !important;
+}
+
+.main-content :is(.dashboard-header, .historial-header, .dash-header, .page-header .justify-between) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.main-content .d-flex { display: flex; align-items: center; }
+.main-content .gap-20 { gap: var(--space-2); }
+
+.main-content :is(.section, .animated.section) { margin-bottom: var(--space-8); }
+.main-content .section-header { margin-bottom: var(--space-3); gap: var(--space-3); }
+.main-content .section-header h2 { font-size: 1.25rem; }
+
+/* ---------- Superficies ---------- */
+.main-content :is(.elegant-card, .stat-card, .kpi-card, .chart-card, .action-card, .room-card-modern, .habitacion-card, .reserva-card, .factura-card, .resumen-card, .custom-table-card, .table-card, .facturas-table-container, .table-wrapper, .shift-widget-banner, .empty-state, .empty-facturas, .no-data) {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: none !important;
+}
+
+.main-content :is(.elegant-card, .stat-card, .kpi-card, .room-card-modern, .habitacion-card, .reserva-card, .factura-card, .resumen-card):hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--clr-border);
+}
+
+.main-content :is(.empty-state, .empty-facturas, .no-data) {
+    padding: var(--space-8);
+    text-align: center;
+    font-style: normal;
+    color: var(--clr-muted);
+    border-style: dashed !important;
+}
+
+.main-content .kpi-card::before { display: none; }
+
+/* ---------- Cifras ---------- */
+.main-content :is(.stats-row, .stats-grid, .kpi-grid, .resumen-facturas) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.main-content :is(.stat-card, .kpi-card, .resumen-card) { padding: var(--space-5); }
+
+.main-content :is(.stat-value, .stat-number, .kpi-value, .ops-box-val, .resumen-card strong) {
+    font-family: var(--font-ui);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-ink);
+}
+
+.main-content :is(.stat-label, .kpi-label, .kpi-sub, .ops-box-lbl, .resumen-card span) {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--clr-muted);
+}
+
+.main-content :is(.stat-icon, .kpi-icon, .resumen-card .icon) {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    background: var(--clr-taupe-light);
+}
+
+.main-content .kpi-icon i { color: var(--clr-taupe-ink) !important; }
+
+/* ---------- Habitaciones: el número manda, como la placa de la puerta ---------- */
+.main-content :is(.habitacion-grid, .habitaciones-grid, .reservas-grid, .facturas-grid, .rooms-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-4);
+}
+
+.main-content :is(.habitacion-card, .reserva-card, .factura-card, .room-card-modern) { padding: var(--space-5); }
+
+.main-content :is(.habitacion-numero, .hab-numero) {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+    color: var(--clr-ink);
+}
+
+.main-content :is(.habitacion-tipo, .hab-tipo) {
+    font-size: var(--font-size-sm);
+    color: var(--clr-muted);
+}
+
+.main-content .habitacion-precio {
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* El estado se marca con un filo superior y siempre se acompaña de texto */
+.main-content :is(.habitacion-card, .room-card-modern):is(.disponible, .limpieza) { border-top: 3px solid var(--clr-sage) !important; }
+.main-content :is(.habitacion-card, .room-card-modern):is(.ocupada) { border-top: 3px solid var(--clr-rose) !important; }
+.main-content :is(.habitacion-card, .room-card-modern):is(.pendiente, .reservada) { border-top: 3px solid var(--clr-warning) !important; }
+.main-content .habitacion-card.pagada { border-top: 3px solid var(--clr-info) !important; }
+.main-content :is(.habitacion-card, .room-card-modern).mantenimiento { border-top: 3px solid var(--clr-taupe-dark) !important; }
+.main-content .dot-mantenimiento { background: var(--clr-taupe-dark); }
+
+/* ---------- Botones ---------- */
+.main-content :is(.btn, .btn-primary, .btn-gold, .btn-premium, .btn-purple, .btn-secondary, .btn-outline, .btn-reservar, .btn-liberar, .btn-actualizar, .btn-mant, .btn-cobrar, .btn-agregar, .btn-volver, .btn-accion, .btn-opcion, .btn-shift-action, .btnHora, .btn-go, .btn-success, .btn-submit, .btn-save, .btn-guardar, .btn-buscar, .btn-continuar, .btn-back),
+.main-content .buscador-form button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 42px;
+    padding: 9px 18px !important;
+    border: 1px solid var(--clr-ink) !important;
+    border-radius: var(--radius-sm) !important;
+    background: var(--clr-ink) !important;
+    color: #FFFFFF !important;
+    font-family: var(--font-ui);
+    font-size: var(--font-size-sm) !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: none !important;
+    transform: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.main-content :is(.btn, .btn-primary, .btn-gold, .btn-premium, .btn-reservar, .btn-agregar, .btn-go):hover,
+.main-content .buscador-form button:hover { background: var(--clr-ink-light) !important; }
+
+.main-content :is(.btn, .btn-primary, .btn-gold, .btn-premium, .btn-purple) i { margin-right: 0 !important; color: inherit !important; }
+
+/* Secundarios */
+.main-content :is(.btn-secondary, .btn-purple, .btn-outline, .btn-liberar, .btn-actualizar, .btn-mant, .btn-volver, .btn-accion, .btn-back, .btn-opcion.btn-no) {
+    background: var(--clr-surface) !important;
+    border-color: var(--clr-border-strong) !important;
+    color: var(--clr-ink) !important;
+}
+
+.main-content :is(.btn-secondary, .btn-purple, .btn-outline, .btn-liberar, .btn-actualizar, .btn-mant, .btn-volver, .btn-accion, .btn-back, .btn-opcion.btn-no):hover {
+    background: var(--clr-taupe-light) !important;
+}
+
+/* Cobrar, aprobar, empezar */
+.main-content :is(.btn-cobrar, .btn-success, .btn-shift-start, .btn-entrada) {
+    background: var(--clr-sage) !important;
+    border-color: var(--clr-sage) !important;
+}
+
+/* Eliminar, finalizar */
+.main-content :is(.btn-shift-end, .btn-salida, button[title="Eliminar"], a[title="Eliminar"]) {
+    background: var(--clr-surface) !important;
+    border-color: var(--clr-rose-border) !important;
+    color: var(--clr-rose) !important;
+}
+
+.main-content :is(.btn-shift-end, .btn-salida, button[title="Eliminar"]):hover { background: var(--clr-rose-bg) !important; }
+
+/* Acciones de una fila: un cuadrado con icono, fácil de tocar */
+.main-content :is(a, button):is([title="Editar"], [title="Eliminar"], [title="Activar"], [title="Desactivar"], [title="Imprimir"], [title^="Reenviar"]):not(.factura-acciones *) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 0;
+    padding: 0 !important;
+    background: var(--clr-surface) !important;
+    border: 1px solid var(--clr-border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 0.875rem;
+}
+
+.main-content :is(a, button):is([title="Editar"], [title="Activar"], [title="Desactivar"], [title="Imprimir"], [title^="Reenviar"]) { color: var(--clr-ink) !important; }
+.main-content :is([title="Editar"], [title="Activar"], [title="Desactivar"], [title="Imprimir"], [title^="Reenviar"]):hover { background: var(--clr-taupe-light) !important; }
+
+.main-content a:not([class]):not([style]) { color: var(--clr-taupe-ink); }
+
+/* ---------- Campos ---------- */
+.main-content :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden]), select, textarea) {
+    min-height: 42px;
+    padding: 9px 12px !important;
+    background: var(--clr-surface) !important;
+    border: 1px solid var(--clr-border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    box-shadow: none !important;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem !important;
+    color: var(--clr-ink);
+}
+
+.main-content .search-box input,
+.main-content .search-input { padding-left: 42px !important; }
+
+.main-content :is(input, select, textarea):focus {
+    outline: 2px solid var(--clr-taupe-dark);
+    outline-offset: 0;
+    border-color: var(--clr-taupe-dark) !important;
+}
+
+.main-content ::placeholder { color: #8A837B; opacity: 1; }
+
+.main-content .form-control { margin-bottom: 0; }
+.main-content .form-group { margin-bottom: var(--space-5); }
+
+.main-content :is(.form-group, .form-field, .field) label,
+.main-content form label:not(.checkbox-container) {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    color: var(--clr-ink) !important;
+}
+
+/* ---------- Tablas ---------- */
+.main-content thead tr { background: var(--clr-subtle) !important; color: var(--clr-muted) !important; }
+
+.main-content th {
+    padding: 12px 16px !important;
+    background: var(--clr-subtle) !important;
+    border-bottom: 1px solid var(--clr-border);
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    color: var(--clr-muted) !important;
+}
+
+.main-content td {
+    padding: 13px 16px !important;
+    border-bottom: 1px solid var(--clr-border);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+}
+
+.main-content tbody tr:last-child td { border-bottom: none; }
+.main-content tbody tr:hover td { background: var(--clr-subtle); }
+.main-content :is(.table-wrapper, .custom-table-card, .table-card, .facturas-table-container) { padding: 0 !important; overflow-x: auto; }
+
+/* ---------- Estados ---------- */
+.main-content :is(.badge, .status-badge, .badge-estado, .factura-estado, .editorial-badge, .shift-status-pill, .estado-pill) {
+    display: inline-block;
+    padding: 3px 9px !important;
+    border-radius: 4px !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main-content :is(.badge, .status-badge, .badge-estado, .factura-estado, .editorial-badge)::first-letter { text-transform: uppercase !important; }
+
+.main-content :is(.badge-disponible, .badge-estado.pagada, .status-badge.limpieza) { background: var(--clr-sage-bg); color: var(--clr-sage); border: 1px solid var(--clr-sage-border); }
+.main-content .badge-ocupada { background: var(--clr-rose-bg); color: var(--clr-rose); border: 1px solid var(--clr-rose-border); }
+.main-content :is(.badge-mantenimiento, .status-badge.mantenimiento) { background: var(--clr-taupe-light); color: var(--clr-taupe-ink); border: 1px solid var(--clr-taupe); }
+.main-content .status-badge.reservada { background: var(--clr-warning-bg); color: var(--clr-warning); }
+
+/* ---------- Ajustes por pantalla ---------- */
+.main-content a { color: inherit; }
+.main-content .btn-primary { width: auto; }
+.main-content :is(form, .habitacion-card, .habitacion-acciones, .reserva-card) > :is(.btn-primary, .btn-gold, .btn-reservar, .btn-liberar, .btn-actualizar, .btn-mant, .btn-cobrar, .btn-agregar) { width: 100%; }
+.main-content .dashboard-header.anim-stagger:has(> h1) { display: block; }
+
+/* La lupa queda a la izquierda del texto */
+.main-content :is(.search-box input, input.search-input):not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden]) { padding-left: 42px !important; }
+
+/* Encabezados que ocupaban media pantalla */
+.main-content .glass-header {
+    margin-bottom: var(--space-6);
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    text-align: left;
+}
+.main-content .header-icon-box { display: none; }
+.main-content .glass-header p { margin: 0 !important; max-width: none !important; font-size: var(--font-size-sm) !important; }
+.main-content .badge-gold { display: none; }
+
+.main-content :is(.registration-panel, .form-card, .stat-card-lux, .table-card-lux, .formulario-cargo, .historial-panel, .form-panel-elegant, .room-card, .form-container form, .card .card) {
+    background: var(--clr-surface) !important;
+    border: 1px solid var(--clr-border) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: none !important;
+    transform: none;
+}
+.main-content :is(.registration-panel, .stat-card-lux)::before { display: none; }
+.main-content :is(.form-container form, .card .card) { padding: var(--space-6); }
+.main-content .form-container { max-width: 640px; margin: 0; padding: 0; }
+.main-content .page-header p .btn-outline { margin-top: var(--space-3); }
+.main-content .card .form-control { margin-bottom: var(--space-3); }
+.main-content .stat-card-lux { padding: var(--space-5); }
+.main-content .stat-value-lux { font-size: 1.75rem; font-weight: 600; }
+.main-content :is(.btn-start-shift, .btn-cargar) { min-height: 42px; border-radius: var(--radius-sm); font-size: var(--font-size-sm); font-weight: 600; }
+.main-content .empleado-actual { padding: 10px 12px; background: var(--clr-subtle); border: 1px solid var(--clr-border); border-radius: var(--radius-sm); color: var(--clr-ink); font-size: 0.9375rem; font-weight: 500; text-align: left; }
+
+/* Los formularios se alinean con el título, no flotan al centro */
+.main-content .page-header ~ :is(.elegant-card, .animated) { margin-left: 0 !important; }
+.main-content .page-header ~ .elegant-card:has(form) { padding: var(--space-8) !important; }
+.main-content .elegant-card h3 > span:has(> i:only-child) { display: none !important; }
+
+/* Tarjetas de administración */
+.main-content .stat-card { flex-direction: row; align-items: center; }
+.main-content .quick-actions-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); }
+.main-content .action-card { padding: var(--space-5) var(--space-3); }
+.main-content .action-card:hover { transform: none; background: var(--clr-taupe-light); }
+.main-content .action-card:hover .action-title { color: var(--clr-ink); }
+.main-content .action-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--clr-taupe-light) !important; color: var(--clr-taupe-ink) !important; }
+.main-content .action-title { font-weight: 600; }
+.main-content .ops-box { border-radius: var(--radius-sm); }
+.main-content .grid-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--space-5); }
+.main-content .grid-rooms .elegant-card { padding: var(--space-4); }
+.main-content .grid-rooms :is(.room-image-container, .room-image-container img) { border-radius: var(--radius-sm) !important; box-shadow: none !important; border: none !important; }
+
+/* Caja y facturas: los importes grandes deben caber */
+.main-content :is(.reservas-grid, .facturas-grid) { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.main-content .rooms-grid:has(> .room-card) { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+.main-content .rooms-grid > .room-card { padding: var(--space-6); }
+.main-content .reserva-total { margin: var(--space-4) 0; padding: var(--space-4); border-radius: var(--radius-sm); }
+.main-content :is(.reserva-total .monto, .factura-total .monto) { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.main-content :is(.reserva-card, .factura-card, .detalle, .resumen-total, .habitacion-consumo) .label { font-size: 0.8125rem !important; }
+.main-content .habitacion-consumo { display: none; }
+.main-content .factura-num { font-size: 1.0625rem; font-weight: 600; font-family: var(--font-ui); }
+.main-content .factura-acciones > * { flex: 1; }
+.main-content .factura-acciones .btn-accion { width: 100%; }
+.main-content .facturas-table-header { padding: var(--space-4) !important; background: var(--clr-surface); color: var(--clr-ink); }
+.main-content .facturas-table-header .count { background: var(--clr-taupe-light); color: var(--clr-taupe-ink); font-size: 0.8125rem; }
+.main-content .section > div[style*="overflow-x"] { padding: 0 !important; border: 1px solid var(--clr-border); border-radius: var(--radius-md) !important; box-shadow: none !important; }
+.main-content .section td button { padding: 8px 12px !important; white-space: nowrap; }
+.main-content .section td form[onsubmit] button { background: var(--clr-surface) !important; color: var(--clr-rose) !important; border: 1px solid var(--clr-rose-border) !important; }
+.main-content .shift-widget-banner { background: var(--clr-surface); }
+
+/* Rótulos de 10px pasan a un tamaño legible */
+.main-content :is(.room-tag, .rc-type) { color: var(--clr-taupe-ink); }
+.main-content :is(.room-tag, .rv-label, .rv-note, .rc-type, .amt-label, .rc-line-detail, .rc-line-tag, .stat-label-lux, .cell-muted, .type-pill) { font-size: 0.8125rem !important; }
+
+/* Paneles oscuros: textos claros */
+.main-content .chart-card > div[style*="linear-gradient"] { background: var(--clr-ink) !important; border-radius: var(--radius-sm) !important; }
+.main-content .chart-card > div[style*="linear-gradient"] div { color: rgba(255, 255, 255, 0.85) !important; }
+.main-content :is(.room-luxury-card, .resumen-habitacion, .horario-card) { border-radius: var(--radius-md); box-shadow: none; background: var(--clr-ink); color: white; }
+.main-content :is(.room-luxury-card, .resumen-habitacion) { padding: var(--space-8); }
+.main-content .room-luxury-card::before { display: none; }
+.main-content .room-luxury-card :is(span, p, div[style*="color"]) { color: rgba(255, 255, 255, 0.75) !important; }
+.main-content :is(.room-luxury-card span[style*="1.8rem"], .resumen-total .monto, .horas-numero, .resumen-header .hab-tipo) { color: var(--clr-taupe) !important; }
+.main-content .resumen-header h3 { color: white; font-size: 1.75rem; }
+.main-content .room-number-display { font-weight: 400; font-variant-numeric: lining-nums; }
+.main-content .form-panel-elegant { padding: var(--space-8); }
+.main-content .btn-search-trigger { align-self: flex-end; height: 42px; border-radius: var(--radius-sm); }
+
+/* ---------- Portal de huéspedes ---------- */
+.cliente-container .page-header { margin-bottom: 2.5rem; text-align: left; }
+.cliente-container .page-header h1 { margin-bottom: var(--space-1); }
+.cliente-container .page-subtitle { margin: 0; color: var(--clr-muted); }
+.cliente-container .room-tier-badge { display: none; }
+
+.cliente-container .rooms-grid { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: var(--space-6); padding: 0; }
+.cliente-container .room-card { padding: 0; }
+.cliente-container .room-card:hover { transform: none; box-shadow: none; }
+.cliente-container .room-card:hover .room-media img { transform: none; }
+.cliente-container .room-media { height: 230px; }
+.cliente-container .room-price-badge { top: auto; right: auto; bottom: 12px; left: 12px; padding: 6px 12px; font-size: 0.875rem; font-weight: 600; box-shadow: none; }
+.cliente-container .room-content { padding: var(--space-6); }
+.cliente-container .room-type { font-size: 1.625rem; font-weight: 400; margin-bottom: 4px; }
+.cliente-container .room-description { margin-bottom: var(--space-4); font-weight: 400; line-height: 1.55; }
+.cliente-container .room-amenities { gap: 8px 16px; margin-bottom: var(--space-4); padding: var(--space-3) 0; }
+.cliente-container .amenity-item { font-size: 0.875rem; }
+.cliente-container .amenity-icon { font-size: 0.875rem; color: var(--clr-taupe-ink); }
+.cliente-container .exclusive-benefit { color: var(--clr-taupe-ink); font-weight: 500; border: none; }
+.cliente-container .room-specs { gap: var(--space-5); margin-bottom: var(--space-4); font-weight: 500; }
+.cliente-container .room-form { padding-top: 0; }
+.cliente-container .form-row { grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); }
+.cliente-container .form-group { gap: 6px; min-width: 0; }
+.cliente-container .personal-info-section { margin: 0 0 var(--space-4); padding: 0; background: none; border: none; }
+.cliente-container .personal-info-title { margin-bottom: var(--space-3); font-family: var(--font-serif); font-size: 1.125rem; font-weight: 500; text-align: left; }
+.cliente-container .personal-info-title::after { display: none; }
+.cliente-container .personal-info-grid { display: grid; gap: var(--space-3); }
+
+.cliente-container label { font-size: 0.875rem !important; font-weight: 500 !important; color: var(--clr-ink) !important; }
+
+.cliente-container :is(input:not([type=hidden], [type=file], [type=checkbox], [type=radio]), select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+}
+
+.cliente-container input:focus { outline: 2px solid var(--clr-taupe-dark); border-color: var(--clr-taupe-dark); box-shadow: none; }
+
+.cliente-container :is(.btn-book, .auth-btn, .btn-pay, .btn-primary-action, .btn-cancel-submit) {
+    padding: 13px 24px;
+    background: var(--clr-ink) !important;
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: 1rem !important;
+    font-weight: 600;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.cliente-container :is(.btn-book, .auth-btn, .btn-pay, .btn-primary-action, .btn-cancel-submit):hover { background: var(--clr-ink-light) !important; }
+.cliente-container .btn-cancel-reserva { padding: 12px 20px !important; font-size: 0.9375rem; font-weight: 600; }
+
+.cliente-container :is(.reserva-item, .payment-main, .payment-summary, .method-option, .nequi-qr-box) { border-radius: var(--radius-md); box-shadow: none !important; }
+.cliente-container .reserva-item { padding: var(--space-6); }
+.cliente-container .reserva-item:hover { transform: none; }
+.cliente-container .reserva-status { padding: 6px 14px; font-size: 0.8125rem; font-weight: 600; border-bottom-left-radius: var(--radius-sm); }
+.cliente-container .reserva-status:is(.pendiente, .pendiente_pago) { background: var(--clr-warning); }
+.cliente-container :is(.reserva-code, .detail-label) { font-size: 0.875rem; }
+.cliente-container .reserva-room { font-size: 1.5rem; margin-bottom: var(--space-3); }
+.cliente-container .reserva-details { gap: var(--space-4); margin-bottom: var(--space-3); }
+
+.cliente-container .payment-container { margin: 0 auto; padding: 0; gap: var(--space-6); }
+.cliente-container :is(.payment-main, .payment-summary) { min-width: 0; padding: var(--space-8); }
+.cliente-container .payment-summary { background: var(--clr-ink); top: 90px; }
+.cliente-container .payment-summary :is(h3, .total-amount) { color: var(--clr-taupe); }
+.cliente-container .summary-item { opacity: 1; color: rgba(255, 255, 255, 0.8); }
+.cliente-container .payment-main .section-title i { display: none; }
+.cliente-container .method-option { padding: var(--space-4); min-height: 0; border: 1px solid var(--clr-border-strong); }
+.cliente-container .method-option.active { border: 2px solid var(--clr-ink); background: var(--clr-surface); }
+.cliente-container .method-name { font-weight: 600; }
+.cliente-container .nequi-number-pill { background: var(--clr-ink); border-radius: var(--radius-sm); font-size: 1.25rem; font-weight: 600; box-shadow: none; }
+.cliente-container :is(#form-nequi, #form-efectivo) > div { padding: var(--space-6) !important; border-radius: var(--radius-md) !important; background: var(--clr-subtle) !important; border-color: var(--clr-border) !important; }
+
+.cliente-container a:not([class]) { color: var(--clr-taupe-ink) !important; font-weight: 600; }
+.cliente-container .reservas-container { max-width: none; padding-bottom: 0; }
+
+/* ---------- Impresión ---------- */
+@media print {
+    .sidebar, .mobile-bar, .sidebar-backdrop { display: none !important; }
+    .main-content { margin: 0; padding: 0; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 768px) {
+    .main-content h1 { font-size: 1.625rem !important; }
+
+    /* Las tablas se deslizan dentro de su tarjeta en vez de ensanchar la página */
+    .main-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .main-content :is(input, select, textarea) { font-size: 16px !important; }
+
+    .main-content :is(.stats-row, .stats-grid, .kpi-grid) { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    .main-content :is(.stat-card, .kpi-card) { padding: var(--space-4); }
+    .main-content :is(.stat-value, .kpi-value) { font-size: 1.375rem; }
+    .main-content .header-search { flex: 1 1 100%; max-width: none; margin: 0; }
+
+    .main-content .stat-card { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+
+    /* Formularios de dos columnas fijadas en línea: una sola en el teléfono */
+    .main-content [style*="grid-template-columns: 1fr 1fr"]:not(.grid-rooms *) { grid-template-columns: minmax(0, 1fr) !important; gap: var(--space-4) !important; }
+    .main-content [style*="grid-template-columns: 1fr 1fr"] > [style*="grid-column"] { grid-column: auto !important; }
+    .main-content :is(.elegant-card, .form-panel-elegant, .registration-panel, .room-luxury-card, .resumen-habitacion, .form-card, .formulario-cargo, .historial-panel) { padding: var(--space-5) !important; }
+    .main-content .elegant-card:has(> .table-wrapper, > table) { padding: 0 !important; }
+    .main-content :is(.admission-container, .consumo-layout) { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .main-content .client-search-box { padding: var(--space-3); }
+    .main-content .resumen-detalles { grid-template-columns: 1fr 1fr; }
+    .main-content .form-control[style*="flex: 0.3"] { flex: 0 0 110px !important; }
+    .main-content input { min-width: 0; }
+
+    .cliente-container :is(.payment-main, .payment-summary) { padding: var(--space-5); }
+    .cliente-container .payment-container { grid-template-columns: minmax(0, 1fr); }
+    .cliente-container .payment-methods-selector { gap: var(--space-3); }
+    .cliente-container .reserva-status { border-radius: 4px; margin: 0 0 var(--space-3); }
+    .cliente-container .reserva-item { gap: 0; }
+    .cliente-container .reserva-room { margin-top: 0; }
+}

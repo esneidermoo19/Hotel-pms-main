@@ -8,7 +8,7 @@
         <!-- Header con Logo -->
         <div class="factura-header">
             <div class="logo-area">
-                <div class="logo-icon">🌸</div>
+                <div class="logo-icon"><i class="fas fa-spa" aria-hidden="true"></i></div>
                 <div class="hotel-info">
                     <h1>{{ config.nombre }}</h1>
                     <p class="tagline">Hotel Boutique</p>
@@ -135,7 +135,7 @@
         <!-- Botones -->
         <div class="action-buttons">
             <button onclick="window.print()" class="btn-print">
-                🖨️ Imprimir Factura
+                <i class="fas fa-print" aria-hidden="true"></i> Imprimir Factura
             </button>
             <a href="{{ url_for('empleado.facturacion') }}" class="btn-back">
                 ← Volver a Caja
@@ -154,7 +154,7 @@
     padding: 40px;
     display: flex;
     justify-content: center;
-    background: #F3F4F6;
+    background: var(--clr-subtle);
     min-height: 100vh;
 }
 
@@ -164,7 +164,7 @@
     border-radius: 16px;
     max-width: 600px;
     width: 100%;
-    color: #1F2937;
+    color: var(--clr-ink-light);
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
@@ -172,7 +172,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 3px solid #7C3AED;
+    border-bottom: 3px solid var(--clr-ink);
     padding-bottom: 20px;
     margin-bottom: 25px;
 }
@@ -189,21 +189,21 @@
 
 .hotel-info h1 {
     margin: 0;
-    color: #7C3AED;
+    color: var(--clr-ink);
     font-size: 24px;
     font-weight: 700;
 }
 
 .tagline {
     margin: 0;
-    color: #6B7280;
+    color: var(--clr-muted);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 .nit-badge {
-    background: #7C3AED;
+    background: var(--clr-ink);
     color: white;
     padding: 8px 16px;
     border-radius: 8px;
@@ -218,7 +218,7 @@
 
 .factura-title h2 {
     margin: 0 0 8px;
-    color: #7C3AED;
+    color: var(--clr-ink);
     font-size: 14px;
     letter-spacing: 3px;
 }
@@ -226,7 +226,7 @@
 .factura-num {
     font-size: 20px;
     font-weight: 700;
-    color: #1F2937;
+    color: var(--clr-ink-light);
 }
 
 .factura-meta {
@@ -235,7 +235,7 @@
     gap: 40px;
     margin-bottom: 25px;
     padding: 15px;
-    background: #F9FAFB;
+    background: var(--clr-subtle);
     border-radius: 8px;
 }
 
@@ -246,14 +246,14 @@
 .meta-item .label {
     display: block;
     font-size: 10px;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     margin-bottom: 4px;
 }
 
 .meta-item .value {
     font-weight: 600;
-    color: #1F2937;
+    color: var(--clr-ink-light);
 }
 
 .cliente-section, .estancia-section {
@@ -263,7 +263,7 @@
 .cliente-section h3, .estancia-section h3 {
     margin: 0 0 12px;
     font-size: 12px;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -276,39 +276,39 @@
 
 .cliente-item, .estancia-item {
     padding: 12px;
-    background: #F9FAFB;
+    background: var(--clr-subtle);
     border-radius: 8px;
 }
 
 .cliente-item .label, .estancia-item .label {
     display: block;
     font-size: 10px;
-    color: #6B7280;
+    color: var(--clr-muted);
     text-transform: uppercase;
     margin-bottom: 4px;
 }
 
 .cliente-item .value, .estancia-item .value {
     font-weight: 600;
-    color: #1F2937;
+    color: var(--clr-ink-light);
 }
 
 .room-num {
     font-size: 20px;
-    color: #7C3AED;
+    color: var(--clr-ink);
 }
 
 .items-table {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 25px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--clr-border);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .items-table th {
-    background: #7C3AED;
+    background: var(--clr-ink);
     color: white;
     padding: 12px;
     text-align: left;
@@ -319,7 +319,7 @@
 
 .items-table td {
     padding: 12px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--clr-border);
 }
 
 .text-right { text-align: right; }
@@ -330,11 +330,11 @@
 
 .item-detail {
     font-size: 12px;
-    color: #6B7280;
+    color: var(--clr-muted);
 }
 
 .items-table tfoot tr {
-    border-top: 2px solid #E5E7EB;
+    border-top: 2px solid var(--clr-border);
 }
 
 .items-table tfoot td {
@@ -343,22 +343,22 @@
 
 .subtotal-row td {
     font-size: 13px;
-    color: #6B7280;
+    color: var(--clr-muted);
 }
 
 .tax-row td {
     font-size: 13px;
-    color: #6B7280;
+    color: var(--clr-muted);
 }
 
 .total-row {
-    background: #F3F4F6;
+    background: var(--clr-subtle);
 }
 
 .total-row td {
     font-weight: 700;
     font-size: 16px;
-    color: #7C3AED;
+    color: var(--clr-ink);
 }
 
 .total-amount {
@@ -376,7 +376,7 @@
     align-items: center;
     gap: 15px;
     padding: 12px 25px;
-    background: #10B981;
+    background: var(--clr-sage);
     border-radius: 8px;
     color: white;
 }
@@ -394,7 +394,7 @@
 
 .factura-footer {
     text-align: center;
-    border-top: 1px solid #E5E7EB;
+    border-top: 1px solid var(--clr-border);
     padding-top: 20px;
     margin-bottom: 20px;
 }
@@ -402,13 +402,13 @@
 .thanks-message {
     font-size: 18px;
     font-weight: 600;
-    color: #7C3AED;
+    color: var(--clr-ink);
     margin-bottom: 10px;
 }
 
 .footer-info {
     font-size: 11px;
-    color: #6B7280;
+    color: var(--clr-muted);
     line-height: 1.6;
 }
 
@@ -423,14 +423,14 @@
 .qr-box {
     width: 80px;
     height: 80px;
-    background: #F3F4F6;
-    border: 1px dashed #9CA3AF;
+    background: var(--clr-subtle);
+    border: 1px dashed var(--clr-muted);
     border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    color: #9CA3AF;
+    color: var(--clr-muted);
 }
 
 .action-buttons {
@@ -441,7 +441,7 @@
 
 .btn-print {
     padding: 14px 28px;
-    background: #7C3AED;
+    background: var(--clr-ink);
     color: white;
     border: none;
     border-radius: 10px;
@@ -451,13 +451,13 @@
 }
 
 .btn-print:hover {
-    background: #6D28D9;
+    background: var(--clr-ink);
 }
 
 .btn-back {
     padding: 14px 28px;
-    background: #F3F4F6;
-    color: #4B5563;
+    background: var(--clr-subtle);
+    color: var(--clr-ink-light);
     border: none;
     border-radius: 10px;
     font-weight: 600;
@@ -466,7 +466,7 @@
 }
 
 .btn-back:hover {
-    background: #E5E7EB;
+    background: var(--clr-border);
 }
 </style>
 {% endblock %}
