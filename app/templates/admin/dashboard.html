@@ -531,6 +531,7 @@
     </div>
 
     <!-- Operations Status -->
+    {% set ocupadas_ahora = habitaciones|selectattr('estado', 'equalto', 'Ocupada')|list|length %}
     <div class="chart-card">
         <div class="chart-header">
             <h3 class="chart-title"><i class="fas fa-tasks" style="color: #C5A059;"></i> Resumen Operativo</h3>
@@ -539,9 +540,9 @@
 
         <div style="background: linear-gradient(135deg, #1F1528 0%, #3B244C 100%); border-radius: 16px; padding: 20px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
             <div>
-                <div style="color: #C5A059; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Eficiencia de Servicio</div>
-                <div style="font-size: 1.8rem; font-weight: 700; margin-top: 2px;">98.4%</div>
-                <div style="font-size: 0.8rem; color: #D1D5DB; margin-top: 4px;">Operación continuada sin interrupciones</div>
+                <div style="color: #C5A059; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Ocupación Actual</div>
+                <div style="font-size: 1.8rem; font-weight: 700; margin-top: 2px;">{{ (ocupadas_ahora * 100 / habitaciones|length)|round|int if habitaciones else 0 }}%</div>
+                <div style="font-size: 0.8rem; color: #D1D5DB; margin-top: 4px;">{{ ocupadas_ahora }} de {{ habitaciones|length }} habitaciones ocupadas</div>
             </div>
             <div style="width: 54px; height: 54px; background: rgba(197, 160, 89, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #C5A059;">
                 <i class="fas fa-bolt"></i>
@@ -562,8 +563,8 @@
                 <div class="ops-box-lbl">Turnos Registrados</div>
             </div>
             <div class="ops-box">
-                <div class="ops-box-val" style="color: #059669;">100%</div>
-                <div class="ops-box-lbl">Base de Datos Saludable</div>
+                <div class="ops-box-val" style="color: #059669;">{{ reservas_verificacion|length }}</div>
+                <div class="ops-box-lbl">Pagos por Verificar</div>
             </div>
         </div>
     </div>

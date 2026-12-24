@@ -308,7 +308,7 @@
 
         <div class="room-media">
             {% if habitacion.imagen %}
-                <img src="{{ url_for('static', filename=habitacion.imagen) }}" alt="{{ habitacion.tipo }}" loading="lazy" decoding="async">
+                <img src="{{ url_for('static', filename=habitacion.imagen_ruta) }}" alt="{{ habitacion.tipo }}" loading="lazy" decoding="async">
             {% else %}
                 <img src="{{ url_for('static', filename='img/room_placeholder.webp') }}" alt="Habitación Boutique" loading="lazy" decoding="async">
             {% endif %}
@@ -417,7 +417,8 @@
 {% block scripts %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const today = new Date().toISOString().split('T')[0];
+        const today = fechaISO(new Date());
+        const tomorrow = diaSiguiente(today);
         const fechaInicioInputs = document.querySelectorAll('.fecha-inicio');
         const fechaFinInputs = document.querySelectorAll('.fecha-fin');
         
@@ -427,7 +428,7 @@
         });
         
         fechaFinInputs.forEach(input => {
-            input.setAttribute('min', today);
+            input.setAttribute('min', tomorrow);
         });
 
         document.querySelectorAll('.room-form').forEach(form => {
@@ -444,13 +445,25 @@
         });
     });
     
+    // toISOString() usa UTC: en Colombia, desde las 7 p. m., daba el día siguiente.
+    function fechaISO(d) {
+        const dos = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+    }
+
+    function diaSiguiente(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return fechaISO(new Date(y, m - 1, d + 1));
+    }
+
     function updateMinFin(input) {
         const form = input.closest('.room-form');
         const fechaFin = form.querySelector('.fecha-fin');
         if (input.value) {
-            fechaFin.setAttribute('min', input.value);
-            if (!fechaFin.value || fechaFin.value < input.value) {
-                fechaFin.value = input.value;
+            const minimo = diaSiguiente(input.value);
+            fechaFin.setAttribute('min', minimo);
+            if (!fechaFin.value || fechaFin.value < minimo) {
+                fechaFin.value = minimo;
             }
         }
     }

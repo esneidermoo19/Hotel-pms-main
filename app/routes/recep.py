@@ -2,9 +2,11 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.models import Habitacion, Reservacion, Empleado
 from app import db
 from datetime import datetime
-from flask_login import login_required, current_user
+from flask_login import current_user
 from app.helpers.rbac import empleado_required
 from app.services.email_service import EmailService
+from app.services import reservas_service as reservas_svc
+from app.services.turnos_service import abrir_turno, cerrar_turno, turno_abierto
 import json
 
 recep_bp = Blueprint('recep', __name__)
@@ -17,8 +19,6 @@ def index():
 @recep_bp.route('/dashboard')
 @empleado_required
 def dashboard():
-    from app.models import TurnoEmpleado
-    
     habitaciones_libres = Habitacion.query.filter_by(estado='Disponible').all()
     habitaciones_ocupadas = Habitacion.query.filter_by(estado='Ocupada').all()
     habitaciones_mantenimiento = Habitacion.query.filter_by(estado='Mantenimiento').all()
@@ -27,13 +27,14 @@ def dashboard():
     ocupadas_pagadas = []
     
     for hab in habitaciones_ocupadas:
-        reserva = Reservacion.query.filter_by(habitacion_id=hab.id).order_by(Reservacion.id.desc()).first()
-        if reserva:
-            item = {'habitacion': hab, 'reserva': reserva}
-            if hasattr(reserva, 'pagado') and reserva.pagado:
-                ocupadas_pagadas.append(item)
-            else:
-                ocupadas_pendientes.append(item)
+        reserva = reservas_svc.reserva_actual(hab)
+        # Una habitación marcada Ocupada a mano no tiene reserva: se muestra en
+        # el grupo que permite liberarla en vez de desaparecer del panel.
+        item = {'habitacion': hab, 'reserva': reserva}
+        if reserva and not reserva.pagado:
+            ocupadas_pendientes.append(item)
+        else:
+            ocupadas_pagadas.append(item)
                 
     # Reservas hechas por huéspedes (online) activas o pendientes de pago
     reservas_online = Reservacion.query.filter(
@@ -64,14 +65,7 @@ def dashboard():
             db.session.rollback()
             empleado = None
 
-    hoy_date = datetime.now().date()
-    turno_activo = None
-    if empleado:
-        turno_activo = TurnoEmpleado.query.filter_by(
-            empleado_id=empleado.id, 
-            hora_salida=None,
-            fecha=hoy_date
-        ).first()
+    turno_activo = turno_abierto(empleado.id) if empleado else None
     
     reservas_verificacion = Reservacion.query.filter_by(estado='pendiente_verificacion').order_by(Reservacion.fecha_creacion.desc()).all()
     
@@ -91,9 +85,20 @@ def dashboard():
 @empleado_required
 def checkin_reserva(reservacion_id):
     reserva = Reservacion.query.get_or_404(reservacion_id)
-    reserva.estado = 'activa'
-    if reserva.habitacion:
-        reserva.habitacion.estado = 'Ocupada'
+    if reserva.estado not in ('activa', 'pendiente_pago', 'facturada'):
+        flash(f'La reserva {reserva.codigo} no admite check-in (estado: {reserva.estado}).', 'warning')
+        return redirect(url_for('recep.dashboard'))
+    if reserva.habitacion.estado == 'Mantenimiento':
+        flash(f'La habitación {reserva.habitacion.numero} está en mantenimiento.', 'warning')
+        return redirect(url_for('recep.dashboard'))
+    ocupante = reservas_svc.reserva_actual(reserva.habitacion) if reserva.habitacion.estado == 'Ocupada' else None
+    conflicto = reservas_svc.buscar_conflicto(
+        reserva.habitacion_id, reserva.fecha_inicio.date(), reserva.fecha_fin.date(), excluir_id=reserva.id)
+    if conflicto or (ocupante and ocupante.id != reserva.id):
+        flash(f'La habitación {reserva.habitacion.numero} está ocupada o reservada por otro huésped en esas fechas.', 'danger')
+        return redirect(url_for('recep.dashboard'))
+    reserva.estado = 'checkin'
+    reserva.habitacion.estado = 'Ocupada'
     db.session.commit()
     flash(f'Check-in completado exitosamente para {reserva.nombre_cliente} en Habitación #{reserva.habitacion.numero if reserva.habitacion else ""}.', 'success')
     return redirect(url_for('recep.dashboard'))
@@ -102,9 +107,10 @@ def checkin_reserva(reservacion_id):
 @empleado_required
 def cancelar_reserva_staff(reservacion_id):
     reserva = Reservacion.query.get_or_404(reservacion_id)
-    reserva.estado = 'cancelada'
-    if reserva.habitacion and reserva.habitacion.estado == 'Ocupada':
-        reserva.habitacion.estado = 'Disponible'
+    if reserva.estado not in ('activa', 'pendiente_pago', 'pendiente_verificacion'):
+        flash(f'La reserva {reserva.codigo} no se puede cancelar (estado: {reserva.estado}).', 'warning')
+        return redirect(url_for('recep.dashboard'))
+    reservas_svc.cancelar_reserva(reserva)
     db.session.commit()
     flash(f'Reserva {reserva.codigo} cancelada por recepción.', 'info')
     return redirect(url_for('recep.dashboard'))
@@ -115,7 +121,9 @@ def verificar_pago(reservacion_id):
     reserva = Reservacion.query.get_or_404(reservacion_id)
     accion = request.form.get('accion')
     
-    if accion == 'aprobar':
+    if reserva.estado != 'pendiente_verificacion':
+        flash(f'La reserva {reserva.codigo} ya no está pendiente de verificación.', 'warning')
+    elif accion == 'aprobar':
         reserva.estado = 'activa'
         reserva.pagado = True
         if reserva.habitacion and reserva.fecha_inicio.date() <= datetime.now().date():
@@ -135,8 +143,6 @@ def verificar_pago(reservacion_id):
 @recep_bp.route('/turno/empezar', methods=['POST'])
 @empleado_required
 def empezar_turno():
-    from app.models import TurnoEmpleado
-    
     empleado = Empleado.query.filter_by(user_id=current_user.id).first()
     if not empleado and hasattr(current_user, 'nombre'):
         empleado = Empleado.query.filter_by(nombre=current_user.nombre).first()
@@ -158,28 +164,14 @@ def empezar_turno():
             flash(f'Error al vincular perfil de empleado: {e}', 'danger')
             return redirect(url_for('recep.dashboard'))
         
-    hoy_date = datetime.now().date()
-    turno_existente = TurnoEmpleado.query.filter_by(
-        empleado_id=empleado.id, 
-        hora_salida=None,
-        fecha=hoy_date
-    ).first()
-    
-    if turno_existente:
+    turno, creado = abrir_turno(empleado)
+    if not creado:
         flash('Ya tienes un turno activo en este momento.', 'warning')
         return redirect(url_for('recep.dashboard'))
         
-    now = datetime.now()
-    nuevo_turno = TurnoEmpleado(
-        empleado_id=empleado.id,
-        fecha=hoy_date,
-        hora_entrada=now,
-        estado='activo'
-    )
-    db.session.add(nuevo_turno)
     db.session.commit()
     
-    hora_str = now.strftime('%H:%M')
+    hora_str = turno.hora_entrada.strftime('%H:%M')
     flash(f'¡Turno iniciado exitosamente a las {hora_str}! Registro de asistencia visible en Administración.', 'success')
     return redirect(url_for('recep.dashboard'))
 
@@ -187,8 +179,6 @@ def empezar_turno():
 @recep_bp.route('/turno/finalizar', methods=['POST'])
 @empleado_required
 def finalizar_turno():
-    from app.models import TurnoEmpleado
-    
     empleado = Empleado.query.filter_by(user_id=current_user.id).first()
     if not empleado and hasattr(current_user, 'nombre'):
         empleado = Empleado.query.filter_by(nombre=current_user.nombre).first()
@@ -197,24 +187,16 @@ def finalizar_turno():
         flash('No se encontró perfil de empleado activo.', 'danger')
         return redirect(url_for('recep.dashboard'))
         
-    hoy_date = datetime.now().date()
-    turno_activo = TurnoEmpleado.query.filter_by(
-        empleado_id=empleado.id, 
-        hora_salida=None,
-        fecha=hoy_date
-    ).first()
+    turno_activo = turno_abierto(empleado.id)
     
     if not turno_activo:
         flash('No tienes ningún turno activo para finalizar.', 'warning')
         return redirect(url_for('recep.dashboard'))
         
-    now = datetime.now()
-    turno_activo.hora_salida = now
-    turno_activo.horas = turno_activo.calcular_horas()
-    turno_activo.estado = 'completado'
+    cerrar_turno(turno_activo)
     db.session.commit()
     
-    hora_str = now.strftime('%H:%M')
+    hora_str = turno_activo.hora_salida.strftime('%H:%M')
     horas_str = f"{turno_activo.horas:.1f}"
     flash(f'¡Turno finalizado a las {hora_str}! Se registraron {horas_str} horas trabajadas.', 'info')
     return redirect(url_for('recep.dashboard'))
@@ -226,7 +208,7 @@ def cambiar_estado_habitacion(habitacion_id):
     nuevo_estado = request.form.get('estado')
     
     if nuevo_estado in ['Disponible', 'Ocupada', 'Mantenimiento']:
-        habitacion.estado = nuevo_estado
+        reservas_svc.cambiar_estado_habitacion(habitacion, nuevo_estado)
         db.session.commit()
         flash(f'Habitación {habitacion.numero} actualizada a {nuevo_estado}.', 'success')
     else:
@@ -268,7 +250,7 @@ def hacer_reserva(habitacion_id):
             email_huesped = request.form.get('email_huesped')
             cedula_nit = request.form.get('cedula_nit')
             tipo_documento = request.form.get('tipo_documento', 'cedula')
-            num_personas = int(request.form.get('num_personas', 1))
+            num_personas = int(request.form.get('num_personas') or 1)
             hay_menores = request.form.get('hay_menores', 'no')
             menores = int(request.form.get('menores', 0)) if hay_menores == 'si' else 0
             
@@ -279,15 +261,15 @@ def hacer_reserva(habitacion_id):
                 flash('Debe completar todos los datos del huésped (Nombre, Teléfono, Cédula/NIT).', 'warning')
                 return redirect(url_for('recep.hacer_reserva', habitacion_id=habitacion.id))
             
-            fecha_ingreso = datetime.strptime(fecha_ingreso_str, '%Y-%m-%d')
-            fecha_salida = datetime.strptime(fecha_salida_str, '%Y-%m-%d')
+            try:
+                fecha_ingreso = datetime.strptime(fecha_ingreso_str or '', '%Y-%m-%d')
+                fecha_salida = datetime.strptime(fecha_salida_str or '', '%Y-%m-%d')
+            except ValueError:
+                flash('Fechas inválidas.', 'danger')
+                return redirect(url_for('recep.hacer_reserva', habitacion_id=habitacion.id))
             
             # Check for existing reservation conflicts
-            conflicto = Reservacion.query.filter(
-                Reservacion.habitacion_id == habitacion.id,
-                Reservacion.estado == 'activa',
-                ((Reservacion.fecha_inicio <= fecha_salida) & (Reservacion.fecha_fin >= fecha_ingreso))
-            ).first()
+            conflicto = reservas_svc.buscar_conflicto(habitacion.id, fecha_ingreso.date(), fecha_salida.date())
             
             if conflicto:
                 flash(f'Conflicto de fechas: Ya existe una reserva para {conflicto.nombre_cliente} del {conflicto.fecha_inicio.strftime("%d/%m")} al {conflicto.fecha_fin.strftime("%d/%m")}.', 'danger')
@@ -311,6 +293,7 @@ def hacer_reserva(habitacion_id):
             empleado = Empleado.query.filter_by(user_id=current_user.id).first()
             
             nueva_reserva = Reservacion(
+                estado='activa',
                 usuario_id=current_user.id,
                 habitacion_id=habitacion.id,
                 fecha_inicio=fecha_ingreso,
@@ -330,8 +313,11 @@ def hacer_reserva(habitacion_id):
             db.session.add(nueva_reserva)
             
             # Change room status only if it's for today
-            if fecha_ingreso.date() <= datetime.now().date():
+            if fecha_ingreso.date() <= datetime.now().date() < fecha_salida.date():
+                if habitacion.estado == 'Ocupada':
+                    raise ValueError('la habitación está ocupada en este momento.')
                 habitacion.estado = 'Ocupada'
+                nueva_reserva.estado = 'checkin'
 
             db.session.commit()
 
@@ -350,4 +336,5 @@ def hacer_reserva(habitacion_id):
             db.session.rollback()
             flash(f'Ocurrió un error al guardar: {str(e)}', 'danger')
     
-    return render_template('recepcion/formulario_reserva.html', habitacion=habitacion)
+    return render_template('recepcion/formulario_reserva.html', habitacion=habitacion,
+                           hoy=datetime.now().strftime('%Y-%m-%d'))

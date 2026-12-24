@@ -66,6 +66,7 @@
                     {% if reserva.tipo_documento == 'cedula' %}Cédula
                     {% elif reserva.tipo_documento == 'nit' %}NIT
                     {% elif reserva.tipo_documento == 'cedula_extranjeria' %}Cédula de Extranjería
+                    {% elif reserva.tipo_documento == 'pasaporte' %}Pasaporte
                     {% else %}Otro{% endif %}
                 </p>
                 <p><strong>No. Identificación:</strong> {{ reserva.cedula_nit }}</p>
@@ -102,7 +103,7 @@
             <tfoot>
                 <tr>
                     <td>TOTAL A PAGAR</td>
-                    <td>${{ reserva.total_pago|currency }} COP</td>
+                    <td>${{ total|currency }} COP</td>
                 </tr>
             </tfoot>
         </table>
@@ -116,7 +117,7 @@
     
     <div style="text-align: center; margin: 20px;">
         <button onclick="window.print()" class="btn-gold" style="padding: 15px 30px; font-size: 16px;">🖨️ IMPRIMIR FACTURA</button>
-        <a href="{{ url_for('reportes.facturacion') }}" class="btn-outline" style="margin-left: 10px;">CERRAR</a>
+        <a href="{{ url_for('empleado.facturacion') }}" class="btn-outline" style="margin-left: 10px;">CERRAR</a>
     </div>
     
     <script>

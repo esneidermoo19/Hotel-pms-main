@@ -12,22 +12,6 @@
         </div>
     </div>
 
-    <!-- Mensaje de Éxito -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="mensaje-exito {{ category }}">
-                    <div class="exito-icono">✓</div>
-                    <div class="exito-texto">
-                        <h3>¡Gracias por su pago!</h3>
-                        <p>{{ message }}</p>
-                    </div>
-                    <a href="{{ url_for('empleado.facturacion') }}" class="btn-continuar">Continuar</a>
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-
     <!-- Stats -->
     <div class="stats-row">
         <div class="stat-card stat-hoy">
@@ -38,7 +22,7 @@
         </div>
         <div class="stat-card stat-pendiente">
             <div class="stat-content">
-                <span class="stat-value">{{ reservas_activas|length }}</span>
+                <span class="stat-value">{{ reservas_activas|rejectattr('pagado')|list|length }}</span>
                 <span class="stat-label">Pendientes de Cobro</span>
             </div>
         </div>
@@ -71,8 +55,8 @@
                 </div>
                 
                 <div class="reserva-total">
-                    <span class="label">Total a Pagar</span>
-                    <span class="monto">${{ "{:,}".format(r.total_pago) }}</span>
+                    <span class="label">{{ 'Pagado, falta facturar' if r.pagado else 'Total a Pagar' }}</span>
+                    <span class="monto">${{ "{:,}".format(r.saldo_pendiente) }}</span>
                 </div>
                 
                 <div class="reserva-email">
@@ -80,8 +64,8 @@
                     <span class="value">{{ r.email_cliente or 'No registrado' }}</span>
                 </div>
                 
-                <button type="button" class="btn-cobrar" onclick="abrirModalPago({{ r.id }}, {{ r.total_pago }}, '{{ r.nombre_cliente|e }}', '{{ r.email_cliente|e }}')">
-                    <span>$</span> Cobrar ${{ "{:,}".format(r.total_pago) }}
+                <button type="button" class="btn-cobrar" onclick='abrirModalPago({{ url_for("empleado.cobrar_reserva", reserva_id=r.id)|tojson }}, {{ r.saldo_pendiente|float }}, {{ (r.nombre_cliente or "")|tojson }}, {{ (r.email_cliente or "")|tojson }})'>
+                    <span>$</span> {{ 'Facturar' if r.pagado else 'Cobrar' }} ${{ "{:,}".format(r.saldo_pendiente) }}
                 </button>
             </div>
             {% endfor %}
@@ -236,11 +220,11 @@
 </style>
 
 <script>
-let reservaIdActual = 0;
+let urlCobroActual = '';
 let emailActual = '';
 
-function abrirModalPago(id, monto, huesped, email) {
-    reservaIdActual = id;
+function abrirModalPago(urlCobro, monto, huesped, email) {
+    urlCobroActual = urlCobro;
     emailActual = email || '';
     document.getElementById('modalHuesped').textContent = huesped;
     document.getElementById('modalMonto').textContent = '$' + monto.toLocaleString();
@@ -269,12 +253,9 @@ function mostrarOpcionesFactura() {
 }
 
 function procesarPago(factura, imprimir) {
-    console.log('Procesando pago - factura:', factura, 'imprimir:', imprimir);
-    console.log('Reserva ID:', reservaIdActual);
-    
     const form = document.createElement('form');
     form.method = 'POST';
-    form.action = '/empleado/cobrar/' + reservaIdActual;
+    form.action = urlCobroActual;
     
     const csrfInput = document.getElementById('csrf_token');
     if (!csrfInput) {
@@ -290,7 +271,6 @@ function procesarPago(factura, imprimir) {
         <input type="hidden" name="imprimir" value="${imprimir ? 'si' : 'no'}">
     `;
     
-    console.log('Enviando formulario...');
     document.body.appendChild(form);
     form.submit();
 }

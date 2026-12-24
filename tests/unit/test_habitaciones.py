@@ -79,15 +79,8 @@ def test_crear_habitacion_numero_duplicado_rechazado(client, db, login_staff, ad
     assert duplicadas == 1, 'El número de habitación es único: no debe duplicarse'
 
 
-@pytest.mark.xfail(
-    reason=(
-        'BUG conocido: el módulo admin.nueva_habitacion no valida tarifas '
-        'negativas y persiste el precio tal cual.'
-    ),
-    strict=False,
-)
 def test_precio_negativo_rechazado(client, db, login_staff, admin_user):
-    """Caso borde: tarifas negativas deben rechazarse por regla de negocio (documentado)."""
+    """Caso borde: tarifas negativas deben rechazarse por regla de negocio."""
     total_antes = Habitacion.query.count()
     login_staff(admin_user.username, 'admin123')
 

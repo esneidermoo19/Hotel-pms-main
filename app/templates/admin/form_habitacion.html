@@ -41,11 +41,13 @@
                 <label for="tipo" style="font-weight: 600; color: var(--primary-dark);">Tipo de Habitación <span style="color: #e63946;">*</span></label>
                 <select id="tipo" name="tipo" required style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: #fdfdfd; transition: all 0.3s; cursor: pointer;" onfocus="this.style.borderColor='var(--primary-light)'; this.style.boxShadow='0 0 0 3px rgba(162, 116, 184, 0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.1)'; this.style.boxShadow='none';">
                     <option value="">Seleccionar...</option>
-                    <option value="Simple" {{ 'selected' if habitacion and habitacion.tipo == 'Simple' }}>Simple</option>
-                    <option value="Doble" {{ 'selected' if habitacion and habitacion.tipo == 'Doble' }}>Doble</option>
-                    <option value="Suite" {{ 'selected' if habitacion and habitacion.tipo == 'Suite' }}>Suite</option>
-                    <option value="Junior Suite" {{ 'selected' if habitacion and habitacion.tipo == 'Junior Suite' }}>Junior Suite</option>
-                    <option value="Presidencial" {{ 'selected' if habitacion and habitacion.tipo == 'Presidencial' }}>Presidencial</option>
+                    {% set opciones = ['Estándar Simple', 'Doble Superior', 'Suite Orquídea', 'Simple', 'Doble', 'Suite', 'Junior Suite', 'Presidencial'] %}
+                    {% if habitacion and habitacion.tipo and habitacion.tipo not in opciones %}
+                    <option value="{{ habitacion.tipo }}" selected>{{ habitacion.tipo }}</option>
+                    {% endif %}
+                    {% for opcion in opciones %}
+                    <option value="{{ opcion }}" {{ 'selected' if habitacion and habitacion.tipo == opcion }}>{{ opcion }}</option>
+                    {% endfor %}
                 </select>
             </div>
             
@@ -68,11 +70,13 @@
                 <label for="tipo_camas" style="font-weight: 600; color: var(--primary-dark);">Tipo de Camas</label>
                 <select id="tipo_camas" name="tipo_camas" style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: #fdfdfd; transition: all 0.3s; cursor: pointer;" onfocus="this.style.borderColor='var(--primary-light)'; this.style.boxShadow='0 0 0 3px rgba(162, 116, 184, 0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.1)'; this.style.boxShadow='none';">
                     <option value="">Seleccionar...</option>
-                    <option value="Queen" {{ 'selected' if habitacion and habitacion.tipo_camas == 'Queen' }}>Queen</option>
-                    <option value="King" {{ 'selected' if habitacion and habitacion.tipo_camas == 'King' }}>King</option>
-                    <option value="Twin" {{ 'selected' if habitacion and habitacion.tipo_camas == 'Twin' }}>Twin (2 individuales)</option>
-                    <option value="Matrimonial" {{ 'selected' if habitacion and habitacion.tipo_camas == 'Matrimonial' }}>Matrimonial</option>
-                    <option value="Individual" {{ 'selected' if habitacion and habitacion.tipo_camas == 'Individual' }}>Individual</option>
+                    {% set opciones = ['Queen', 'King', 'Twin', 'Matrimonial', 'Individual'] %}
+                    {% if habitacion and habitacion.tipo_camas and habitacion.tipo_camas not in opciones %}
+                    <option value="{{ habitacion.tipo_camas }}" selected>{{ habitacion.tipo_camas }}</option>
+                    {% endif %}
+                    {% for opcion in opciones %}
+                    <option value="{{ opcion }}" {{ 'selected' if habitacion and habitacion.tipo_camas == opcion }}>{{ opcion }}</option>
+                    {% endfor %}
                 </select>
             </div>
         </div>
@@ -87,7 +91,7 @@
                 {% if habitacion and habitacion.imagen %}
                 <div style="margin-top: 20px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 20px;">
                     <p style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-mid); margin-bottom: 15px;">Vista previa actual:</p>
-                    <img src="{{ url_for('static', filename='img/habitaciones/' + habitacion.imagen) }}" style="max-width: 100%; height: auto; max-height: 250px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+                    <img src="{{ url_for('static', filename=habitacion.imagen_ruta) }}" style="max-width: 100%; height: auto; max-height: 250px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
                 </div>
                 {% endif %}
             </div>

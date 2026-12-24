@@ -27,6 +27,9 @@
             <select id="rol" name="rol" class="form-control" required>
                 <option value="recepcionista" {{ 'selected' if usuario and usuario.rol == 'recepcionista' }}>Operativo / Recepción</option>
                 <option value="admin" {{ 'selected' if usuario and usuario.rol == 'admin' }}>Administrador Central</option>
+                {% if usuario and usuario.rol not in ('recepcionista', 'admin') %}
+                <option value="{{ usuario.rol or '' }}" selected>{{ (usuario.rol or 'Sin rol')|capitalize }}</option>
+                {% endif %}
             </select>
         </div>
 

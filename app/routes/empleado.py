@@ -3,12 +3,17 @@ Panel de Empleado - Blueprint con RBAC
 Acceso: Solo empleados (NO admins)
 Funciones: Reservas, Facturación, Consumos, Clientes
 """
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session
-from app.models import Habitacion, Reservacion, ConsumoPOS, HorarioEmpleado, Empleado, Factura, ClienteFactura, User, ConfigHotel
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from app.models import Habitacion, Reservacion, Factura, ClienteFactura, ConfigHotel
 from app import db
-from datetime import datetime, timezone
-from flask_login import login_required, current_user, logout_user
+from datetime import datetime, timedelta
+import json
+from flask_login import login_required, current_user
 from app.helpers.rbac import empleado_required
+from app.services import reservas_service as reservas_svc
+from app.services.email_service import EmailService
+from app.services.facturacion_service import FacturacionService
+from app.services.turnos_service import abrir_turno, cerrar_turno, turno_abierto
 
 empleado_bp = Blueprint('empleado', __name__, url_prefix='/empleado')
 
@@ -27,29 +32,29 @@ def index():
 @empleado_required
 def dashboard():
     """Dashboard del empleado"""
-    from app.models import Reservacion
-    from datetime import datetime
-    
-    hoy = datetime.now().date()
+    inicio_hoy = datetime.combine(datetime.now().date(), datetime.min.time())
+    fin_hoy = inicio_hoy + timedelta(days=1)
     
     libres = Habitacion.query.filter_by(estado='Disponible').count()
     ocupadas = Habitacion.query.filter_by(estado='Ocupada').count()
     
     # Check-ins hoy
     checkins_hoy = Reservacion.query.filter(
-        Reservacion.fecha_inicio == hoy,
+        Reservacion.fecha_inicio >= inicio_hoy,
+        Reservacion.fecha_inicio < fin_hoy,
         Reservacion.estado == 'activa'
     ).count()
     
     # Check-outs hoy
     checkouts_hoy = Reservacion.query.filter(
-        Reservacion.fecha_fin == hoy,
-        Reservacion.estado == 'checkin'
+        Reservacion.fecha_fin >= inicio_hoy,
+        Reservacion.fecha_fin < fin_hoy,
+        Reservacion.estado.in_(['checkin', 'facturada'])
     ).count()
     
     pendientes_pago = 0
     for hab in Habitacion.query.filter_by(estado='Ocupada').all():
-        reserva = Reservacion.query.filter_by(habitacion_id=hab.id).order_by(Reservacion.id.desc()).first()
+        reserva = reservas_svc.reserva_actual(hab)
         if reserva and not reserva.pagado:
             pendientes_pago += 1
     
@@ -58,7 +63,7 @@ def dashboard():
     hora_salida = None
     horas_trabajadas = None
     
-    empleado = Empleado.query.filter_by(user_id=current_user.id).first()
+    empleado = reservas_svc.empleado_de(current_user)
     if empleado:
         hora_entrada = empleado.hora_entrada
         hora_salida = empleado.hora_salida
@@ -80,12 +85,14 @@ def dashboard():
 @empleado_required
 def registrar_entrada():
     """Registrar hora de entrada"""
-    from datetime import datetime
-    empleado = Empleado.query.filter_by(user_id=current_user.id).first()
+    empleado = reservas_svc.empleado_de(current_user)
     if empleado:
-        empleado.hora_entrada = datetime.now()
+        _, creado = abrir_turno(empleado)
         db.session.commit()
-        flash('Entrada registrada. ¡Buen turno!', 'success')
+        if creado:
+            flash('Entrada registrada. ¡Buen turno!', 'success')
+        else:
+            flash('Ya tienes un turno activo en este momento.', 'warning')
     return redirect(url_for('empleado.dashboard'))
 
 
@@ -94,12 +101,15 @@ def registrar_entrada():
 @empleado_required
 def registrar_salida():
     """Registrar hora de salida"""
-    from datetime import datetime
-    empleado = Empleado.query.filter_by(user_id=current_user.id).first()
+    empleado = reservas_svc.empleado_de(current_user)
     if empleado:
-        empleado.hora_salida = datetime.now()
-        db.session.commit()
-        flash('Salida registrada. ¡Hasta mañana!', 'success')
+        turno = turno_abierto(empleado.id)
+        if turno:
+            cerrar_turno(turno)
+            db.session.commit()
+            flash('Salida registrada. ¡Hasta mañana!', 'success')
+        else:
+            flash('No tienes ningún turno activo para finalizar.', 'warning')
     return redirect(url_for('empleado.dashboard'))
 
 
@@ -108,8 +118,7 @@ def registrar_salida():
 @empleado_required
 def logout():
     """Cerrar sesión"""
-    logout_user()
-    return redirect(url_for('staff.login'))
+    return redirect(url_for('staff.logout'))
 
 
 # ============================================
@@ -129,13 +138,12 @@ def recepcion():
     pagadas = []
     
     for hab in habitaciones_ocupadas:
-        reserva = Reservacion.query.filter_by(habitacion_id=hab.id).order_by(Reservacion.id.desc()).first()
-        if reserva:
-            item = {'habitacion': hab, 'reserva': reserva}
-            if reserva.pagado:
-                pagadas.append(item)
-            else:
-                pendientes.append(item)
+        reserva = reservas_svc.reserva_actual(hab)
+        item = {'habitacion': hab, 'reserva': reserva}
+        if reserva and not reserva.pagado:
+            pendientes.append(item)
+        else:
+            pagadas.append(item)
     
     return render_template('empleado/recepcion.html',
                          libres=habitaciones_libres,
@@ -165,7 +173,7 @@ def nueva_reserva(habitacion_id):
         cedula = request.form.get('cedula', '').strip()
         
         hay_menores = request.form.get('hay_menores', 'no') == 'si'
-        cantidad_menores = int(request.form.get('cantidad_menores', 0)) if hay_menores else 0
+        cantidad_menores = min(request.form.get('cantidad_menores', 0, type=int), 10) if hay_menores else 0
         
         lista_menores = []
         if hay_menores:
@@ -185,11 +193,20 @@ def nueva_reserva(habitacion_id):
             
             if dias <= 0:
                 flash('La fecha de salida debe ser mayor.', 'warning')
-                return render_template('empleado/reserva_form.html', habitacion=habitacion)
+                return render_template('empleado/reserva_form.html', habitacion=habitacion, now=datetime.now())
+            if not nombre or not telefono:
+                flash('El nombre y el teléfono del huésped son obligatorios.', 'warning')
+                return render_template('empleado/reserva_form.html', habitacion=habitacion, now=datetime.now())
             
+            conflicto = reservas_svc.buscar_conflicto(habitacion.id, fecha_in, fecha_out)
+            es_hoy = fecha_in <= datetime.now().date() < fecha_out
+            if conflicto or (es_hoy and habitacion.estado == 'Ocupada'):
+                flash('La habitación no está disponible en las fechas seleccionadas.', 'danger')
+                return render_template('empleado/reserva_form.html', habitacion=habitacion, now=datetime.now())
+            
+            empleado = reservas_svc.empleado_de(current_user)
             datos_menores_json = ''
             if lista_menores:
-                import json
                 datos_menores_json = json.dumps(lista_menores)
             
             reserva = Reservacion(
@@ -199,22 +216,22 @@ def nueva_reserva(habitacion_id):
                 email_cliente=email_cliente,
                 tipo_documento=tipo_doc,
                 cedula_nit=cedula,
-                fecha_inicio=fecha_in,
-                fecha_fin=fecha_out,
+                fecha_inicio=datetime.combine(fecha_in, datetime.min.time()),
+                fecha_fin=datetime.combine(fecha_out, datetime.min.time()),
                 total_pago=dias * habitacion.precio_noche,
                 estado='activa',
                 menores=len(lista_menores),
                 datos_menores=datos_menores_json if lista_menores else None,
-                empleado_id=current_user.id,
+                empleado_id=empleado.id if empleado else None,
                 codigo=Reservacion.generar_codigo()
             )
             db.session.add(reserva)
-            habitacion.estado = 'Ocupada'
+            if es_hoy:
+                habitacion.estado = 'Ocupada'
             db.session.commit()
 
             # Reserva creada por staff: intentar correo de confirmación (resiliente).
             try:
-                from app.services.email_service import EmailService
                 _config = ConfigHotel.query.first()
                 EmailService.enviar_confirmacion_reserva(reserva, habitacion, _config)
             except Exception:
@@ -226,7 +243,7 @@ def nueva_reserva(habitacion_id):
             db.session.rollback()
             flash(f'Error: {str(e)}', 'danger')
     
-    return render_template('empleado/reserva_form.html', habitacion=habitacion)
+    return render_template('empleado/reserva_form.html', habitacion=habitacion, now=datetime.now())
 
 
 @empleado_bp.route('/reserva/<int:reserva_id>/accion', methods=['POST'])
@@ -237,46 +254,38 @@ def accion_reserva(reserva_id):
     reserva = Reservacion.query.get_or_404(reserva_id)
     accion = request.form.get('accion')
     
+    habitacion = reserva.habitacion
+    
     if accion == 'checkin':
-        reserva.estado = 'checkin'
-        reserva.fecha_checkin = datetime.now()
-        flash(f'Check-in exitoso para {reserva.nombre_cliente}. ¡Bienvenidos!', 'success')
-        return redirect(url_for('empleado.recepcion'))
+        ocupante = reservas_svc.reserva_actual(habitacion) if habitacion.estado == 'Ocupada' else None
+        if reserva.estado != 'activa' or (ocupante and ocupante.id != reserva.id):
+            flash(f'La reserva {reserva.codigo} no admite check-in en este momento.', 'warning')
+        else:
+            reserva.estado = 'checkin'
+            habitacion.estado = 'Ocupada'
+            db.session.commit()
+            flash(f'Check-in exitoso para {reserva.nombre_cliente}. ¡Bienvenidos!', 'success')
 
     elif accion == 'checkout':
-        reserva.estado = 'completada'
-        reserva.fecha_checkout = datetime.now()
-        # Al salir el huésped, la habitación queda disponible inmediatamente
-        habitacion = Habitacion.query.get(reserva.habitacion_id)
-        if habitacion:
-            habitacion.estado = 'Disponible'
-        
-        db.session.commit()
-        flash(f'Check-out de {reserva.nombre_cliente} completado. La Habitación #{habitacion.numero} ahora está disponible.', 'success')
-        return redirect(url_for('empleado.recepcion'))
+        if reserva.estado not in reservas_svc.ESTADOS_ESTANCIA:
+            flash(f'La reserva {reserva.codigo} no tiene una estancia activa.', 'warning')
+        elif not reserva.pagado:
+            # Cerrarla aquí la sacaría de Caja y la cuenta quedaría sin cobrar.
+            flash(f'{reserva.nombre_cliente} tiene un saldo pendiente. Cobre la estancia en Caja antes del check-out.', 'warning')
+        else:
+            actual = reservas_svc.reserva_actual(habitacion)
+            if actual and actual.id == reserva.id:
+                habitacion.estado = 'Disponible'
+            reserva.estado = 'completada'
+            db.session.commit()
+            flash(f'Check-out de {reserva.nombre_cliente} completado. La Habitación #{habitacion.numero} ahora está disponible.', 'success')
 
     elif accion == 'pagar':
-        reserva.pagado = True
-        
-        # Generar factura electrónica automáticamente
-        from app.routes.reportes import generar_factura_automatica
-        try:
-            factura = generar_factura_automatica(reserva)
-            if factura:
-                db.session.commit()
-                flash(f'Pago registrado y factura {factura.numero_factura} generada.', 'success')
-                return redirect(url_for('reportes.imprimir_factura', factura_id=factura.id))
-            else:
-                db.session.commit()
-                flash('Pago registrado. No se pudo generar factura automáticamente.', 'warning')
-        except Exception as e:
-            print(f"ERROR al generar factura: {e}")
-            db.session.commit()
-            flash(f'Pago registrado pero error al generar factura: {e}', 'warning')
-        
-        return redirect(url_for('empleado.recepcion'))
+        return cobrar_reserva(reserva_id)
+
+    else:
+        flash('Acción no válida.', 'danger')
     
-    db.session.commit()
     return redirect(url_for('empleado.recepcion'))
 
 
@@ -307,7 +316,7 @@ def cambiar_estado_habitacion(habitacion_id):
     nuevo_estado = request.form.get('estado')
     
     if nuevo_estado in ['Disponible', 'Ocupada', 'Mantenimiento']:
-        habitacion.estado = nuevo_estado
+        reservas_svc.cambiar_estado_habitacion(habitacion, nuevo_estado)
         db.session.commit()
         flash(f'Habitación {habitacion.numero} actualizada a {nuevo_estado}.', 'success')
     else:
@@ -327,7 +336,7 @@ def consumos():
     """Panel de consumos"""
     activas = []
     for hab in Habitacion.query.filter_by(estado='Ocupada').all():
-        reserva = Reservacion.query.filter_by(habitacion_id=hab.id).order_by(Reservacion.id.desc()).first()
+        reserva = reservas_svc.reserva_actual(hab)
         if reserva:
             activas.append({
                 'habitacion': hab,
@@ -343,26 +352,16 @@ def consumos():
 @empleado_required
 def agregar_consumo(reserva_id):
     """Agregar consumo extra"""
-    producto = request.form.get('producto', '').strip()
-    monto = request.form.get('monto', '')
-    
-    if not producto or not monto:
-        flash('Complete todos los campos.', 'warning')
-        return redirect(url_for('empleado.consumos'))
-    
+    reserva = Reservacion.query.get_or_404(reserva_id)
     try:
-        consumo = ConsumoPOS(
-            reservacion_id=reserva_id,
-            producto=producto,
-            monto=float(monto),
-            empleado_id=current_user.id
+        consumo = reservas_svc.registrar_consumo(
+            reserva, request.form.get('producto'), request.form.get('monto', ''), current_user
         )
-        db.session.add(consumo)
         db.session.commit()
-        flash(f'Consumo agregado: {producto} - ${float(monto):,.0f}', 'success')
-    except Exception as e:
+        flash(f'Consumo agregado: {consumo.producto} - ${consumo.monto:,.0f}', 'success')
+    except reservas_svc.ReservaError as e:
         db.session.rollback()
-        flash(f'Error: {str(e)}', 'danger')
+        flash(str(e), 'warning')
     
     return redirect(url_for('empleado.consumos'))
 
@@ -376,12 +375,16 @@ def agregar_consumo(reserva_id):
 @empleado_required
 def facturacion():
     """Panel de facturación y cobros"""
-    from datetime import datetime
-    reservas_activas = Reservacion.query.filter(
-        Reservacion.estado.in_(['checkin', 'activa'])
+    abiertas = Reservacion.query.filter(
+        Reservacion.estado.in_(reservas_svc.ESTADOS_ESTANCIA)
     ).order_by(Reservacion.id.desc()).all()
+    reservas_activas = [r for r in abiertas if r.saldo_pendiente > 0]
     
-    total_hoy = sum(r.total_pago for r in reservas_activas)
+    inicio_hoy = datetime.combine(datetime.now().date(), datetime.min.time())
+    total_hoy = db.session.query(db.func.sum(Factura.total)).filter(
+        Factura.fecha_emision >= inicio_hoy,
+        Factura.fecha_emision < inicio_hoy + timedelta(days=1)
+    ).scalar() or 0
     
     return render_template('empleado/facturacion.html', reservas_activas=reservas_activas, total_hoy=total_hoy)
 
@@ -391,82 +394,37 @@ def facturacion():
 @empleado_required
 def cobrar_reserva(reserva_id):
     """Cobrar una reserva y generar factura"""
-    try:
-        reserva = Reservacion.query.get_or_404(reserva_id)
-        reserva_id_value = reserva.id
-        nombre_cliente = reserva.nombre_cliente
-        email_cliente = reserva.email_cliente
-        total_pago = reserva.total_pago
-    except Exception as e:
-        flash(f'Error: Reserva no encontrada', 'danger')
-        return redirect(url_for('empleado.facturacion'))
-    
+    reserva = Reservacion.query.get_or_404(reserva_id)
     factura_electronica = request.form.get('factura_electronica') == 'si'
     imprimir = request.form.get('imprimir') == 'si'
     
-    reserva.pagado = True
-    reserva.estado = 'facturada'
+    if reserva.estado not in reservas_svc.ESTADOS_ESTANCIA:
+        flash(f'La reserva {reserva.codigo} no se puede cobrar (estado: {reserva.estado}).', 'warning')
+        return redirect(url_for('empleado.facturacion'))
     
-    # Generar número de factura
-    ultimo = Factura.query.order_by(Factura.id.desc()).first()
-    from datetime import datetime
-    year = datetime.now().year
-    if ultimo:
-        try:
-            num = int(ultimo.numero_factura.split('-')[-1]) + 1
-            nuevo_num = f"FACE-{year}-{num:04d}"
-        except:
-            nuevo_num = f"FACE-{year}-{Factura.query.count() + 1:04d}"
-    else:
-        nuevo_num = f"FACE-{year}-0001"
+    try:
+        factura = FacturacionService.facturar(reserva)
+        # Una reserva futura pagada por adelantado sigue 'activa' para poder
+        # hacerle el check-in cuando llegue el huésped.
+        if reserva.habitacion.estado == 'Ocupada':
+            actual = reservas_svc.reserva_actual(reserva.habitacion)
+            if actual and actual.id == reserva.id:
+                reserva.estado = 'facturada'
+        db.session.commit()
+    except ValueError as e:
+        db.session.rollback()
+        flash(str(e), 'warning')
+        return redirect(url_for('empleado.facturacion'))
     
-    factura = Factura(
-        reservacion_id=reserva.id,
-        numero_factura=nuevo_num,
-        subtotal=reserva.total_pago,
-        impuesto=0,
-        total=reserva.total_pago,
-        nombre_cliente=reserva.nombre_cliente,
-        nit_cliente=reserva.cedula_nit,
-        tipo_documento=reserva.tipo_documento,
-        metodo_pago='Efectivo',
-        estado='pagada'
-    )
-    db.session.add(factura)
-    db.session.commit()
+    mensaje = f'¡Gracias por su pago! Factura {factura.numero_factura} generada.'
+    if factura_electronica:
+        if FacturacionService.enviar(factura):
+            mensaje = f'¡Gracias por su pago! Factura {factura.numero_factura} enviada al correo.'
+        else:
+            flash('La factura no se pudo enviar por correo. Puede reenviarla desde Facturas.', 'warning')
+    flash(mensaje, 'success')
     
-    # Enviar correo si aplica
-    correo_enviado = False
-    msg_factura = ''
-    
-    if factura_electronica and email_cliente:
-        try:
-            from app.services.email_service import EmailService
-            habitacion = Habitacion.query.get(reserva.habitacion_id)
-            config = ConfigHotel.query.first()
-            print(f"[DEBUG] Email: {email_cliente}")
-            print(f"[DEBUG] Habitacion: {habitacion}")
-            print(f"[DEBUG] Config: {config}")
-            if habitacion and config:
-                correo_enviado = EmailService.enviar_factura(factura, reserva, habitacion, config)
-                print(f"[DEBUG] Correo enviado: {correo_enviado}")
-            else:
-                print("[DEBUG] Faltan habitacion o config")
-        except Exception as e:
-            print(f"[ERROR] Enviando correo: {e}")
-            import traceback
-            traceback.print_exc()
-    
-    # Mensaje según resultado
-    if correo_enviado:
-        msg_factura = f' Factura {nuevo_num} enviada al correo.'
-    elif factura_electronica:
-        msg_factura = f' Factura {nuevo_num} generada.'
-    
-    flash(f'¡Gracias por su pago!{msg_factura}', 'success')
-    
-    # Redirigir según elección
-    if imprimir and (factura_electronica or not factura_electronica):
+    if imprimir:
         return redirect(url_for('empleado.imprimir_factura', factura_id=factura.id))
     
     return redirect(url_for('empleado.facturacion'))
@@ -510,16 +468,13 @@ def enviar_factura(factura_id):
     """Reenviar factura por correo"""
     factura = Factura.query.get_or_404(factura_id)
     reserva = Reservacion.query.get(factura.reservacion_id)
-    habitacion = db.session.get(Habitacion, reserva.habitacion_id) if reserva else None
-    config = ConfigHotel.query.first()
     
     if not reserva or not reserva.email_cliente:
         flash('La reserva no tiene email registrado', 'danger')
         return redirect(url_for('empleado.lista_facturas'))
     
     try:
-        from app.services.email_service import EmailService
-        resultado = EmailService.enviar_factura(factura, reserva, habitacion, config)
+        resultado = FacturacionService.enviar(factura)
         if resultado:
             flash(f'Factura reenviada a {reserva.email_cliente}', 'success')
         else:

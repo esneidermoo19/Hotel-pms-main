@@ -30,6 +30,9 @@
                         <option value="Recepcionista" {{ 'selected' if (request.form.get('cargo') == 'Recepcionista' or (empleado and empleado.cargo == 'Recepcionista')) else '' }}>Recepcionista</option>
                         <option value="Camarero" {{ 'selected' if (request.form.get('cargo') == 'Camarero' or (empleado and empleado.cargo == 'Camarero')) else '' }}>Camarero</option>
                         <option value="Cocinero" {{ 'selected' if (request.form.get('cargo') == 'Cocinero' or (empleado and empleado.cargo == 'Cocinero')) else '' }}>Cocinero</option>
+                        {% if empleado and empleado.cargo and empleado.cargo not in ('Empleado', 'Recepcionista', 'Camarero', 'Cocinero', 'Gerente') %}
+                        <option value="{{ empleado.cargo }}" selected>{{ empleado.cargo }}</option>
+                        {% endif %}
                         <option value="Gerente" {{ 'selected' if (request.form.get('cargo') == 'Gerente' or (empleado and empleado.cargo == 'Gerente')) else '' }}>Gerente</option>
                     </select>
                 </div>
@@ -47,7 +50,7 @@
                 
                 <div class="form-group">
                     <label for="password" class="stat-label" style="display: block; margin-bottom: 10px; color: var(--clr-taupe);">Contraseña</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="•••••••• (Default: 123456)">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Se genera una si está vacía">
                 </div>
                 {% endif %}
                 
