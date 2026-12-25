@@ -16,20 +16,20 @@
   <img src="https://img.shields.io/badge/PostgreSQL-17-7A6755" alt="PostgreSQL 17">
 </p>
 
-> **Estado:** en desarrollo, todavía no está en producción. El QR y el número de Nequi son de ejemplo. Antes de publicar la app, revisa [la lista de producción](#antes-de-salir-a-producción).
+> **Estado:** en desarrollo, todavía no está en producción. El QR y el número de Nequi son de ejemplo. Antes de publicar la app, revisa [la lista de producción](#-antes-de-salir-a-producción).
 
 ## Contenido
 
-- [Qué hace](#qué-hace)
-- [Roles y accesos](#roles-y-accesos)
-- [Tecnologías](#tecnologías)
-- [Instalación local](#instalación-local)
-- [Variables de entorno](#variables-de-entorno)
-- [Docker](#docker)
-- [Pruebas](#pruebas)
-- [Migraciones](#migraciones)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Antes de salir a producción](#antes-de-salir-a-producción)
+- [Qué hace](#-qué-hace)
+- [Roles y accesos](#-roles-y-accesos)
+- [Tecnologías](#-tecnologías)
+- [Instalación local](#-instalación-local)
+- [Variables de entorno](#-variables-de-entorno)
+- [Docker](#-docker)
+- [Pruebas](#-pruebas)
+- [Migraciones](#-migraciones)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Antes de salir a producción](#-antes-de-salir-a-producción)
 
 ## <img src="docs/iconos/sparkles.svg" width="22" height="22" alt=""> Qué hace
 
