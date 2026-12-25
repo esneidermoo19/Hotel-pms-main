@@ -33,17 +33,17 @@
 
 ## <img src="docs/iconos/sparkles.svg" width="22" height="22" alt=""> Qué hace
 
-| | Módulo | Descripción |
-|:-:|---|---|
-| <img src="docs/iconos/calendar-check.svg" width="20" height="20" alt=""> | **Reservas en línea** | El huésped elige habitación y fechas, paga con Nequi o en efectivo y recibe un código. Puede reservar sin crear cuenta y cancelar con ese código. |
-| <img src="docs/iconos/concierge-bell.svg" width="20" height="20" alt=""> | **Recepción** | Check-in, reservas en el mostrador, verificación de pagos de Nequi y estado de cada habitación. |
-| <img src="docs/iconos/bed-double.svg" width="20" height="20" alt=""> | **Habitaciones** | Alta y edición con fotos, precio por noche, capacidad y servicios. |
-| <img src="docs/iconos/utensils.svg" width="20" height="20" alt=""> | **Caja y consumos** | Carga consumos a la reserva y los suma al total de la estancia. |
-| <img src="docs/iconos/receipt.svg" width="20" height="20" alt=""> | **Facturación** | Factura el saldo pendiente al cobrar o hacer el checkout, con versión para imprimir y envío por correo. |
-| <img src="docs/iconos/clock.svg" width="20" height="20" alt=""> | **Personal y turnos** | Fichas de empleados, entrada y salida, y reporte de horas. |
-| <img src="docs/iconos/chart-column.svg" width="20" height="20" alt=""> | **Reportes** | Resumen diario, historial de reservas y directorio de clientes. |
-| <img src="docs/iconos/mail.svg" width="20" height="20" alt=""> | **Correos** | Confirmación y cancelación de reservas. Si el correo falla, la reserva se guarda igual. |
-| <img src="docs/iconos/shield-check.svg" width="20" height="20" alt=""> | **Seguridad** | Contraseñas cifradas con hash, protección CSRF, bloqueo de 15 minutos tras 5 intentos fallidos de acceso y registro de accesos del personal. Los comprobantes de pago solo los abre el personal. |
+| Módulo | Descripción |
+|---|---|
+| <img src="docs/iconos/calendar-check.svg" width="20" height="20" alt=""> &nbsp;**Reservas en línea** | El huésped elige habitación y fechas, paga con Nequi o en efectivo y recibe un código. Puede reservar sin crear cuenta y cancelar con ese código. |
+| <img src="docs/iconos/concierge-bell.svg" width="20" height="20" alt=""> &nbsp;**Recepción** | Check-in, reservas en el mostrador, verificación de pagos de Nequi y estado de cada habitación. |
+| <img src="docs/iconos/bed-double.svg" width="20" height="20" alt=""> &nbsp;**Habitaciones** | Alta y edición con fotos, precio por noche, capacidad y servicios. |
+| <img src="docs/iconos/utensils.svg" width="20" height="20" alt=""> &nbsp;**Caja y consumos** | Carga consumos a la reserva y los suma al total de la estancia. |
+| <img src="docs/iconos/receipt.svg" width="20" height="20" alt=""> &nbsp;**Facturación** | Factura el saldo pendiente al cobrar o hacer el checkout, con versión para imprimir y envío por correo. |
+| <img src="docs/iconos/clock.svg" width="20" height="20" alt=""> &nbsp;**Personal y turnos** | Fichas de empleados, entrada y salida, y reporte de horas. |
+| <img src="docs/iconos/chart-column.svg" width="20" height="20" alt=""> &nbsp;**Reportes** | Resumen diario, historial de reservas y directorio de clientes. |
+| <img src="docs/iconos/mail.svg" width="20" height="20" alt=""> &nbsp;**Correos** | Confirmación y cancelación de reservas. Si el correo falla, la reserva se guarda igual. |
+| <img src="docs/iconos/shield-check.svg" width="20" height="20" alt=""> &nbsp;**Seguridad** | Contraseñas cifradas con hash, protección CSRF, bloqueo de 15 minutos tras 5 intentos fallidos de acceso y registro de accesos del personal. Los comprobantes de pago solo los abre el personal. |
 
 ## <img src="docs/iconos/users.svg" width="22" height="22" alt=""> Roles y accesos
 
