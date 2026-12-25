@@ -1,140 +1,144 @@
 <p align="center">
-  <img src="app/static/img/logo_gold.png" width="110" alt="Logo de La Orquídea">
+  <img src="app/static/img/logo_gold.png" width="110" alt="La Orquídea logo">
 </p>
 
 <h1 align="center">Hotel PMS · La Orquídea</h1>
 
 <p align="center">
-  Sistema de gestión hotelera hecho con Flask: reservas en línea para los huéspedes<br>
-  y recepción, caja, facturación y personal para el equipo del hotel.
+  Hotel management system built with Flask: online booking for guests<br>
+  and front desk, till, billing and staff tools for the hotel team.
 </p>
 
 <p align="center">
-  <a href="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml"><img src="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml/badge.svg?branch=main" alt="Estado de las pruebas"></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-7A6755" alt="Python 3.10 o superior">
+  <a href="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml"><img src="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml/badge.svg?branch=main" alt="Test status"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-7A6755" alt="Python 3.10 or later">
   <img src="https://img.shields.io/badge/Flask-3.1-7A6755" alt="Flask 3.1">
   <img src="https://img.shields.io/badge/PostgreSQL-17-7A6755" alt="PostgreSQL 17">
 </p>
 
-> **Estado:** en desarrollo, todavía no está en producción. El QR y el número de Nequi son de ejemplo. Antes de publicar la app, revisa [la lista de producción](#-antes-de-salir-a-producción).
+<p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
+</p>
 
-## Contenido
+> **Status:** in development, not in production yet. The Nequi QR code and number are placeholders. Before publishing the app, go through [the production checklist](#-before-going-to-production).
 
-- [Qué hace](#-qué-hace)
-- [Roles y accesos](#-roles-y-accesos)
-- [Tecnologías](#-tecnologías)
-- [Instalación local](#-instalación-local)
-- [Variables de entorno](#-variables-de-entorno)
+## Contents
+
+- [What it does](#-what-it-does)
+- [Roles and access](#-roles-and-access)
+- [Tech stack](#-tech-stack)
+- [Local setup](#-local-setup)
+- [Environment variables](#-environment-variables)
 - [Docker](#-docker)
-- [Pruebas](#-pruebas)
-- [Migraciones](#-migraciones)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Antes de salir a producción](#-antes-de-salir-a-producción)
+- [Tests](#-tests)
+- [Migrations](#-migrations)
+- [Project structure](#-project-structure)
+- [Before going to production](#-before-going-to-production)
 
-## <img src="docs/iconos/sparkles.svg" width="22" height="22" alt=""> Qué hace
+## <img src="docs/iconos/sparkles.svg" width="22" height="22" alt=""> What it does
 
-| Módulo | Descripción |
+| Module | Description |
 |---|---|
-| <img src="docs/iconos/calendar-check.svg" width="20" height="20" alt=""> &nbsp;**Reservas en línea** | El huésped elige habitación y fechas, paga con Nequi o en efectivo y recibe un código. Puede reservar sin crear cuenta y cancelar con ese código. |
-| <img src="docs/iconos/concierge-bell.svg" width="20" height="20" alt=""> &nbsp;**Recepción** | Check-in, reservas en el mostrador, verificación de pagos de Nequi y estado de cada habitación. |
-| <img src="docs/iconos/bed-double.svg" width="20" height="20" alt=""> &nbsp;**Habitaciones** | Alta y edición con fotos, precio por noche, capacidad y servicios. |
-| <img src="docs/iconos/utensils.svg" width="20" height="20" alt=""> &nbsp;**Caja y consumos** | Carga consumos a la reserva y los suma al total de la estancia. |
-| <img src="docs/iconos/receipt.svg" width="20" height="20" alt=""> &nbsp;**Facturación** | Factura el saldo pendiente al cobrar o hacer el checkout, con versión para imprimir y envío por correo. |
-| <img src="docs/iconos/clock.svg" width="20" height="20" alt=""> &nbsp;**Personal y turnos** | Fichas de empleados, entrada y salida, y reporte de horas. |
-| <img src="docs/iconos/chart-column.svg" width="20" height="20" alt=""> &nbsp;**Reportes** | Resumen diario, historial de reservas y directorio de clientes. |
-| <img src="docs/iconos/mail.svg" width="20" height="20" alt=""> &nbsp;**Correos** | Confirmación y cancelación de reservas. Si el correo falla, la reserva se guarda igual. |
-| <img src="docs/iconos/shield-check.svg" width="20" height="20" alt=""> &nbsp;**Seguridad** | Contraseñas cifradas con hash, protección CSRF, bloqueo de 15 minutos tras 5 intentos fallidos de acceso y registro de accesos del personal. Los comprobantes de pago solo los abre el personal. |
+| <img src="docs/iconos/calendar-check.svg" width="20" height="20" alt=""> &nbsp;**Online booking** | Guests choose a room and dates, pay with Nequi (a Colombian mobile wallet) or cash, and get a code. They can book without an account and cancel with that code. |
+| <img src="docs/iconos/concierge-bell.svg" width="20" height="20" alt=""> &nbsp;**Front desk** | Check-in, walk-in bookings, Nequi payment verification and the status of each room. |
+| <img src="docs/iconos/bed-double.svg" width="20" height="20" alt=""> &nbsp;**Rooms** | Add and edit rooms with photos, price per night, capacity and amenities. |
+| <img src="docs/iconos/utensils.svg" width="20" height="20" alt=""> &nbsp;**Till and extras** | Charges extras to the booking and adds them to the total for the stay. |
+| <img src="docs/iconos/receipt.svg" width="20" height="20" alt=""> &nbsp;**Billing** | Invoices the outstanding balance on payment or checkout, with a printable version and delivery by email. |
+| <img src="docs/iconos/clock.svg" width="20" height="20" alt=""> &nbsp;**Staff and shifts** | Employee records, clock-in and clock-out, and an hours report. |
+| <img src="docs/iconos/chart-column.svg" width="20" height="20" alt=""> &nbsp;**Reports** | Daily summary, booking history and customer directory. |
+| <img src="docs/iconos/mail.svg" width="20" height="20" alt=""> &nbsp;**Emails** | Booking confirmations and cancellations. If the email fails, the booking is still saved. |
+| <img src="docs/iconos/shield-check.svg" width="20" height="20" alt=""> &nbsp;**Security** | Hashed passwords, CSRF protection, a 15-minute lockout after 5 failed login attempts and a log of staff logins. Only staff can open payment receipts. |
 
-## <img src="docs/iconos/users.svg" width="22" height="22" alt=""> Roles y accesos
+## <img src="docs/iconos/users.svg" width="22" height="22" alt=""> Roles and access
 
-| Rol | Entra por | Puede usar |
+| Role | Signs in at | Can use |
 |---|---|---|
-| **Huésped** | `/huespedes/` | Reservar, pagar, ver sus reservas y cancelarlas |
-| **Personal** (recepción y demás cargos) | `/staff/login` | Recepción, caja, consumos, facturación, clientes, historial y su turno |
-| **Administrador** | `/staff/login` | Todo lo anterior, más habitaciones, usuarios, empleados, horarios, resumen diario y configuración del hotel |
+| **Guest** | `/huespedes/` | Book, pay, view their bookings and cancel them |
+| **Staff** (front desk and other positions) | `/staff/login` | Front desk, till, extras, billing, customers, history and their own shift |
+| **Administrator** | `/staff/login` | All of the above, plus rooms, users, employees, schedules, daily summary and hotel settings |
 
-## <img src="docs/iconos/layers.svg" width="22" height="22" alt=""> Tecnologías
+## <img src="docs/iconos/layers.svg" width="22" height="22" alt=""> Tech stack
 
 - **Backend:** Python, Flask 3.1, Flask-Login, Flask-WTF, Flask-Mail
-- **Datos:** SQLAlchemy y Flask-Migrate, con SQLite en local y PostgreSQL en el servidor
-- **Interfaz:** plantillas Jinja2, CSS y JavaScript propios
-- **Pruebas:** Pytest y Playwright, ejecutadas en GitHub Actions
-- **Despliegue:** Docker, Gunicorn y Docker Compose, preparado para Coolify
+- **Data:** SQLAlchemy and Flask-Migrate, with SQLite locally and PostgreSQL on the server
+- **Interface:** Jinja2 templates, custom CSS and JavaScript
+- **Tests:** Pytest and Playwright, run on GitHub Actions
+- **Deployment:** Docker, Gunicorn and Docker Compose, ready for Coolify
 
-## <img src="docs/iconos/rocket.svg" width="22" height="22" alt=""> Instalación local
+## <img src="docs/iconos/rocket.svg" width="22" height="22" alt=""> Local setup
 
-Necesitas **Python 3.10 o superior** y **Git**. En local se usa SQLite, así que no hay que instalar una base de datos.
+You need **Python 3.10 or later** and **Git**. Local development uses SQLite, so there is no database to install.
 
-**1. Clona el repositorio**
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/esneidermoo19/Hotel_pms-main.git
 cd Hotel_pms-main
 ```
 
-**2. Crea y activa el entorno virtual**
+**2. Create and activate the virtual environment**
 
-En Linux o macOS:
+On Linux or macOS:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-En Windows (PowerShell):
+On Windows (PowerShell):
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-**3. Instala las dependencias**
+**3. Install the dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Crea un archivo `.env`** en la raíz del proyecto con este contenido y elige tus propias contraseñas:
+**4. Create a `.env` file** in the project root with this content, choosing your own passwords:
 
 ```env
 DATABASE_URL=sqlite:///hotel.db
-SECRET_KEY=escribe-una-clave-larga
+SECRET_KEY=write-a-long-key
 FLASK_ENV=development
-ADMIN_EDWIN_PASS=elige-una-contraseña
-RECEP_ANA_PASS=elige-otra-contraseña
+ADMIN_EDWIN_PASS=choose-a-password
+RECEP_ANA_PASS=choose-another-password
 ```
 
-> No copies `.env.example` tal cual para trabajar en local: su `DATABASE_URL` apunta al PostgreSQL de Docker.
+> Don't copy `.env.example` as is for local work: its `DATABASE_URL` points to the Docker PostgreSQL.
 
-**5. Inicia la aplicación**
+**5. Start the application**
 
 ```bash
 python run.py
 ```
 
-El primer arranque crea la base de datos en `instance/hotel.db`, seis habitaciones de ejemplo y los usuarios cuya contraseña hayas definido.
+The first run creates the database in `instance/hotel.db`, six sample rooms and the users whose passwords you set.
 
-| Página | Dirección | Usuario inicial |
+| Page | Address | Initial user |
 |---|---|---|
-| Huéspedes | <http://localhost:5000> | No hace falta |
-| Administración | <http://localhost:5000/staff/login> | `edwin` |
-| Recepción | <http://localhost:5000/staff/login> | `ana` |
+| Guests | <http://localhost:5000> | Not needed |
+| Administration | <http://localhost:5000/staff/login> | `edwin` |
+| Front desk | <http://localhost:5000/staff/login> | `ana` |
 
-## <img src="docs/iconos/settings.svg" width="22" height="22" alt=""> Variables de entorno
+## <img src="docs/iconos/settings.svg" width="22" height="22" alt=""> Environment variables
 
-La lista completa está en [`.env.example`](.env.example). Nunca subas tu archivo `.env` al repositorio.
+The full list is in [`.env.example`](.env.example). Never commit your `.env` file.
 
-| Variable | Para qué sirve |
+| Variable | What it does |
 |---|---|
-| `DATABASE_URL` | Conexión a la base de datos. Si falta, se usa SQLite. |
-| `SECRET_KEY` | Firma las sesiones. Es obligatoria con `FLASK_ENV=production`. |
-| `ADMIN_JHONNY_PASS`, `ADMIN_EDWIN_PASS`, `RECEP_ANA_PASS` | Contraseñas de los usuarios iniciales `jhonny`, `edwin` y `ana`. Sin contraseña, el usuario no se crea. |
-| `MAIL_USERNAME`, `MAIL_PASSWORD` | Cuenta que envía los correos. En Gmail se usa una [contraseña de aplicación](https://myaccount.google.com/apppasswords). |
-| `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USE_TLS`, `MAIL_USE_SSL`, `MAIL_DEFAULT_SENDER` | Servidor de correo y remitente. |
-| `TRUST_PROXY` | Ponla en `true` solo si hay un proxy de confianza delante, como Coolify, Cloudflare o Nginx. |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Base de datos de Docker Compose. |
+| `DATABASE_URL` | Database connection. If it is missing, SQLite is used. |
+| `SECRET_KEY` | Signs the sessions. Required with `FLASK_ENV=production`. |
+| `ADMIN_JHONNY_PASS`, `ADMIN_EDWIN_PASS`, `RECEP_ANA_PASS` | Passwords for the initial users `jhonny`, `edwin` and `ana`. Without a password, the user is not created. |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | Account that sends the emails. Gmail needs an [app password](https://myaccount.google.com/apppasswords). |
+| `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USE_TLS`, `MAIL_USE_SSL`, `MAIL_DEFAULT_SENDER` | Mail server and sender. |
+| `TRUST_PROXY` | Set it to `true` only behind a trusted proxy, such as Coolify, Cloudflare or Nginx. |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Docker Compose database. |
 
-Para generar una `SECRET_KEY`:
+To generate a `SECRET_KEY`:
 
 ```bash
 python -c "import secrets; print(secrets.token_hex(32))"
@@ -142,15 +146,15 @@ python -c "import secrets; print(secrets.token_hex(32))"
 
 ## <img src="docs/iconos/container.svg" width="22" height="22" alt=""> Docker
 
-`docker-compose.yml` levanta la app, PostgreSQL 17 y un servicio de copias de seguridad diarias. Está pensado para Coolify, que aporta la red `coolify` y el proxy.
+`docker-compose.yml` starts the app, PostgreSQL 17 and a daily backup service. It is designed for Coolify, which provides the `coolify` network and the proxy.
 
 ```bash
-cp .env.example .env              # cambia todos los valores CHANGE_ME
-docker network create coolify     # solo si la red no existe
+cp .env.example .env              # change every CHANGE_ME value
+docker network create coolify     # only if the network does not exist
 docker compose up -d --build
 ```
 
-El archivo no publica ningún puerto: a la app se llega por el proxy. Para abrirla en `localhost:5000` sin proxy, crea un `docker-compose.override.yml`:
+The file does not publish any ports: the app is reached through the proxy. To open it at `localhost:5000` without a proxy, create a `docker-compose.override.yml`:
 
 ```yaml
 services:
@@ -159,15 +163,15 @@ services:
       - "5000:5000"
 ```
 
-`/health` responde `{"status": "healthy"}` cuando la app está en marcha.
+`/health` returns `{"status": "healthy"}` when the app is running.
 
-## <img src="docs/iconos/flask-conical.svg" width="22" height="22" alt=""> Pruebas
+## <img src="docs/iconos/flask-conical.svg" width="22" height="22" alt=""> Tests
 
 ```bash
-pytest --ignore=tests/ui          # unitarias y de extremo a extremo
+pytest --ignore=tests/ui          # unit and end-to-end
 ```
 
-Las pruebas de interfaz usan un navegador real y levantan su propio servidor:
+The UI tests use a real browser and start their own server:
 
 ```bash
 pip install pytest-playwright
@@ -175,46 +179,46 @@ playwright install chromium
 pytest tests/ui -m ui --no-cov
 ```
 
-GitHub Actions ejecuta todas en cada pull request a `main` y comprueba las migraciones con PostgreSQL.
+GitHub Actions runs them all on every pull request to `main` and checks the migrations against PostgreSQL.
 
-## <img src="docs/iconos/database.svg" width="22" height="22" alt=""> Migraciones
+## <img src="docs/iconos/database.svg" width="22" height="22" alt=""> Migrations
 
-En una instalación nueva no hacen falta: `run.py` crea las tablas completas. Las migraciones son para una base **PostgreSQL** que ya existía con el esquema anterior. Haz una copia de seguridad antes de aplicarlas:
+A new installation does not need them: `run.py` creates the complete tables. The migrations are for a **PostgreSQL** database that already existed with the previous schema. Make a backup before applying them. Each one is described in [`migrations/README.md`](migrations/README.md).
 
 ```bash
-python scripts/preflight_check.py             # solo lee, avisa si hay bloqueos
+python scripts/preflight_check.py             # read-only, warns about locks
 python -m flask --app app:create_app db upgrade
 ```
 
-## <img src="docs/iconos/folder-tree.svg" width="22" height="22" alt=""> Estructura del proyecto
+## <img src="docs/iconos/folder-tree.svg" width="22" height="22" alt=""> Project structure
 
 ```text
 Hotel_pms-main/
 ├── app/
-│   ├── config.py        Configuración y variables de entorno
-│   ├── models/          Tablas de la base de datos
-│   ├── routes/          Páginas y acciones de cada módulo
-│   ├── services/        Reglas de reservas, facturación, turnos y correo
-│   ├── helpers/         Permisos, seguridad y manejo de errores
-│   ├── templates/       Vistas HTML (Jinja2)
-│   └── static/          CSS, JavaScript e imágenes
-├── docs/iconos/         Iconos de este README
-├── migrations/          Migraciones de Alembic para PostgreSQL
-├── scripts/             Tareas de mantenimiento
-├── tests/               Pruebas unitarias, e2e y de interfaz
-├── docker-compose.yml   App, PostgreSQL y copias de seguridad
-├── Dockerfile           Imagen de la app con Gunicorn
-└── run.py               Arranque y datos iniciales
+│   ├── config.py        Settings and environment variables
+│   ├── models/          Database tables
+│   ├── routes/          Pages and actions of each module
+│   ├── services/        Booking, billing, shift and email rules
+│   ├── helpers/         Permissions, security and error handling
+│   ├── templates/       HTML views (Jinja2)
+│   └── static/          CSS, JavaScript and images
+├── docs/iconos/         Documentation icons
+├── migrations/          Alembic migrations for PostgreSQL
+├── scripts/             Maintenance tasks
+├── tests/               Unit, e2e and UI tests
+├── docker-compose.yml   App, PostgreSQL and backups
+├── Dockerfile           App image with Gunicorn
+└── run.py               Startup and initial data
 ```
 
-## <img src="docs/iconos/triangle-alert.svg" width="22" height="22" alt=""> Antes de salir a producción
+## <img src="docs/iconos/triangle-alert.svg" width="22" height="22" alt=""> Before going to production
 
-- [ ] Cambiar el QR de ejemplo, `app/static/img/qr_nequi.png`, por el QR real.
-- [ ] Cambiar el número de Nequi y los datos del hotel en **Configuración**.
-- [ ] Definir una `SECRET_KEY` propia y contraseñas nuevas para los usuarios iniciales.
-- [ ] Configurar el correo y hacer una reserva de prueba.
-- [ ] Comprobar que la copia de seguridad se crea y se puede restaurar.
+- [ ] Replace the placeholder QR code, `app/static/img/qr_nequi.png`, with the real one.
+- [ ] Change the Nequi number and the hotel details in **Configuración** (Settings).
+- [ ] Set your own `SECRET_KEY` and new passwords for the initial users.
+- [ ] Set up email and make a test booking.
+- [ ] Check that the backup is created and can be restored.
 
 ---
 
-<sub>Iconos de [Lucide](https://lucide.dev), con [licencia ISC](docs/iconos/LICENSE).</sub>
+<sub>Icons by [Lucide](https://lucide.dev), under the [ISC license](docs/iconos/LICENSE).</sub>
