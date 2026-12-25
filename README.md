@@ -1,116 +1,220 @@
-#  Hotel PMS - System Management Solution
+<p align="center">
+  <img src="app/static/img/logo_gold.png" width="110" alt="Logo de La Orquídea">
+</p>
 
-![Build Status](https://github.com/esneidermoo19/hotel_pms-main/actions/workflows/pytest.yml/badge.svg)
-![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Flask Version](https://img.shields.io/badge/flask-3.x-green.svg)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+<h1 align="center">Hotel PMS · La Orquídea</h1>
 
-Un sistema de gestión hotelera (PMS) modular y escalable construido con **Flask**, diseñado para administrar reservas, habitaciones, recepción, facturación, puntos de venta (POS) y personal.
+<p align="center">
+  Sistema de gestión hotelera hecho con Flask: reservas en línea para los huéspedes<br>
+  y recepción, caja, facturación y personal para el equipo del hotel.
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml"><img src="https://github.com/esneidermoo19/Hotel_pms-main/actions/workflows/pytest.yml/badge.svg?branch=main" alt="Estado de las pruebas"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-7A6755" alt="Python 3.10 o superior">
+  <img src="https://img.shields.io/badge/Flask-3.1-7A6755" alt="Flask 3.1">
+  <img src="https://img.shields.io/badge/PostgreSQL-17-7A6755" alt="PostgreSQL 17">
+</p>
 
-##  Tabla de Contenidos
+> **Estado:** en desarrollo, todavía no está en producción. El QR y el número de Nequi son de ejemplo. Antes de publicar la app, revisa [la lista de producción](#-antes-de-salir-a-producción).
 
-- [Características Principales](#-características-principales)
-- [Stack Tecnológico](#-stack-tecnológico)
-- [Arquitectura del Proyecto](#-arquitectura-del-proyecto)
-- [Requisitos Previos](#-requisitos-previos)
-- [Instalación y Configuración](#-instalación-y-configuración)
-  - [Opción 1: Desarrollo Local (Entorno Virtual)](#opción-1-desarrollo-local-entorno-virtual)
-  - [Opción 2: Despliegue con Docker](#opción-2-despliegue-con-docker)
-- [Variables de Entorno](#-variables-de-entorno)
-- [Ejecución de Pruebas Unitarias](#-ejecución-de-pruebas-unitarias)
-- [Licencia](#-licencia)
+## Contenido
 
----
+- [Qué hace](#-qué-hace)
+- [Roles y accesos](#-roles-y-accesos)
+- [Tecnologías](#-tecnologías)
+- [Instalación local](#-instalación-local)
+- [Variables de entorno](#-variables-de-entorno)
+- [Docker](#-docker)
+- [Pruebas](#-pruebas)
+- [Migraciones](#-migraciones)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Antes de salir a producción](#-antes-de-salir-a-producción)
 
-##  Características Principales
+## <img src="docs/iconos/sparkles.svg" width="22" height="22" alt=""> Qué hace
 
-- **🔐 Autenticación y RBAC:** Control de acceso basado en roles (Administrador, Recepcionista, Empleado).
-- **🛎️ Recepción en Tiempo Real:** Gestión de Check-in, Check-out y mapa interactivo de estado de habitaciones.
-- **📅 Reservaciones:** Registro, filtrado y seguimiento de reservas de clientes.
-- **💳 Facturación y Pagos:** Cálculo automático de tarifas, servicios adicionales y emisión de facturas.
-- **🍽️ Punto de Venta (POS):** Control de consumos adicionales dentro del hotel (restaurante, minibar, spa).
-- **📊 Reportes:** Generación de estadísticas operativas y financieras.
-- **🛡️ Auditoría:** Módulo de logs e historial de acciones ejecutadas por los usuarios.
+| Módulo | Descripción |
+|---|---|
+| <img src="docs/iconos/calendar-check.svg" width="20" height="20" alt=""> &nbsp;**Reservas en línea** | El huésped elige habitación y fechas, paga con Nequi o en efectivo y recibe un código. Puede reservar sin crear cuenta y cancelar con ese código. |
+| <img src="docs/iconos/concierge-bell.svg" width="20" height="20" alt=""> &nbsp;**Recepción** | Check-in, reservas en el mostrador, verificación de pagos de Nequi y estado de cada habitación. |
+| <img src="docs/iconos/bed-double.svg" width="20" height="20" alt=""> &nbsp;**Habitaciones** | Alta y edición con fotos, precio por noche, capacidad y servicios. |
+| <img src="docs/iconos/utensils.svg" width="20" height="20" alt=""> &nbsp;**Caja y consumos** | Carga consumos a la reserva y los suma al total de la estancia. |
+| <img src="docs/iconos/receipt.svg" width="20" height="20" alt=""> &nbsp;**Facturación** | Factura el saldo pendiente al cobrar o hacer el checkout, con versión para imprimir y envío por correo. |
+| <img src="docs/iconos/clock.svg" width="20" height="20" alt=""> &nbsp;**Personal y turnos** | Fichas de empleados, entrada y salida, y reporte de horas. |
+| <img src="docs/iconos/chart-column.svg" width="20" height="20" alt=""> &nbsp;**Reportes** | Resumen diario, historial de reservas y directorio de clientes. |
+| <img src="docs/iconos/mail.svg" width="20" height="20" alt=""> &nbsp;**Correos** | Confirmación y cancelación de reservas. Si el correo falla, la reserva se guarda igual. |
+| <img src="docs/iconos/shield-check.svg" width="20" height="20" alt=""> &nbsp;**Seguridad** | Contraseñas cifradas con hash, protección CSRF, bloqueo de 15 minutos tras 5 intentos fallidos de acceso y registro de accesos del personal. Los comprobantes de pago solo los abre el personal. |
 
----
+## <img src="docs/iconos/users.svg" width="22" height="22" alt=""> Roles y accesos
 
-## 🛠️ Stack Tecnológico
+| Rol | Entra por | Puede usar |
+|---|---|---|
+| **Huésped** | `/huespedes/` | Reservar, pagar, ver sus reservas y cancelarlas |
+| **Personal** (recepción y demás cargos) | `/staff/login` | Recepción, caja, consumos, facturación, clientes, historial y su turno |
+| **Administrador** | `/staff/login` | Todo lo anterior, más habitaciones, usuarios, empleados, horarios, resumen diario y configuración del hotel |
 
-- **Backend:** Python, Flask (Blueprints, Jinja2 Templates)
-- **Base de Datos:** PostgreSQL / SQLite (vía SQLAlchemy ORM)
-- **Seguridad & RBAC:** Werkzeug Security, Flask Login / JWT, Decoradores personalizados
-- **Testing & CI/CD:** Pytest, GitHub Actions (`pytest.yml`)
-- **Contenedorización:** Docker, Dockerfile
+## <img src="docs/iconos/layers.svg" width="22" height="22" alt=""> Tecnologías
 
----
+- **Backend:** Python, Flask 3.1, Flask-Login, Flask-WTF, Flask-Mail
+- **Datos:** SQLAlchemy y Flask-Migrate, con SQLite en local y PostgreSQL en el servidor
+- **Interfaz:** plantillas Jinja2, CSS y JavaScript propios
+- **Pruebas:** Pytest y Playwright, ejecutadas en GitHub Actions
+- **Despliegue:** Docker, Gunicorn y Docker Compose, preparado para Coolify
 
-## 📂 Arquitectura del Proyecto
+## <img src="docs/iconos/rocket.svg" width="22" height="22" alt=""> Instalación local
 
-```text
-├── .github/workflows/   # Integración continua (GitHub Actions)
-├── app/
-│   ├── core/            # Configuración global y filtros
-│   ├── models/          # Modelos de datos de SQLAlchemy
-│   ├── routes/          # Rutas organizadas por Blueprints (auth, admin, recep, etc.)
-│   ├── services/        # Lógica de negocio (facturación, envío de mails)
-│   ├── helpers/         # Utilidades, decoradores y RBAC
-│   ├── static/          # Recursos estáticos (CSS, JS, Imágenes)
-│   └── templates/       # Vistas HTML (Jinja2)
-├── Dockerfile           # Configuración de Docker
-├── config.py            # Manejo de configuraciones por entorno
-├── requirements.txt     # Dependencias de Python
-└── run.py               # Punto de entrada de la aplicación
+Necesitas **Python 3.10 o superior** y **Git**. En local se usa SQLite, así que no hay que instalar una base de datos.
 
----
-
-##  Instalación y Configuración Local
-
-Sigue estos pasos para ejecutar el proyecto en tu entorno de desarrollo local.
-
-### Requisitos Previos
-
-- **Python 3.10+**
-- **Git**
-- **PostgreSQL** o **SQLite**
-- **Docker** y **Docker Compose** *(opcional para despliegue en contenedores)*
-
----
-
-1. Clonar el repositorio
+**1. Clona el repositorio**
 
 ```bash
-git clone https://github.com/esneidermoo19/hotel_pms-main.git
-cd hotel_pms-main
+git clone https://github.com/esneidermoo19/Hotel_pms-main.git
+cd Hotel_pms-main
+```
 
+**2. Crea y activa el entorno virtual**
 
-2. Crear y activar el entorno virtual
-Desplegar los comandos de configuración:
- # 1. Crear el entorno virtual
+En Linux o macOS:
+
+```bash
 python3 -m venv venv
-
-# 2. Activar el entorno
 source venv/bin/activate
+```
 
-# 3. Confirmar la activación
-which python
+En Windows (PowerShell):
 
-3. Instalar dependencias
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**3. Instala las dependencias**
+
+```bash
 pip install -r requirements.txt
+```
 
-4. Configurar variables de entorno
-Copia la plantilla .env.example y crea tu archivo .env:
+**4. Crea un archivo `.env`** en la raíz del proyecto con este contenido y elige tus propias contraseñas:
 
-cp .env.example .env
-
-Ajusta los parámetros requeridos en tu archivo .env:
-FLASK_APP=run.py
-FLASK_ENV=development
-SECRET_KEY=tu_clave_secreta_aqui
+```env
 DATABASE_URL=sqlite:///hotel.db
+SECRET_KEY=escribe-una-clave-larga
+FLASK_ENV=development
+ADMIN_EDWIN_PASS=elige-una-contraseña
+RECEP_ANA_PASS=elige-otra-contraseña
+```
 
-5. Iniciar la aplicación
+> No copies `.env.example` tal cual para trabajar en local: su `DATABASE_URL` apunta al PostgreSQL de Docker.
+
+**5. Inicia la aplicación**
+
+```bash
 python run.py
+```
 
-Accede desde tu navegador a: http://localhost:
+El primer arranque crea la base de datos en `instance/hotel.db`, seis habitaciones de ejemplo y los usuarios cuya contraseña hayas definido.
+
+| Página | Dirección | Usuario inicial |
+|---|---|---|
+| Huéspedes | <http://localhost:5000> | No hace falta |
+| Administración | <http://localhost:5000/staff/login> | `edwin` |
+| Recepción | <http://localhost:5000/staff/login> | `ana` |
+
+## <img src="docs/iconos/settings.svg" width="22" height="22" alt=""> Variables de entorno
+
+La lista completa está en [`.env.example`](.env.example). Nunca subas tu archivo `.env` al repositorio.
+
+| Variable | Para qué sirve |
+|---|---|
+| `DATABASE_URL` | Conexión a la base de datos. Si falta, se usa SQLite. |
+| `SECRET_KEY` | Firma las sesiones. Es obligatoria con `FLASK_ENV=production`. |
+| `ADMIN_JHONNY_PASS`, `ADMIN_EDWIN_PASS`, `RECEP_ANA_PASS` | Contraseñas de los usuarios iniciales `jhonny`, `edwin` y `ana`. Sin contraseña, el usuario no se crea. |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | Cuenta que envía los correos. En Gmail se usa una [contraseña de aplicación](https://myaccount.google.com/apppasswords). |
+| `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USE_TLS`, `MAIL_USE_SSL`, `MAIL_DEFAULT_SENDER` | Servidor de correo y remitente. |
+| `TRUST_PROXY` | Ponla en `true` solo si hay un proxy de confianza delante, como Coolify, Cloudflare o Nginx. |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Base de datos de Docker Compose. |
+
+Para generar una `SECRET_KEY`:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+## <img src="docs/iconos/container.svg" width="22" height="22" alt=""> Docker
+
+`docker-compose.yml` levanta la app, PostgreSQL 17 y un servicio de copias de seguridad diarias. Está pensado para Coolify, que aporta la red `coolify` y el proxy.
+
+```bash
+cp .env.example .env              # cambia todos los valores CHANGE_ME
+docker network create coolify     # solo si la red no existe
+docker compose up -d --build
+```
+
+El archivo no publica ningún puerto: a la app se llega por el proxy. Para abrirla en `localhost:5000` sin proxy, crea un `docker-compose.override.yml`:
+
+```yaml
+services:
+  app:
+    ports:
+      - "5000:5000"
+```
+
+`/health` responde `{"status": "healthy"}` cuando la app está en marcha.
+
+## <img src="docs/iconos/flask-conical.svg" width="22" height="22" alt=""> Pruebas
+
+```bash
+pytest --ignore=tests/ui          # unitarias y de extremo a extremo
+```
+
+Las pruebas de interfaz usan un navegador real y levantan su propio servidor:
+
+```bash
+pip install pytest-playwright
+playwright install chromium
+pytest tests/ui -m ui --no-cov
+```
+
+GitHub Actions ejecuta todas en cada pull request a `main` y comprueba las migraciones con PostgreSQL.
+
+## <img src="docs/iconos/database.svg" width="22" height="22" alt=""> Migraciones
+
+En una instalación nueva no hacen falta: `run.py` crea las tablas completas. Las migraciones son para una base **PostgreSQL** que ya existía con el esquema anterior. Haz una copia de seguridad antes de aplicarlas:
+
+```bash
+python scripts/preflight_check.py             # solo lee, avisa si hay bloqueos
+python -m flask --app app:create_app db upgrade
+```
+
+## <img src="docs/iconos/folder-tree.svg" width="22" height="22" alt=""> Estructura del proyecto
+
+```text
+Hotel_pms-main/
+├── app/
+│   ├── config.py        Configuración y variables de entorno
+│   ├── models/          Tablas de la base de datos
+│   ├── routes/          Páginas y acciones de cada módulo
+│   ├── services/        Reglas de reservas, facturación, turnos y correo
+│   ├── helpers/         Permisos, seguridad y manejo de errores
+│   ├── templates/       Vistas HTML (Jinja2)
+│   └── static/          CSS, JavaScript e imágenes
+├── docs/iconos/         Iconos de este README
+├── migrations/          Migraciones de Alembic para PostgreSQL
+├── scripts/             Tareas de mantenimiento
+├── tests/               Pruebas unitarias, e2e y de interfaz
+├── docker-compose.yml   App, PostgreSQL y copias de seguridad
+├── Dockerfile           Imagen de la app con Gunicorn
+└── run.py               Arranque y datos iniciales
+```
+
+## <img src="docs/iconos/triangle-alert.svg" width="22" height="22" alt=""> Antes de salir a producción
+
+- [ ] Cambiar el QR de ejemplo, `app/static/img/qr_nequi.png`, por el QR real.
+- [ ] Cambiar el número de Nequi y los datos del hotel en **Configuración**.
+- [ ] Definir una `SECRET_KEY` propia y contraseñas nuevas para los usuarios iniciales.
+- [ ] Configurar el correo y hacer una reserva de prueba.
+- [ ] Comprobar que la copia de seguridad se crea y se puede restaurar.
+
+---
+
+<sub>Iconos de [Lucide](https://lucide.dev), con [licencia ISC](docs/iconos/LICENSE).</sub>
